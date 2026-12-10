@@ -42,5 +42,5 @@
     "dist:win": "electron-builder --win",
     "start": "electron ."
   },
-  "version": "1.0.3"
+  "version": "1.0.4"
 }
