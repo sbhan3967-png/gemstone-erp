@@ -923,8 +923,15 @@ input[type=file]{color:var(--body);font-size:13px}
 .alert.green{background:rgba(47,191,113,.11);border-color:rgba(47,191,113,.4)}
 .empty{padding:44px 20px;color:var(--muted)}
 .empty .big{font-family:"Playfair Display",Georgia,serif;font-size:21px;font-weight:600;color:var(--ink)}
-.toast{background:#2B2115;color:#F7F4EC;border-radius:99px;box-shadow:0 12px 32px rgba(43,33,21,.35);padding:13px 24px;bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.toast{background:#2B2115;color:#F7F4EC;border-radius:99px;box-shadow:0 12px 32px rgba(43,33,21,.35);padding:13px 16px 13px 24px;bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;align-items:center;gap:14px;transform:translate(-50%,0)}
+.toast.show{display:flex;animation:toast-in .25s ease}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.toast-msg{flex:1}
+.toast-close{flex:0 0 28px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(247,244,236,.4);background:transparent;color:#F7F4EC;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.toast-close:hover{background:rgba(247,244,236,.16)}
+.toast-close:focus-visible{outline:2px solid #E3C078;outline-offset:2px}
 .toast b{color:#E3C078}
+@media (prefers-reduced-motion:reduce){.toast.show{animation:none}}
 .overlay,.scrim{background:rgba(34,26,18,.5)}
 .modal{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(43,33,21,.3)}
 .modal .mhead{padding:20px 24px;border-bottom:1px solid var(--line);background:var(--card)}
@@ -1350,6 +1357,46 @@ button.kpi{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
 button.chip{cursor:pointer;font:inherit}
 button.chip:hover{border-color:var(--gold);color:var(--gold2)}
 @media(max-width:900px){.nav button{min-height:44px}}
+
+/* Dashboard search panel: autocomplete from the first letters typed */
+.dash-search-panel{position:relative;z-index:55;background:linear-gradient(135deg,var(--card),var(--cream2));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:18px}
+.dash-search-panel h3{font-size:20px;margin-bottom:4px}
+.dash-search-wrap{position:relative;margin-top:14px}
+.dash-search-box{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:5px 8px 5px 18px;transition:border-color .15s,box-shadow .15s}
+.dash-search-box:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(176,139,60,.16)}
+.dash-search-box>svg{width:20px;height:20px;color:var(--gold);flex:0 0 20px}
+.dash-search-box input{flex:1;min-width:0;border:0!important;outline:0;background:none;box-shadow:none!important;font-size:16px;min-height:42px;padding:6px 2px;color:var(--ink)}
+.dash-search-clear{width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:1px solid var(--line);background:var(--cream2);color:var(--body);font-size:16px;line-height:1}
+.dash-search-clear:hover{border-color:var(--gold);color:var(--gold2)}
+.dash-suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 48px rgba(43,33,21,.22);max-height:min(480px,70vh);overflow-y:auto;padding:8px;z-index:60}
+.dash-suggest .dsug-group{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 12px 5px}
+.dash-suggest .dsug-group:first-child{padding-top:6px}
+.dsug{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+.dsug:hover,.dsug.active{background:var(--highlight)}
+.dsug .dsug-main{flex:1;min-width:0;overflow-wrap:break-word}
+.dsug .dsug-title{font-weight:700;color:var(--ink)}
+.dsug .dsug-title mark{background:none;color:var(--gold2);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.dsug .dsug-sub{font-size:12.5px;color:var(--muted)}
+.dsug .dsug-meta{text-align:right;flex:0 1 auto;min-width:0}
+.dsug .dsug-meta .amt{font-weight:700;color:var(--ink);white-space:nowrap}
+.dsug .dsug-meta .lbl{font-size:11.5px;color:var(--muted)}
+.dsug .swatch{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);background:var(--cream2)}
+.dsug .swatch svg{width:20px;height:20px}
+.dash-suggest .dsug-empty{padding:18px 14px;color:var(--muted);text-align:center}
+.dash-search-hint{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dash-search-hint .chip{cursor:default}
+.detail-sec{margin-top:22px}
+.detail-sec>h3{font-size:17px;margin-bottom:8px}
+.detail-gemrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;cursor:pointer;font:inherit;color:inherit}
+.detail-gemrow:last-child{border-bottom:0}
+.detail-gemrow:hover{background:var(--cream2)}
+@media(max-width:640px){
+  .dash-search-panel{padding:16px 14px}
+  .dash-search-box{padding-left:14px}
+  .dsug{gap:9px;padding:10px 8px}
+  .dsug .dsug-meta{display:none}
+  .dsug .dsug-meta.keep{display:block}
+}
 </style>
 </head>
 <body class="locked">
@@ -1490,7 +1537,7 @@ button.chip:hover{border-color:var(--gold);color:var(--gold2)}
 </div>
 
 <div class="overlay" id="overlay"><div class="modal" id="modalBox" role="dialog" aria-modal="true"></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-msg" id="toastMsg"></span><button type="button" class="toast-close" id="toastClose" aria-label="Close notification">&times;</button></div>
 <input type="file" id="filePicker" style="display:none">
 <script>
 "use strict";
@@ -1853,11 +1900,26 @@ function downloadFile(name,content,type){
 function toCSV(rows){
   return rows.map(function(r){return r.map(function(c){c=String(c==null?"":c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(",");}).join("\n");
 }
-var toastTimer;
-function toast(msg){
-  var t=document.getElementById("toast"); t.innerHTML=msg; t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},3200);
+var toastTimer, toastHideTimer;
+function hideToast(){
+  var t=document.getElementById("toast"); if(!t)return;
+  clearTimeout(toastTimer); t.classList.remove("show");
+  clearTimeout(toastHideTimer);
+  toastHideTimer=setTimeout(function(){
+    if(!t.classList.contains("show")){
+      var m=document.getElementById("toastMsg"); if(m)m.innerHTML="";
+    }
+  },300);
 }
+function toast(msg){
+  var t=document.getElementById("toast"), m=document.getElementById("toastMsg");
+  if(!t||!m)return;
+  clearTimeout(toastTimer); clearTimeout(toastHideTimer);
+  m.innerHTML=msg; t.classList.add("show");
+  toastTimer=setTimeout(hideToast,4500);
+}
+var toastCloseBtn=document.getElementById("toastClose");
+if(toastCloseBtn)toastCloseBtn.addEventListener("click",hideToast);
 </script>
 <script>
 "use strict";
@@ -2430,6 +2492,196 @@ function refreshDirectSell(){
 VIEWS.directsell=function(){
   return '<div id="directSellPanel">'+directSellPanelHTML()+'</div>';
 };
+/* ================= Dashboard search panel =================
+   Autocomplete from the first letters typed. Covers party (customer /
+   supplier) names, gem names, Gem IDs, categories and colours.
+   Clicking a suggestion opens the full details for that party or gem. */
+var dashSearchQ="", dashSearchOpen=false, dashSearchItems=[], dashSearchActive=-1;
+function dsNorm(s){
+  return String(s==null?"":s).toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+}
+function dsInitials(s){
+  return dsNorm(s).split(" ").filter(Boolean).map(function(w){return w[0];}).join("");
+}
+/* Score one field against the query by the first letters typed:
+   full-field prefix, any-word prefix, or initials (e.g. "rm"). */
+function dsFieldScore(q,text){
+  var t=dsNorm(text); if(!q||!t)return 0;
+  if(t===q)return 100;
+  if(t.indexOf(q)===0)return 92-Math.min(8,t.length-q.length);
+  var words=t.split(" ");
+  for(var i=0;i<words.length;i++)if(words[i].indexOf(q)===0)return 84-Math.min(8,words[i].length-q.length);
+  var qFlat=q.replace(/ /g,""), ini=dsInitials(text);
+  if(qFlat.length>1&&ini.indexOf(qFlat)===0)return 80;
+  if(q.indexOf(" ")>0){
+    var toks=q.split(" "), ok=true;
+    for(var j=0;j<toks.length;j++){
+      var hit=words.some(function(w){return w.indexOf(toks[j])===0;});
+      if(!hit){ ok=false; break; }
+    }
+    if(ok)return 74;
+  }
+  return 0;
+}
+function dsScore(q,fields){
+  var best=0;
+  fields.forEach(function(f){
+    var s=dsFieldScore(q,f&&f.text!==undefined?f.text:f);
+    if(f&&f.weight)s=s? s+f.weight : 0;
+    if(s>best)best=s;
+  });
+  return best;
+}
+function partyBalance(kind,id){
+  if(kind==="customer")
+    return S.sales.filter(function(s){return s.customerId===id;})
+      .reduce(function(a,s){return a+Math.max(0,s.total-s.paid);},0);
+  return S.purchases.filter(function(p){return p.supplierId===id;})
+    .reduce(function(a,p){return a+Math.max(0,p.total-p.paid);},0);
+}
+function dashSuggestions(qRaw){
+  var q=dsNorm(qRaw); if(!q)return [];
+  var parties=[], gems=[], cats=[], cols=[];
+  S.customers.filter(function(c){return !c.deleted;}).forEach(function(c){
+    var sc=dsScore(q,[{text:c.name,weight:6},{text:c.company,weight:4},c.id,c.phone,c.email,c.category]);
+    if(!sc)return;
+    var due=partyBalance("customer",c.id);
+    parties.push({kind:"customer",id:c.id,score:sc,title:c.name,
+      sub:[c.company,"Customer",c.phone].filter(Boolean).join(" · "),
+      metaAmt:due>0.5?money(due):"",metaLbl:due>0.5?"Udhaar due":"No dues"});
+  });
+  S.suppliers.filter(function(c){return !c.deleted;}).forEach(function(c){
+    var sc=dsScore(q,[{text:c.name,weight:6},{text:c.company,weight:4},c.id,c.phone,c.email]);
+    if(!sc)return;
+    var due=partyBalance("supplier",c.id);
+    parties.push({kind:"supplier",id:c.id,score:sc,title:c.name,
+      sub:[c.company,"Supplier",c.phone].filter(Boolean).join(" · "),
+      metaAmt:due>0.5?money(due):"",metaLbl:due>0.5?"Balance payable":"No dues"});
+  });
+  liveGems().forEach(function(g){
+    var sc=dsScore(q,[{text:g.name,weight:6},{text:g.id,weight:5},{text:g.id.replace(/-/g,""),weight:5},{text:g.category,weight:3},
+      {text:g.colour,weight:3},g.variety,g.origin,g.shape,g.certNo]);
+    if(!sc)return;
+    gems.push({kind:"gem",id:g.id,score:sc,title:g.name,gem:g,
+      sub:g.id+" · "+g.category+" · "+g.colour+" · "+ct(g.carat),
+      metaAmt:money(g.carat*g.sellingRate),metaLbl:g.status});
+  });
+  var catNames={};
+  (S.categories||[]).forEach(function(c){ if(c&&c.name)catNames[c.name]=true; });
+  liveGems().forEach(function(g){ if(g.category)catNames[g.category]=true; });
+  Object.keys(catNames).forEach(function(name){
+    var sc=dsFieldScore(q,name); if(!sc)return;
+    var list=liveGems().filter(function(g){return g.category===name;});
+    var avail=list.filter(function(g){return g.status==="Available";}).length;
+    cats.push({kind:"category",id:name,score:sc+2,title:name,
+      sub:"Category · "+list.length+" stone"+(list.length===1?"":"s"),
+      metaAmt:avail+" available",metaLbl:"in stock"});
+  });
+  var colNames={};
+  liveGems().forEach(function(g){ if(g.colour)colNames[g.colour]=g; });
+  Object.keys(colNames).forEach(function(name){
+    var sc=dsFieldScore(q,name); if(!sc)return;
+    var list=liveGems().filter(function(g){return g.colour===name;});
+    cols.push({kind:"colour",id:name,score:sc+1,title:name,gem:colNames[name],
+      sub:"Colour · "+list.length+" stone"+(list.length===1?"":"s"),
+      metaAmt:list.filter(function(g){return g.status==="Available";}).length+" available",metaLbl:"in stock"});
+  });
+  function top(list,n){
+    return list.sort(function(a,b){
+      if(b.score!==a.score)return b.score-a.score;
+      if(a.kind==="gem"&&b.kind==="gem")return String(a.id).localeCompare(String(b.id));
+      return String(a.title).localeCompare(String(b.title));
+    }).slice(0,n);
+  }
+  return [
+    {group:"Parties",items:top(parties,6)},
+    {group:"Gemstones",items:top(gems,8)},
+    {group:"Categories",items:top(cats,4)},
+    {group:"Colours",items:top(cols,4)}
+  ].filter(function(g){return g.items.length;});
+}
+function dsHighlight(title,qRaw){
+  var q=dsNorm(qRaw), t=String(title||"");
+  if(!q)return esc(t);
+  var lower=t.toLowerCase(), idx=lower.indexOf(q);
+  if(idx<0){
+    var words=lower.split(/(\s+)/), pos=0;
+    for(var i=0;i<words.length;i++){
+      if(words[i].indexOf(q)===0){ idx=pos; break; }
+      pos+=words[i].length;
+    }
+  }
+  if(idx<0)return esc(t);
+  return esc(t.slice(0,idx))+"<mark>"+esc(t.slice(idx,idx+q.length))+"</mark>"+esc(t.slice(idx+q.length));
+}
+function dsIcon(it){
+  if(it.kind==="gem")return '<span class="thumb">'+gemSVG(it.gem,30)+'</span>';
+  if(it.kind==="colour")return '<span class="swatch" style="background:'+esc((it.gem&&it.gem.colorHex)||"#EAE4DB")+'"></span>';
+  if(it.kind==="category")return '<span class="swatch"><svg><use href="#i-gem"/></svg></span>';
+  var ini=String(it.title).trim().split(/\s+/).map(function(w){return w[0];}).slice(0,2).join("");
+  return '<span class="avatar sm">'+esc(ini.toUpperCase())+'</span>';
+}
+function dashSearchResultsHTML(){
+  dashSearchItems=[];
+  if(!dashSearchOpen||!dashSearchQ.trim())return "";
+  var groups=dashSuggestions(dashSearchQ);
+  if(!groups.length)
+    return '<div class="dash-suggest" role="listbox" id="dashSuggestList"><div class="dsug-empty">'
+      +'No party, gemstone, category or colour matches “'+esc(dashSearchQ.trim())+'”.<br>'
+      +'<span class="small">Try the first letters of a name, a Gem ID, a category or a colour.</span></div></div>';
+  var html='<div class="dash-suggest" role="listbox" id="dashSuggestList">';
+  groups.forEach(function(g){
+    html+='<div class="dsug-group">'+g.group+'</div>';
+    g.items.forEach(function(it){
+      var i=dashSearchItems.length; dashSearchItems.push(it);
+      html+='<button type="button" role="option" aria-selected="'+(i===dashSearchActive)+'"'
+        +' class="dsug'+(i===dashSearchActive?" active":"")+'" data-action="dash-search-pick" data-i="'+i+'">'
+        +dsIcon(it)
+        +'<span class="dsug-main"><span class="dsug-title">'+dsHighlight(it.title,dashSearchQ)+'</span>'
+        +'<br><span class="dsug-sub">'+esc(it.sub)+'</span></span>'
+        +'<span class="dsug-meta'+(it.kind==="gem"?" keep":"")+'">'
+        +(it.metaAmt?'<span class="amt">'+esc(it.metaAmt)+'</span><br>':"")
+        +'<span class="lbl">'+esc(it.metaLbl||"")+'</span></span></button>';
+    });
+  });
+  return html+'</div>';
+}
+function dashSearchPanelHTML(){
+  return '<div class="dash-search-panel no-print">'
+    +'<h3>Search Parties &amp; Gemstones</h3>'
+    +'<div class="hint">Start typing a name, Gem ID, category or colour — suggestions appear from the first letters. Click a suggestion to see full details.</div>'
+    +'<div class="dash-search-wrap"><div class="dash-search-box">'
+    +'<svg><use href="#i-search"/></svg>'
+    +'<input id="dashSearch" type="text" value="'+esc(dashSearchQ)+'" autocomplete="off" role="combobox"'
+    +' aria-expanded="'+(dashSearchOpen&&!!dashSearchQ.trim())+'" aria-controls="dashSuggestList" aria-label="Search parties and gemstones"'
+    +' placeholder="Type first letters — e.g. Ra, Ruby, GEM-10, Deep Red…">'
+    +(dashSearchQ?'<button type="button" class="dash-search-clear" data-action="dash-search-clear" aria-label="Clear search">✕</button>':"")
+    +'</div><div id="dashSearchResults">'+dashSearchResultsHTML()+'</div></div>'
+    +'<div class="dash-search-hint">'
+    +'<span class="chip">Party / customer / supplier name</span>'
+    +'<span class="chip">Gem name &amp; Gem ID</span>'
+    +'<span class="chip">Category</span><span class="chip">Colour</span></div></div>';
+}
+function refreshDashSearch(){
+  var box=document.getElementById("dashSearchResults");
+  if(box)box.innerHTML=dashSearchResultsHTML();
+  var inp=document.getElementById("dashSearch");
+  if(inp)inp.setAttribute("aria-expanded",String(dashSearchOpen&&!!dashSearchQ.trim()));
+  var clear=document.querySelector('[data-action="dash-search-clear"]');
+  if(inp&&inp.parentNode&&dashSearchQ.trim()&&!clear){
+    var b=document.createElement("button");
+    b.type="button"; b.className="dash-search-clear";
+    b.setAttribute("data-action","dash-search-clear"); b.setAttribute("aria-label","Clear search");
+    b.textContent="✕"; inp.parentNode.appendChild(b);
+  }else if(clear&&!dashSearchQ.trim())clear.remove();
+}
+function pickDashSuggestion(it){
+  if(!it)return;
+  dashSearchOpen=false; refreshDashSearch();
+  if(it.kind==="customer"||it.kind==="supplier")partyDetail(it.kind,it.id);
+  else if(it.kind==="gem"){ var g=gemById(it.id); if(g)gemProfile(g); }
+  else groupDetail(it.kind,it.id);
+}
 VIEWS.dashboard=function(){
   var gems=liveGems(), avail=gems.filter(function(g){return g.status==="Available"||g.status==="Reserved";});
   var totCt=avail.reduce(function(a,g){return a+g.carat*g.qty;},0);
@@ -2482,6 +2734,7 @@ VIEWS.dashboard=function(){
     +'<div class="seg" role="group" aria-label="Period">'
     +[7,14,30].map(function(d){return '<button data-action="dash-period" data-d="'+d+'" class="'+(dashPeriod===d?"on":"")+'">'+d+'d</button>';}).join("")
     +'</div></div>'
+    +dashSearchPanelHTML()
     +'<div class="qa-row no-print">'
     +'<button class="btn gold" data-action="go" data-view="sales"><svg><use href="#i-cart"/></svg> New Sale</button>'
     +'<button class="btn outline" data-action="go" data-view="inward"><svg><use href="#i-bag"/></svg> Stock Inward</button>'
@@ -4954,29 +5207,254 @@ function confirmBox(title,msg,btnLabel,cb){
   openModal(title,'<p>'+msg+'</p>',
     '<button class="btn ghost" data-action="modal-close">Cancel</button><button class="btn gold" data-action="confirm-yes">'+esc(btnLabel)+'</button>');
 }
+function detailSpec(pairs){
+  return '<div class="spec">'+pairs.filter(Boolean).map(function(pr){
+    return '<div><span>'+pr[0]+'</span><b>'+esc(pr[1]==null||pr[1]===""?"—":pr[1])+'</b></div>';
+  }).join("")+'</div>';
+}
+function detailSection(title,body){
+  return '<div class="detail-sec"><h3>'+title+'</h3>'+body+'</div>';
+}
+function detailEmpty(msg){ return '<p class="small">'+msg+'</p>'; }
+
+/* Full gem details: weight, rate, stock status, certificate and history. */
 function gemProfile(g){
-  function sp(lab,v){return '<div><span>'+lab+'</span><b>'+esc(v==null||v===""?"—":v)+'</b></div>';}
-  var sale=S.sales.filter(function(s){return s.items.some(function(i){return i.gemId===g.id;});})[0];
+  var supplier=g.supplierId?suppById(g.supplierId):null;
+  var events=[];
+  events.push({date:g.dateAdded,text:"Added to stock"+(supplier?" — supplied by "+supplier.name+(supplier.company?" ("+supplier.company+")":""):"")
+    +(g.parcelId?" · Parcel "+g.parcelId:"")});
+  S.sales.forEach(function(sale){
+    sale.items.forEach(function(i){
+      if(i.gemId!==g.id)return;
+      var c=custById(sale.customerId);
+      events.push({date:sale.date,text:"Sold on invoice "+sale.id+(c?" to "+c.name:"")
+        +" — "+money(i.amount)+" for this stone · Invoice total "+money(sale.total)
+        +" · Paid "+money(sale.paid)+" · Balance "+money(Math.max(0,sale.total-sale.paid))+" · "+sale.status});
+    });
+  });
+  (S.quotations||[]).forEach(function(q){
+    if((q.gemIds||[]).indexOf(g.id)<0)return;
+    var c=custById(q.customerId);
+    events.push({date:q.date,text:"Included in quotation "+q.id+(c?" for "+c.name:"")
+      +" — "+money(q.total)+" · "+q.status+" · Valid till "+fmtDate(q.validTill)});
+  });
+  (S.orders||[]).forEach(function(o){
+    if(!(o.gems||[]).some(function(i){return i.gemId===g.id;}))return;
+    var c=custById(o.customerId);
+    events.push({date:o.date,text:"Used in order "+o.id+" ("+o.itemType+", "+o.metalType+" "+o.purity+")"
+      +(c?" for "+c.name:"")+" — "+o.status+" · Grand total "+money(o.grandTotal)});
+  });
+  (S.transfers||[]).forEach(function(t){
+    if(t.gemId!==g.id)return;
+    events.push({date:t.date,text:"Transfer "+t.id+" — "+t.fromLoc+" to "+t.toLoc+" · "+t.status
+      +(t.receivedDate?" · Received "+fmtDate(t.receivedDate):"")});
+  });
+  (S.buybacks||[]).forEach(function(b){
+    if(b.gemId===g.id)events.push({date:b.date,text:b.type+" case "+b.id+" — returned stone · "+b.status
+      +" · Net credit "+money(b.netCredit)+(b.resultRef?" · "+b.resultRef:"")});
+    if(b.exchangeGemId===g.id)events.push({date:b.date,text:"Exchange stone in case "+b.id+" · "+b.status
+      +" · Exchange value "+money(b.exchangeValue)});
+  });
+  (S.approvals||[]).forEach(function(a){
+    if(a.reference!==g.id)return;
+    events.push({date:a.date,text:"Approval "+a.id+" ("+a.type+") — "+a.status
+      +(a.reason?": "+a.reason:"")});
+  });
+  (S.audit||[]).forEach(function(a){
+    if(String(a.action||"").indexOf(g.id)>=0)
+      events.push({date:a.date,text:a.action+" · "+a.user});
+  });
+  events.sort(function(a,b){return String(b.date)<String(a.date)?-1:1;});
+  var cert=g.certNo
+    ? detailSpec([["Certificate Lab",g.certLab],["Certificate Number",g.certNo],["Certificate Status",g.certStatus]])
+    : detailEmpty("Not certified — no certificate on record for this stone.");
   openModal(g.name+" — "+g.id,
-    '<div class="gemcard mb"><div class="gc-body"><div class="gc-img">'+gemSVG(g,86)+'</div><div class="spec">'
-    +sp("Category",g.category)+sp("Variety",g.variety)+sp("Origin",g.origin)+sp("Colour",g.colour)
-    +sp("Shape / Cut",g.shape+" · "+g.cut)+sp("Clarity",g.clarity)+sp("Transparency",g.transparency)
-    +sp("Type",g.natural)+sp("Treatment",g.treatment)+sp("Weight",ct(g.carat)+" ("+g.grams+" g)")
-    +sp("Dimensions",g.dims)
-    +(canSeeCost()?sp("Purchase Rate",money(g.purchaseRate)+"/ct · "+money(g.purchaseRate*g.carat)):"")
-    +sp("Selling Rate",money(g.sellingRate)+"/ct · "+money(g.sellingRate*g.carat))
-    +sp("Certificate",g.certNo?g.certLab+" "+g.certNo+" ("+g.certStatus+")":"Not certified")
-    +sp("Added On",fmtDate(g.dateAdded))
-    +'</div></div><div class="gc-foot"><span style="text-align:center">'+qrSVG(g.id,64)+'<div class="small">'+g.id+'</div></span>'
-    +statusPill(g.status)+'</div></div>'
+    '<div class="gemcard mb"><div class="gc-body"><div class="gc-img">'+gemSVG(g,86)+'</div>'
+    +detailSpec([
+      ["Gem ID",g.id],["Category",g.category],["Variety",g.variety],["Origin",g.origin],
+      ["Colour",g.colour],["Shape / Cut",(g.shape||"")+" · "+(g.cut||"")],["Clarity",g.clarity],
+      ["Transparency",g.transparency],["Type",g.natural],["Treatment",g.treatment],
+      ["Stock Status",g.status],["Location",g.location||"Showroom"],["Added On",fmtDate(g.dateAdded)]
+    ])
+    +'</div><div class="gc-foot"><span style="text-align:center">'+qrSVG(g.id,64)
+    +'<div class="small">'+g.id+'</div></span>'+statusPill(g.status)+'</div></div>'
     +(gemImages(g).length>1?'<div class="gallery">'+gemImages(g).map(function(src){return '<img src="'+src+'" alt="'+esc(g.name)+' photo">';}).join("")+'</div>':"")
-    +(sale?'<div class="alert green mt"><span>Sold on invoice <b>'+sale.id+'</b> ('+fmtDate(sale.date)+') to '+esc((custById(sale.customerId)||{}).name||"")+' — '+money(sale.total)+'</span></div>':"")
-    +(g.parcelId?'<p class="small mt">Parcel source: <b>'+g.parcelId+'</b> (parcel-to-stone traceability)</p>':"")
-    +(g.orderId?'<p class="small mt">Linked order: <b>'+esc(g.orderId)+'</b> — this stone is used in that gold / silver item order</p>':""),
-    '<button class="btn ghost" data-action="gem-card-one" data-id="'+g.id+'">Gem Card</button>'
+    +detailSection("Weight &amp; Rate",detailSpec([
+      ["Weight",ct(g.carat)+" ("+(g.grams||r2(g.carat*0.2))+" g)"],
+      ["Quantity",(g.qty||1)+" piece"+((g.qty||1)===1?"":"s")],
+      ["Dimensions",g.dims],
+      canSeeCost()?["Purchase Rate",money(g.purchaseRate)+"/ct · "+money(g.purchaseRate*g.carat)+" total"]:null,
+      ["Selling Rate",money(g.sellingRate)+"/ct · "+money(g.sellingRate*g.carat)+" total"],
+      ["Supplier",supplier?supplier.name+(supplier.company?" · "+supplier.company:""):"—"],
+      g.parcelId?["Parcel Source",g.parcelId]:null,
+      g.orderId?["Linked Order",g.orderId]:null,
+      g.notes?["Notes",g.notes]:null
+    ]))
+    +detailSection("Certificate",cert)
+    +detailSection("History",events.length?events.map(function(e){
+        return '<div class="listitem"><span style="flex:1;min-width:0">'+esc(e.text)
+          +'</span><span class="small" style="white-space:nowrap">'+fmtDate(e.date)+'</span></div>';
+      }).join(""):detailEmpty("No history recorded for this stone yet.")),
+    '<button class="btn ghost" data-action="modal-close">Close</button>'
+    +'<button class="btn ghost" data-action="gem-card-one" data-id="'+g.id+'">Gem Card</button>'
     +'<button class="btn ghost" data-action="gem-edit" data-id="'+g.id+'">Edit</button>'
     +(g.status==="Available"?'<button class="btn gold" data-action="gem-sell" data-id="'+g.id+'">Sell</button>':"")
     +'<button class="btn danger" data-action="gem-delete" data-id="'+g.id+'">Delete</button>',true);
+}
+
+/* Full party details: profile, sales, quotations, purchases and balance. */
+function partyDetail(kind,id){
+  var p=kind==="customer"?custById(id):suppById(id);
+  if(!p){ toast("That party could not be found"); return; }
+  var isCust=kind==="customer";
+  var sales=isCust?S.sales.filter(function(s){return s.customerId===id;}).slice().reverse():[];
+  var quotes=isCust?(S.quotations||[]).filter(function(q){return q.customerId===id;}).slice().reverse():[];
+  var purchases=isCust?[]:S.purchases.filter(function(x){return x.supplierId===id;}).slice().reverse();
+  var orders=isCust?(S.orders||[]).filter(function(o){return o.customerId===id;}).slice().reverse():[];
+  var buybacks=isCust?(S.buybacks||[]).filter(function(b){return b.customerId===id;}).slice().reverse():[];
+  var supplied=isCust?[]:liveGems().filter(function(g){return g.supplierId===id;});
+  var parcels=isCust?[]:(S.parcels||[]).filter(function(x){return !x.deleted&&x.supplierId===id;});
+  var payments=(S.payments||[]).filter(function(x){return x.partyId===id;});
+  var salesTot=sales.reduce(function(a,s){return a+s.total;},0);
+  var salesPaid=sales.reduce(function(a,s){return a+s.paid;},0);
+  var purTot=purchases.reduce(function(a,x){return a+x.total;},0);
+  var purPaid=purchases.reduce(function(a,x){return a+x.paid;},0);
+  var balance=partyBalance(kind,id);
+  var kpis=isCust
+    ? kpi("Total Sales",money(salesTot),sales.length+" invoice"+(sales.length===1?"":"s"))
+      +kpi("Received",money(salesPaid),"Paid by this customer")
+      +kpi("Udhaar Due (Balance)",money(balance),balance>0.5?"<b class='bad'>To be collected</b>":"All clear")
+      +kpi("Quotations",quotes.length,quotes.map(function(q){return q.id;}).join(", ")||"None yet")
+    : kpi("Total Purchases",money(purTot),purchases.length+" purchase"+(purchases.length===1?"":"s"))
+      +kpi("Paid",money(purPaid),"Paid to this supplier")
+      +kpi("Balance Payable",money(balance),balance>0.5?"<b class='bad'>To be paid</b>":"All clear")
+      +kpi("Stones Supplied",supplied.length,parcels.length+" parcel"+(parcels.length===1?"":"s")+" also supplied");
+  var salesHTML=sales.length?sales.map(function(s){
+      return '<div class="listitem"><span style="flex:1;min-width:200px"><b>'+s.id+'</b> · '+fmtDate(s.date)
+        +'<br><span class="small">'+s.items.map(function(i){return esc(i.name);}).join(", ")+'</span>'
+        +'<br><span class="small">Paid '+money(s.paid)+' · Balance '+money(Math.max(0,s.total-s.paid))
+        +(s.method?" · "+esc(s.method):"")+'</span></span>'
+        +'<b>'+money(s.total)+'</b>'+statusPill(s.status)+'</div>';
+    }).join("")
+    :detailEmpty(isCust?"No sales to this customer yet.":"No sales — this is a supplier party.");
+  var quotesHTML=quotes.length?quotes.map(function(q){
+      var names=(q.gemIds||[]).map(function(gid){
+        var g=gemById(gid); return g?g.name+" ("+gid+")":gid;
+      }).join(", ");
+      return '<div class="listitem"><span style="flex:1;min-width:200px"><b>'+q.id+'</b> · '+fmtDate(q.date)
+        +'<br><span class="small">'+esc(names||"—")+'</span>'
+        +'<br><span class="small">Valid till '+fmtDate(q.validTill)+'</span></span>'
+        +'<b>'+money(q.total)+'</b>'+statusPill(q.status)+'</div>';
+    }).join("")
+    :detailEmpty(isCust?"No quotations for this customer yet.":"No quotations — quotations are made for customers.");
+  var purchasesHTML;
+  if(isCust){
+    var bought=[];
+    sales.forEach(function(s){ s.items.forEach(function(i){ bought.push({sale:s,item:i}); }); });
+    purchasesHTML=bought.length?bought.map(function(x){
+        return '<div class="listitem"><span style="flex:1;min-width:200px"><b>'+esc(x.item.name)+'</b>'
+          +'<br><span class="small">Invoice '+x.sale.id+' · '+fmtDate(x.sale.date)
+          +(x.item.carat?" · "+ct(x.item.carat):"")+'</span></span>'
+          +'<b>'+money(x.item.amount)+'</b></div>';
+      }).join("")
+      :detailEmpty("This customer has not purchased anything yet.");
+  }else{
+    purchasesHTML=purchases.length?purchases.map(function(x){
+        return '<div class="listitem"><span style="flex:1;min-width:200px"><b>'+x.id+'</b> · '+fmtDate(x.date)
+          +'<br><span class="small">'+esc(x.invoiceNo||"")+(x.invoiceNo?" · ":"")+x.items+" item"+(x.items===1?"":"s")
+          +(x.type?" · "+esc(x.type):"")+'</span>'
+          +'<br><span class="small">Paid '+money(x.paid)+' · Balance '+money(Math.max(0,x.total-x.paid))
+          +(x.method?" · "+esc(x.method):"")+(x.notes?" · "+esc(x.notes):"")+'</span></span>'
+          +'<b>'+money(x.total)+'</b>'
+          +(x.total-x.paid>0.5?'<span class="pill amber">Pending</span>':statusPill("Paid"))+'</div>';
+      }).join("")
+      :detailEmpty("No purchases from this supplier yet.");
+  }
+  var extraHTML="";
+  if(isCust&&(orders.length||buybacks.length)){
+    extraHTML=detailSection("Orders &amp; Buyback / Exchange",
+      orders.map(function(o){
+        return '<div class="listitem"><span style="flex:1;min-width:200px"><b>'+o.id+'</b> · '+esc(o.itemType)
+          +' ('+esc(o.metalType)+" "+esc(o.purity)+')<br><span class="small">'+fmtDate(o.date)
+          +" · Delivery "+fmtDate(o.deliveryDate)+'</span></span><b>'+money(o.grandTotal)+'</b>'
+          +statusPill(o.status)+'</div>';
+      }).join("")
+      +buybacks.map(function(b){
+        return '<div class="listitem"><span style="flex:1;min-width:200px"><b>'+b.id+'</b> · '+esc(b.type)
+          +'<br><span class="small">'+fmtDate(b.date)+" · "+esc(b.gemId)+" "+esc(b.gemName)
+          +(b.resultRef?" · "+esc(b.resultRef):"")+'</span></span>'
+          +'<span style="text-align:right"><span class="small">Net credit</span><br><b>'+money(b.netCredit)+'</b></span>'
+          +statusPill(b.status)+'</div>';
+      }).join(""));
+  }
+  if(!isCust&&(supplied.length||parcels.length)){
+    extraHTML=detailSection("Stones &amp; Parcels Supplied",
+      supplied.map(function(g){
+        return '<button type="button" class="detail-gemrow" data-action="gem-view" data-id="'+g.id+'">'
+          +'<span class="thumb">'+gemSVG(g,30)+'</span>'
+          +'<span style="flex:1;min-width:0"><b>'+esc(g.name)+'</b><br><span class="small">'+g.id+" · "
+          +esc(g.category)+" · "+esc(g.colour)+" · "+ct(g.carat)+'</span></span>'
+          +'<b>'+money(g.carat*g.sellingRate)+'</b>'+statusPill(g.status)+'</button>';
+      }).join("")
+      +parcels.map(function(x){
+        return '<div class="listitem"><span style="flex:1;min-width:200px"><b>'+esc(x.name)+'</b>'
+          +'<br><span class="small">'+x.id+" · "+fmtDate(x.date)+" · Remaining "+ct(x.remainingCarat)
+          +" of "+ct(x.totalCarat)+'</span></span><b>'+money(x.totalCost)+'</b></div>';
+      }).join(""));
+  }
+  var paymentsHTML=payments.length?detailSection("Payments",payments.map(function(x){
+      return '<div class="listitem"><span style="flex:1;min-width:200px"><b>'+esc(x.kind)+'</b>'
+        +'<br><span class="small">'+fmtDate(x.date)+(x.ref?" · "+esc(x.ref):"")
+        +(x.method?" · "+esc(x.method):"")+'</span></span><b>'+money(x.amount)+'</b></div>';
+    }).join("")):"";
+  openModal(p.name+(p.company?" — "+p.company:""),
+    '<div class="grid kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">'+kpis+'</div>'
+    +detailSection("Party Details",detailSpec([
+      ["Party ID",p.id],["Type",isCust?"Customer":"Supplier"],["Name",p.name],["Company",p.company],
+      ["Phone",p.phone],["Email",p.email],["Address",p.address],["Country",p.country],
+      ["GSTIN / Tax ID",p.tax],
+      isCust?["Category",p.category]:null,
+      isCust?["Credit Limit",money(p.creditLimit||0)]:null,
+      ["Opening Balance",money(p.opening||0)],
+      [isCust?"Udhaar Due (Balance)":"Balance Payable",money(balance)],
+      !isCust&&p.bank?["Bank",p.bank]:null,
+      p.notes?["Notes",p.notes]:null
+    ]))
+    +detailSection("Sales",salesHTML)
+    +detailSection("Quotations",quotesHTML)
+    +detailSection(isCust?"Purchases by This Customer":"Purchases",purchasesHTML)
+    +extraHTML+paymentsHTML,
+    '<button class="btn ghost" data-action="modal-close">Close</button>'
+    +(isCust?'<button class="btn gold" data-action="buyback-for-customer" data-id="'+id+'">Buyback / Exchange</button>':"")
+    +'<button class="btn ghost" data-action="'+(isCust?"customer-edit":"supplier-edit")+'" data-id="'+id+'">Edit</button>',true);
+}
+
+/* Category / colour details: summary plus every matching stone. */
+function groupDetail(kind,value){
+  var list=liveGems().filter(function(g){
+    return kind==="category"?g.category===value:g.colour===value;
+  }).sort(function(a,b){return String(a.name).localeCompare(String(b.name));});
+  var avail=list.filter(function(g){return g.status==="Available";});
+  var body='<div class="grid kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">'
+    +kpi("Stones",list.length,(kind==="category"?"Category":"Colour")+" · "+value)
+    +kpi("Available",avail.length,"Ready for sale")
+    +kpi("Total Weight",ct(list.reduce(function(a,g){return a+g.carat*(g.qty||1);},0)),"All matching stones")
+    +kpi("Available Stock Value",money(avail.reduce(function(a,g){return a+g.carat*g.sellingRate;},0)),"At selling rates")
+    +'</div>'
+    +detailSection("Matching Gemstones",list.length?list.map(function(g){
+        return '<button type="button" class="detail-gemrow" data-action="gem-view" data-id="'+g.id+'">'
+          +'<span class="thumb">'+gemSVG(g,30)+'</span>'
+          +'<span style="flex:1;min-width:0"><b>'+esc(g.name)+'</b><br><span class="small">'+g.id+" · "
+          +esc(g.category)+" · "+esc(g.colour)+" · "+ct(g.carat)
+          +(g.certNo?" · "+esc(g.certLab)+" "+esc(g.certNo):"")+'</span></span>'
+          +'<span style="text-align:right"><b>'+money(g.carat*g.sellingRate)+'</b>'
+          +'<br><span class="small">'+money(g.sellingRate)+"/ct</span></span>"
+          +statusPill(g.status)+'</button>';
+      }).join("")
+      :detailEmpty("No stones in stock for this "+kind+" yet."));
+  openModal((kind==="category"?"Category":"Colour")+" — "+value,body,
+    '<button class="btn ghost" data-action="modal-close">Close</button>'
+    +'<button class="btn gold" data-action="dash-group-stock" data-kind="'+kind+'" data-value="'+esc(value)+'">Open in Inventory</button>',true);
 }
 var formPhotos=[],photoStream=null,photoFacing="environment";
 function renderFormPhotos(){
@@ -5188,6 +5666,17 @@ document.addEventListener("click",function(ev){
   else if(a==="confirm-yes"){ closeModal(); if(confirmCb)confirmCb(); confirmCb=null; }
   else if(a==="dash-range"){ dashRange=el.getAttribute("data-r"); render(); }
   else if(a==="dash-period"){ dashPeriod=Number(el.getAttribute("data-d"))||30; render(); }
+  else if(a==="dash-search-pick"){ pickDashSuggestion(dashSearchItems[Number(el.getAttribute("data-i"))]); }
+  else if(a==="dash-search-clear"){
+    dashSearchQ=""; dashSearchOpen=false; dashSearchActive=-1; refreshDashSearch();
+    var dsi=document.getElementById("dashSearch"); if(dsi)dsi.focus();
+  }
+  else if(a==="dash-group-stock"){
+    stockF.q=el.getAttribute("data-value")||"";
+    stockF.cat=el.getAttribute("data-kind")==="category"?stockF.q:"";
+    stockF.status=""; stockF.origin=""; stockF.page=1;
+    closeModal(); go("stock");
+  }
   else if(a==="ds-cust-pick"){ dsCustId=id; dsCustQ=""; refreshDirectSell(); }
   /* Add a new party without leaving the Sale screen: capture the sale
      details typed so far, then open the party form over the sale. */
@@ -5630,35 +6119,8 @@ document.addEventListener("click",function(ev){
   else if(a==="customer-edit"){ if(guard())partyForm("customer",custById(id)); }
   else if(a==="supplier-add"){ if(guard())partyForm("supplier"); }
   else if(a==="supplier-edit"){ if(guard())partyForm("supplier",suppById(id)); }
-  else if(a==="customer-view"){
-    var c=custById(id), sales=S.sales.filter(function(s){return s.customerId===id;});
-    var quotes=S.quotations.filter(function(s){return s.customerId===id;});
-    openModal(c.name,'<div class="grid kpis" style="grid-template-columns:repeat(3,1fr)">'
-      +kpi("Total Sales",money(sales.reduce(function(x,s){return x+s.total;},0)),sales.length+" invoices")
-      +kpi("Udhaar Due",money(sales.reduce(function(x,s){return x+Math.max(0,s.total-s.paid);},0)),"Credit limit "+money(c.creditLimit||0))
-      +kpi("Quotations",quotes.length,quotes.map(function(q){return q.id;}).join(", ")||"—")
-      +'</div><p class="small mt">'+esc(c.company||"")+" · "+esc(c.phone)+" · "+esc(c.email)+"<br>"+esc(c.address||"")
-      +(c.notes?"<br>Note: "+esc(c.notes):"")+'</p>'
-      +(sales.length?'<h3 class="mt">Purchase History</h3>'+sales.map(function(s){
-          return '<div class="listitem"><span style="flex:1"><b>'+s.id+'</b> · '+fmtDate(s.date)+'<br><span class="small">'
-          +s.items.map(function(i){return esc(i.name);}).join(", ")+'</span></span><b>'+money(s.total)+'</b>'+statusPill(s.status)+'</div>';
-        }).join(""):'<p class="small mt">No purchases yet.</p>'),
-      '<button class="btn gold" data-action="buyback-for-customer" data-id="'+id+'">Buyback / Exchange</button>'
-      +'<button class="btn ghost" data-action="customer-edit" data-id="'+id+'">Edit</button>',true);
-  }
-  else if(a==="supplier-view"){
-    var sp=suppById(id), ps=S.purchases.filter(function(s){return s.supplierId===id;});
-    openModal(sp.company||sp.name,'<div class="grid kpis" style="grid-template-columns:repeat(3,1fr)">'
-      +kpi("Total Purchases",money(ps.reduce(function(x,s){return x+s.total;},0)),ps.length+" purchases")
-      +kpi("Paid",money(ps.reduce(function(x,s){return x+s.paid;},0)),"")
-      +kpi("Outstanding",money(ps.reduce(function(x,s){return x+Math.max(0,s.total-s.paid);},0)),"Balance to be paid")
-      +'</div><p class="small mt">'+esc(sp.name)+" · "+esc(sp.phone)+" · "+esc(sp.email)+"<br>"+esc(sp.address||"")+", "+esc(sp.country||"")+'</p>'
-      +(ps.length?'<h3 class="mt">Supplier Ledger</h3>'+ps.map(function(p){
-          return '<div class="listitem"><span style="flex:1"><b>'+p.id+'</b> · '+fmtDate(p.date)+'<br><span class="small">'+esc(p.invoiceNo||"")+" · "+p.items+' items</span></span>'
-          +'<span style="text-align:right"><b>'+money(p.total)+'</b><br><span class="small">Balance '+money(Math.max(0,p.total-p.paid))+'</span></span></div>';
-        }).join(""):'<p class="small mt">No purchases yet.</p>'),
-      '<button class="btn ghost" data-action="supplier-edit" data-id="'+id+'">Edit</button>',true);
-  }
+  else if(a==="customer-view"){ partyDetail("customer",id); }
+  else if(a==="supplier-view"){ partyDetail("supplier",id); }
   else if(a==="supplier-pay"){
     if(!guard())return;
     var pp=S.purchases.filter(function(x){return x.id===id;})[0];
@@ -6459,7 +6921,11 @@ document.addEventListener("input",function(ev){
     saveLayout(function(cfg){cfg[lk]=lv;},false);
     return;
   }
-  if(e.id==="logQ"){ logQ=e.value; var lr=document.getElementById("logResults"); if(lr)lr.innerHTML=logRowsHTML(); }
+  if(e.id==="dashSearch"){
+    dashSearchQ=e.value; dashSearchOpen=!!e.value.trim(); dashSearchActive=-1;
+    refreshDashSearch();
+  }
+  else if(e.id==="logQ"){ logQ=e.value; var lr=document.getElementById("logResults"); if(lr)lr.innerHTML=logRowsHTML(); }
   else if(e.id==="bb_policy"||e.id==="bb_valuation"||e.id==="bb_deduction"||e.id==="bb_charges"||e.id==="bb_original"){
     if(e.id==="bb_policy"||e.id==="bb_original"){
       var vv=document.getElementById("bb_valuation");
@@ -6555,6 +7021,40 @@ document.getElementById("overlay").addEventListener("click",function(ev){
 });
 document.getElementById("globalSearch").addEventListener("keydown",function(ev){
   if(ev.key==="Enter"){ ev.preventDefault(); document.querySelector('[data-action="global-search"]').click(); }
+});
+/* Dashboard search: arrow keys move through suggestions, Enter opens the
+   highlighted (or first) suggestion, Escape closes the list. */
+document.addEventListener("keydown",function(ev){
+  var el=ev.target;
+  if(!el||el.id!=="dashSearch")return;
+  if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){
+    if(!dashSearchItems.length)return;
+    ev.preventDefault();
+    dashSearchOpen=true;
+    dashSearchActive=ev.key==="ArrowDown"
+      ? Math.min(dashSearchItems.length-1,dashSearchActive+1)
+      : Math.max(0,dashSearchActive-1);
+    refreshDashSearch();
+    var act=document.querySelector(".dsug.active");
+    if(act&&act.scrollIntoView)act.scrollIntoView({block:"nearest"});
+  }else if(ev.key==="Enter"){
+    ev.preventDefault();
+    if(dashSearchItems.length)
+      pickDashSuggestion(dashSearchItems[dashSearchActive>=0?dashSearchActive:0]);
+    else if(dashSearchQ.trim())toast("No match for “"+esc(dashSearchQ.trim())+"”");
+  }else if(ev.key==="Escape"){
+    dashSearchOpen=false; dashSearchActive=-1; refreshDashSearch();
+  }
+});
+document.addEventListener("focusin",function(ev){
+  if(ev.target&&ev.target.id==="dashSearch"&&dashSearchQ.trim()&&!dashSearchOpen){
+    dashSearchOpen=true; refreshDashSearch();
+  }
+});
+document.addEventListener("click",function(ev){
+  if(!dashSearchOpen)return;
+  if(ev.target.closest&&ev.target.closest(".dash-search-panel"))return;
+  dashSearchOpen=false; dashSearchActive=-1; refreshDashSearch();
 });
 if(window.gemstoneDesktop && window.gemstoneDesktop.onUpdateStatus){
   window.gemstoneDesktop.onUpdateStatus(function(msg){
