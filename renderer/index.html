@@ -988,7 +988,7 @@ video.scan,video.livecam{border-radius:14px}
 .ds-cartline{display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .ds-cartline .cr-main{flex:1;min-width:130px;overflow-wrap:break-word}
 .ds-rate{width:128px}
-.ds-terms{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+.ds-discount{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
 .pay-split{margin-top:16px}
 .pay-row{display:grid;grid-template-columns:minmax(120px,1fr) 132px minmax(110px,1fr) auto auto;gap:9px;align-items:end;margin-bottom:9px}
 .pay-row>div{min-width:0}
@@ -998,6 +998,11 @@ video.scan,video.livecam{border-radius:14px}
 .pay-msg{margin-top:10px}
 .ds-complete{width:100%;justify-content:center;margin-top:14px}
 .ds-complete:disabled{opacity:.45;cursor:not-allowed}
+.pay-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ds-manual{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.ds-manual .span2{grid-column:span 2}
+.ds-manual>div{min-width:0}
+@media(max-width:640px){.ds-manual{grid-template-columns:1fr}.ds-manual .span2{grid-column:span 1}}
 .doc-pay-split{margin-top:16px}
 .doc-pay-split .lab{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8A7F6D;font-weight:700;margin-bottom:7px}
 .doc-pay-split table{width:100%;border-collapse:collapse}
@@ -1010,7 +1015,7 @@ video.scan,video.livecam{border-radius:14px}
 @media(max-width:640px){
   .pay-row{grid-template-columns:1fr 1fr}
   .pay-row .pay-ref{grid-column:span 2}
-  .ds-terms{grid-template-columns:1fr 1fr}
+  .ds-discount{grid-template-columns:1fr 1fr}
   .ds-rate{width:118px}
 }
 .donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
@@ -1528,17 +1533,17 @@ function seed(){
     seq:{gem:1019,inv:104,quote:57,parcel:4,purchase:3,customer:6,supplier:5,order:1,approval:6,buyback:1,transfer:1,creditNote:1},
     gems:gems,
     customers:[
-      {id:"CUS-1",name:"Rajesh Malhotra",company:"Malhotra Jewels",phone:"+91 98110 22334",email:"rajesh@malhotrajewels.example",address:"Karol Bagh, New Delhi",country:"India",tax:"07AAKCM1234F1Z5",category:"Wholesale",creditLimit:1000000,opening:0,terms:"30 days",notes:"Prefers unheated sapphires",deleted:false},
-      {id:"CUS-2",name:"Priya Sharma",company:"Priya Fine Jewellery",phone:"+91 98220 44556",email:"priya@priyafine.example",address:"Bandra West, Mumbai",country:"India",tax:"27AAHCP5678K1Z2",category:"Retailer",creditLimit:500000,opening:0,terms:"15 days",notes:"Emerald and ruby buyer",deleted:false},
-      {id:"CUS-3",name:"Ahmed Al Mansoor",company:"Al Mansoor Gems LLC",phone:"+971 50 123 4567",email:"ahmed@almansoor.example",address:"Gold Souk, Dubai",country:"UAE",tax:"",category:"Exporter",creditLimit:2500000,opening:0,terms:"Advance",notes:"Export orders, needs certificates",deleted:false},
-      {id:"CUS-4",name:"Kavita Verma",company:"",phone:"+91 99301 77889",email:"kavita.verma@example.com",address:"Salt Lake, Kolkata",country:"India",tax:"",category:"Retail",creditLimit:100000,opening:0,terms:"Cash",notes:"",deleted:false},
-      {id:"CUS-5",name:"Suresh Patel",company:"Patel Gems & Co.",phone:"+91 98980 11223",email:"suresh@patelgems.example",address:"Mahidharpura, Surat",country:"India",tax:"24AAQFP9012M1Z8",category:"Wholesale",creditLimit:750000,opening:0,terms:"21 days",notes:"Parcel buyer",deleted:false}
+      {id:"CUS-1",name:"Rajesh Malhotra",company:"Malhotra Jewels",phone:"+91 98110 22334",email:"rajesh@malhotrajewels.example",address:"Karol Bagh, New Delhi",country:"India",tax:"07AAKCM1234F1Z5",category:"Wholesale",creditLimit:1000000,opening:0,notes:"Prefers unheated sapphires",deleted:false},
+      {id:"CUS-2",name:"Priya Sharma",company:"Priya Fine Jewellery",phone:"+91 98220 44556",email:"priya@priyafine.example",address:"Bandra West, Mumbai",country:"India",tax:"27AAHCP5678K1Z2",category:"Retailer",creditLimit:500000,opening:0,notes:"Emerald and ruby buyer",deleted:false},
+      {id:"CUS-3",name:"Ahmed Al Mansoor",company:"Al Mansoor Gems LLC",phone:"+971 50 123 4567",email:"ahmed@almansoor.example",address:"Gold Souk, Dubai",country:"UAE",tax:"",category:"Exporter",creditLimit:2500000,opening:0,notes:"Export orders, needs certificates",deleted:false},
+      {id:"CUS-4",name:"Kavita Verma",company:"",phone:"+91 99301 77889",email:"kavita.verma@example.com",address:"Salt Lake, Kolkata",country:"India",tax:"",category:"Retail",creditLimit:100000,opening:0,notes:"",deleted:false},
+      {id:"CUS-5",name:"Suresh Patel",company:"Patel Gems & Co.",phone:"+91 98980 11223",email:"suresh@patelgems.example",address:"Mahidharpura, Surat",country:"India",tax:"24AAQFP9012M1Z8",category:"Wholesale",creditLimit:750000,opening:0,notes:"Parcel buyer",deleted:false}
     ],
     suppliers:[
-      {id:"SUP-1",name:"Mohan Lal Agarwal",company:"Agarwal Gem Exports",phone:"+91 94140 55667",email:"mohan@agarwalgems.example",address:"Johari Bazaar, Jaipur",country:"India",tax:"08AAKCA3456P1Z9",opening:0,terms:"30 days",bank:"SBI Jaipur",deleted:false},
-      {id:"SUP-2",name:"Nimal Perera",company:"Ceylon Sapphire House",phone:"+94 77 123 4567",email:"nimal@ceylonsapphire.example",address:"Ratnapura",country:"Sri Lanka",tax:"",opening:0,terms:"Advance 50%",bank:"",deleted:false},
-      {id:"SUP-3",name:"Joseph Mwangi",company:"East Africa Gem Traders",phone:"+254 722 345678",email:"joseph@eagt.example",address:"Nairobi",country:"Kenya",tax:"",opening:0,terms:"45 days",bank:"",deleted:false},
-      {id:"SUP-4",name:"Li Wei",company:"Guangzhou Crystal Co.",phone:"+86 138 0000 0000",email:"liwei@gzcrystal.example",address:"Guangzhou",country:"China",tax:"",opening:0,terms:"Advance",bank:"",deleted:false}
+      {id:"SUP-1",name:"Mohan Lal Agarwal",company:"Agarwal Gem Exports",phone:"+91 94140 55667",email:"mohan@agarwalgems.example",address:"Johari Bazaar, Jaipur",country:"India",tax:"08AAKCA3456P1Z9",opening:0,bank:"SBI Jaipur",deleted:false},
+      {id:"SUP-2",name:"Nimal Perera",company:"Ceylon Sapphire House",phone:"+94 77 123 4567",email:"nimal@ceylonsapphire.example",address:"Ratnapura",country:"Sri Lanka",tax:"",opening:0,bank:"",deleted:false},
+      {id:"SUP-3",name:"Joseph Mwangi",company:"East Africa Gem Traders",phone:"+254 722 345678",email:"joseph@eagt.example",address:"Nairobi",country:"Kenya",tax:"",opening:0,bank:"",deleted:false},
+      {id:"SUP-4",name:"Li Wei",company:"Guangzhou Crystal Co.",phone:"+86 138 0000 0000",email:"liwei@gzcrystal.example",address:"Guangzhou",country:"China",tax:"",opening:0,bank:"",deleted:false}
     ],
     purchases:[
       {id:"PUR-1",date:daysAgo(26),supplierId:"SUP-1",invoiceNo:"AGE/2026/118",type:"Cut & Polished",warehouse:"Showroom",items:3,total:1045800,paid:800000,method:"Bank Transfer",notes:"Ruby, emerald, sapphire lot"},
@@ -1551,8 +1556,8 @@ function seed(){
       {id:"INV-103",date:today(),customerId:"CUS-5",items:[{gemId:"PARCEL",name:"Amethyst parcel (partial) — 20.00 ct",carat:20,rate:1500,amount:30000,cost:16000}],subtotal:30000,discountPct:0,discount:0,taxPct:3,tax:900,total:30900,paid:30900,method:"Cash",salesperson:"Owner",status:"Paid",notes:"Partial parcel sale"}
     ],
     quotations:[
-      {id:"QTN-55",date:daysAgo(3),customerId:"CUS-3",gemIds:["GEM-1001","GEM-1003"],total:945820,validTill:daysAgo(-11),status:"Sent",terms:"Prices valid till validity date. Export packing included."},
-      {id:"QTN-56",date:daysAgo(1),customerId:"CUS-4",gemIds:["GEM-1012"],total:51450,validTill:daysAgo(-13),status:"Draft",terms:""}
+      {id:"QTN-55",date:daysAgo(3),customerId:"CUS-3",gemIds:["GEM-1001","GEM-1003"],total:945820,validTill:daysAgo(-11),status:"Sent"},
+      {id:"QTN-56",date:daysAgo(1),customerId:"CUS-4",gemIds:["GEM-1012"],total:51450,validTill:daysAgo(-13),status:"Draft"}
     ],
     orders:[],
     approvals:[
@@ -1871,8 +1876,8 @@ var TITLES={
  cards:["Tags & Gem Cards","Real card size 85.6 mm x 53.98 mm — QR code only, download PDF or image, and print"],
  barcode:["Barcode & QR Codes","Scan to open the profile — print labels"],
  certs:["Grading & Certification","Verified certificates kept separate from user-entered grading"],
- sales:["Sale","Direct Sell, cart, discount, GST, split payment and invoices"],
- directsell:["Direct Sell","Sell existing stock by Gem ID or barcode — split payment across modes"],
+ sales:["Sale","Direct Sell for non-inventory stock, cart, discount, GST, half payment / Udhaar and invoices"],
+ directsell:["Direct Sell","Sell stock that is not in inventory — enter the item details manually"],
  orders:["Orders","Gold and silver items made with selected gemstones"],
  quotes:["Quotations","Quotation to invoice conversion"],
  ordersquotes:["Orders & Quotations","Gold and silver item orders, and quotations to invoice conversion"],
@@ -1897,6 +1902,8 @@ var cardTpl="luxury", cardShowPrice=true, cardSel={}, cardQ="";
 var invTpl="standard";
 var reportType="category";
 var quoteCart=[];
+var saleQ="", quoteQ="", labelQ="";
+var quoteF={cust:"",valid:""};
 var orderGems=[], orderGemQ="", approvalFilter="All";
 
 function alertsList(){
@@ -1990,7 +1997,10 @@ var dsCustId="", dsCustQ="";
 /* Direct Sell (Sales section) state + split-payment rows.
    A payment row is {method, amount, ref}; amount stays a string while typing. */
 var PAY_MODES=["Cash","UPI","Card","Bank Transfer","Cheque","Other"];
-var dsQ="", dsCart=[], dsDisc="0", dsTax="";
+var dsCart=[], dsDisc="0", dsTax="";
+/* Direct Sell is for stock that is NOT in inventory: the item details are
+   entered manually here and never taken from, or written to, inventory. */
+var dsManual={name:"",category:"",colour:"",shape:"",carat:"",qty:"1",rate:""};
 var dsPay=[{method:"Cash",amount:"",ref:""}];
 var salePay=[{method:"Cash",amount:"",ref:""}];
 var KARAT_COLORS=["#B08B3C","#2FBF71","#3B82F6","#A855F7","#F59E0B","#14B8A6","#EC4899","#E45858"];
@@ -2041,8 +2051,8 @@ function pageKpis(v){
       ["Under Certification",gems.filter(function(g){return g.status==="Under Certification";}).length,"At the laboratory","i-search","#3B82F6"]],
     directsell:[["Invoices",S.sales.length,"All time","i-receipt","#B08B3C"],
       ["Total Sales",moneyShort(salesTot),"Including GST","i-cart","#2FBF71"],
-      ["Receivables",moneyShort(custDue),custDue?"<b class='bad'>To be collected</b>":"All clear","i-wallet","#F59E0B"],
-      ["Available Stones",avail.length,"Ready to sell","i-cube","#3B82F6"]],
+      ["Udhaar Due",moneyShort(custDue),custDue?"<b class='bad'>Balance due from customers</b>":"All clear","i-wallet","#F59E0B"],
+      ["Customers",S.customers.filter(function(c){return !c.deleted;}).length,"Active customer profiles","i-users","#3B82F6"]],
     sales:[["Invoices",S.sales.length,"All time","i-receipt","#B08B3C"],
       ["Total Sales",moneyShort(salesTot),"Including GST","i-cart","#2FBF71"],
       ["Receivables",moneyShort(custDue),custDue?"<b class='bad'>To be collected</b>":"All clear","i-wallet","#F59E0B"],
@@ -2233,7 +2243,7 @@ function payMethodLabel(p){
   return p.method==="Other"&&p.ref?"Other ("+p.ref+")":p.method;
 }
 function payMethodSummary(split){
-  if(!split||!split.length)return "Credit";
+  if(!split||!split.length)return "Udhaar";
   var seen=[];
   split.forEach(function(p){ if(seen.indexOf(p.method)<0)seen.push(p.method); });
   return seen.join(" + ");
@@ -2253,7 +2263,7 @@ function salePaymentSplit(s){
     if(!seenIds[p.id])split.push({method:p.method||"Cash",amount:r2(p.amount),ref:p.note||""});
   });
   var sum=r2(split.reduce(function(a,p){return a+p.amount;},0));
-  if(s.paid>sum+0.01)split.push({method:s.method&&s.method!=="Credit"?s.method:"Cash",amount:r2(s.paid-sum),ref:""});
+  if(s.paid>sum+0.01)split.push({method:s.method&&s.method!=="Credit"&&s.method!=="Udhaar"?s.method:"Cash",amount:r2(s.paid-sum),ref:""});
   return split.filter(function(p){return p.amount>0;});
 }
 function payRowsHTML(prefix,rows){
@@ -2272,59 +2282,59 @@ function payRowsHTML(prefix,rows){
   }).join("");
 }
 function payStateFor(prefix){ return prefix==="ds"?dsPay:salePay; }
+/* Half payment / full Udhaar shortcuts, shared by Sale and Direct Sell. */
+function payQuickHTML(prefix){
+  return '<div class="pay-quick">'
+    +'<button type="button" class="btn sm ghost" data-action="'+prefix+'-pay-half">Pay Half Now</button>'
+    +'<button type="button" class="btn sm ghost" data-action="'+prefix+'-pay-full">Pay Full</button>'
+    +'<button type="button" class="btn sm ghost" data-action="'+prefix+'-pay-udhaar">Full Udhaar</button></div>'
+    +'<p class="small" style="margin-top:6px">Pay half now and the remaining balance stays as Udhaar against the customer, or keep the full amount on Udhaar.</p>';
+}
 
 /* ---- Direct Sell (Sales section) ---- */
 function dsTotals(){
-  var sub=r2(dsCart.reduce(function(a,c){var g=gemById(c.gemId);return a+(g?g.carat*c.rate:0);},0));
+  var sub=r2(dsCart.reduce(function(a,c){return a+(Number(c.carat)||0)*(Number(c.rate)||0);},0));
   var discPct=Math.min(100,Math.max(0,Number(dsDisc)||0));
   var taxPct=dsTax===""?(S.settings.taxPct||0):Math.max(0,Number(dsTax)||0);
   var disc=r2(sub*discPct/100), tax=r2((sub-disc)*taxPct/100);
   return {sub:sub,discPct:discPct,disc:disc,taxPct:taxPct,tax:tax,total:r2(sub-disc+tax)};
 }
-function dsGemMatches(g,q){
+/* Stone selection is search-first everywhere: no stone list is shown until
+   the user types a Gem ID, gem name, category or colour. */
+var STONE_SEARCH_PH="Search by Gem ID, gem name, category or colour\u2026";
+function stoneMatches(g,q){
   var hay=(g.id+" "+g.name+" "+g.category+" "+(g.variety||"")+" "+(g.colour||"")+" "+(g.origin||"")+" "+(g.certNo||"")).toLowerCase();
   return q.toLowerCase().split(/\s+/).filter(Boolean).every(function(t){return hay.indexOf(t)>=0;});
 }
-function dsResultsHTML(){
-  var q=dsQ.trim();
-  var avail=liveGems().filter(function(g){return g.status==="Available";});
-  var matches=q?avail.filter(function(g){return dsGemMatches(g,q);}):avail;
-  if(q&&!matches.length){
-    var exact=liveGems().filter(function(g){return g.id.toLowerCase()===q.toLowerCase();})[0];
-    if(exact)return '<p class="small"><b>'+esc(exact.id)+'</b> '+esc(exact.name)+' is '+esc(exact.status)+' — only Available stock can be sold.</p>';
-    return '<p class="small">No available stock matches &ldquo;<b>'+esc(q)+'</b>&rdquo;. Try a Gem ID, barcode, gem name or category.</p>';
-  }
-  if(!matches.length)return '<p class="small">No stock is available for sale right now.</p>';
-  return matches.slice(0,8).map(function(g){
-      var inCart=dsCart.some(function(c){return c.gemId===g.id;});
-      return '<div class="ds-result"><span class="thumb">'+gemSVG(g,30)+'</span>'
-        +'<span class="cr-main"><b>'+esc(g.name)+'</b><br><span class="small">'+g.id+' · '+esc(g.category)
-        +' · '+ct(g.carat)+' · '+money(g.sellingRate)+'/ct · '+money(g.carat*g.sellingRate)+'</span></span>'
-        +'<button type="button" class="btn sm '+(inCart?"ghost":"gold")+'" data-action="ds-add" data-id="'+g.id+'"'
-        +(inCart?" disabled":"")+'>'+(inCart?"In Cart":"Add")+'</button></div>';
-    }).join("")
-    +(matches.length>8?'<p class="small" style="margin-top:8px">Showing the first 8 of '+matches.length+' — refine your search to see more.</p>':"")
-    +(!q?'<p class="small" style="margin-top:8px">Available stock — scan a barcode, type a Gem ID, or search by name or category.</p>':"");
+function stoneSearchHint(){
+  return '<p class="small mt">Type a Gem ID, gem name, category or colour to search \u2014 matching stones will appear here.</p>';
+}
+function stoneNoMatch(q){
+  return '<p class="small mt">No stones match &ldquo;<b>'+esc(q)+'</b>&rdquo;. Try a Gem ID, gem name, category or colour.</p>';
 }
 function dsSummaryHTML(){
   var t=dsTotals(), paid=payRowsTotal(dsPay), bal=r2(t.total-paid);
+  var cust=dsSelectedCustomer(), custName=cust?cust.name:"the customer";
   var msg;
-  if(!dsCart.length)msg='<div class="alert pay-msg"><span>Add at least one gem from stock to complete the sale.</span></div>';
-  else if(bal>0.005)msg='<div class="alert pay-msg"><span>Payment is short by <b>'+money(bal,1)+'</b> — the total paid must match the sale total of <b>'+money(t.total,1)+'</b>.</span></div>';
-  else if(bal<-0.005)msg='<div class="alert red pay-msg"><span>Payment is <b>'+money(-bal,1)+'</b> more than the sale total — reduce a payment amount so the total paid matches <b>'+money(t.total,1)+'</b>.</span></div>';
-  else msg='<div class="alert green pay-msg"><span>Payment matches the sale total — ready to complete the sale.</span></div>';
+  if(!dsCart.length)msg='<div class="alert pay-msg"><span>Enter the item details on the left and add at least one item to complete the sale.</span></div>';
+  else if(bal<-0.005)msg='<div class="alert red pay-msg"><span>Payment is <b>'+money(-bal,1)+'</b> more than the sale total — reduce a payment amount.</span></div>';
+  else if(bal>0.005&&paid>0)msg='<div class="alert pay-msg"><span><b>'+money(paid,1)+'</b> paid now — the balance of <b>'+money(bal,1)+'</b> will go to Udhaar against <b>'+esc(custName)+'</b>.</span></div>';
+  else if(bal>0.005)msg='<div class="alert pay-msg"><span>Full amount of <b>'+money(bal,1)+'</b> will go to Udhaar against <b>'+esc(custName)+'</b> — nothing to pay now.</span></div>';
+  else msg='<div class="alert green pay-msg"><span>Paid in full — ready to complete the sale.</span></div>';
   return '<div class="pay-summary">'
     +'<div><span>Subtotal</span><span>'+money(t.sub,1)+'</span></div>'
     +'<div><span>Discount ('+t.discPct+'%)</span><span>− '+money(t.disc,1)+'</span></div>'
     +'<div><span>GST / Tax ('+t.taxPct+'%)</span><span>'+money(t.tax,1)+'</span></div>'
     +'<div class="grand"><span>Sale Total</span><span>'+money(t.total,1)+'</span></div>'
-    +'<div><span>Total Paid</span><span>'+money(paid,1)+'</span></div>'
-    +'<div><span>'+(bal<0?"Excess":"Balance")+'</span><span>'+money(Math.abs(bal),1)+'</span></div></div>'
+    +'<div><span>Total Paid Now</span><span>'+money(paid,1)+'</span></div>'
+    +'<div><span>'+(bal<0?"Excess":"Balance Due / Udhaar")+'</span><span>'+money(Math.abs(bal),1)+'</span></div></div>'
     +msg;
 }
 function dsReady(){
   var t=dsTotals();
-  return dsCart.length>0&&t.total>0&&Math.abs(r2(t.total-payRowsTotal(dsPay)))<=0.005;
+  /* Half payment and full Udhaar are allowed: paid may be less than the
+     total (the balance becomes Udhaar), but never more than the total. */
+  return dsCart.length>0&&t.total>0&&payRowsTotal(dsPay)<=t.total+0.005;
 }
 function refreshDsSummary(){
   var box=document.getElementById("dsSummary");
@@ -2339,31 +2349,43 @@ function refreshDsSummary(){
 function directSellHTML(c){
   var t=dsTotals();
   var cartHTML=dsCart.length?dsCart.map(function(item,i){
-      var g=gemById(item.gemId); if(!g)return "";
-      return '<div class="ds-cartline"><span class="thumb">'+gemSVG(g,30)+'</span>'
-        +'<span class="cr-main"><b>'+esc(g.name)+'</b><br><span class="small">'+g.id+' · '+esc(g.category)+' · '+ct(g.carat)+'</span></span>'
+      return '<div class="ds-cartline"><span class="thumb"><svg width="30" height="30"><use href="#i-gem"/></svg></span>'
+        +'<span class="cr-main"><b>'+esc(item.name)+'</b><br><span class="small">'
+        +esc([item.category,item.colour,item.shape].filter(Boolean).join(" · "))
+        +' · '+ct(item.carat)+' · '+(item.qty||1)+' pcs · Non-inventory stock</span></span>'
         +'<span class="ds-rate"><label class="fl">Rate /ct</label>'
-        +'<input type="number" min="0" step="0.01" inputmode="decimal" value="'+esc(item.rate)+'" data-ds-rate="'+i+'" aria-label="Rate per carat for '+g.id+'"></span>'
-        +'<b id="dsAmt-'+g.id+'">'+money(g.carat*item.rate)+'</b>'
-        +'<button type="button" class="btn sm danger" data-action="ds-remove" data-i="'+i+'" aria-label="Remove '+g.id+' from cart">✕</button></div>';
+        +'<input type="number" min="0" step="0.01" inputmode="decimal" value="'+esc(item.rate)+'" data-ds-rate="'+i+'" aria-label="Rate per carat for '+esc(item.name)+'"></span>'
+        +'<b id="dsAmt-'+i+'">'+money(item.carat*item.rate)+'</b>'
+        +'<button type="button" class="btn sm danger" data-action="ds-remove" data-i="'+i+'" aria-label="Remove '+esc(item.name)+' from cart">✕</button></div>';
     }).join("")
-    :'<div class="empty" style="padding:26px 14px"><div class="big">Cart is empty</div>Scan a barcode or search stock on the left and add a gem.</div>';
-  return '<div class="ds-panel"><div class="ds-head"><div><h4>Add Stock &amp; Complete Sale</h4>'
-    +'<div class="hint">Sell existing stock to the selected customer — add by Gem ID, barcode, name or category.</div></div>'
+    :'<div class="empty" style="padding:26px 14px"><div class="big">Cart is empty</div>Enter the gem / item details on the left and add the item.</div>';
+  var manualAmt=r2((Number(dsManual.carat)||0)*(Number(dsManual.rate)||0));
+  return '<div class="ds-panel"><div class="ds-head"><div><h4>Direct Sell — Stock Not in Inventory</h4>'
+    +'<div class="hint">For stock which is not in the inventory list. Enter the gem / item details manually — no inventory selection is needed, and inventory stock is not changed.</div></div>'
     +'<span class="pill">Customer: '+esc(c.name)+'</span></div>'
     +'<div class="ds-grid">'
-    +'<div class="ds-col"><h5>Add Stock</h5>'
-    +'<div class="ds-searchrow"><span class="grow">'
-    +fld("Gem ID / Barcode / Search",inp("dsQ",dsQ,"text","Scan barcode, type Gem ID, name or category"))
-    +'</span><button type="button" class="btn gold" data-action="ds-add-exact" style="align-self:end">Add</button></div>'
-    +'<div class="ds-results" id="dsResults">'+dsResultsHTML()+'</div></div>'
+    +'<div class="ds-col"><h5>Enter Item Details</h5>'
+    +'<div class="ds-manual">'
+    +fld("Item / Gem Name *",inp("ds_m_name",dsManual.name,"text","e.g. Burmese Ruby"),"span2")
+    +fld("Category",sel("ds_m_category",catOptions(dsManual.category||"Ruby")
+      +'<option '+(dsManual.category==="Other Item"?"selected":"")+'>Other Item</option>'))
+    +fld("Colour",inp("ds_m_colour",dsManual.colour,"text","e.g. Deep Red"))
+    +fld("Shape",inp("ds_m_shape",dsManual.shape,"text","e.g. Oval"))
+    +fld("Quantity (pcs)",inp("ds_m_qty",dsManual.qty,"number","1"))
+    +fld("Weight (carat) *",caratInp("ds_m_carat",dsManual.carat,"3.24"))
+    +fld("Rate per carat (₹) *",inp("ds_m_rate",dsManual.rate,"number","e.g. 25000"))
+    +'</div>'
+    +'<div class="spread mt"><span class="small">Item Amount (weight × rate)</span><b id="dsManualAmt">'+money(manualAmt)+'</b></div>'
+    +'<button type="button" class="btn gold ds-complete" data-action="ds-add-manual">Add Item to Cart</button>'
+    +'</div>'
     +'<div class="ds-col"><h5>Cart ('+dsCart.length+')</h5>'+cartHTML
-    +'<div class="ds-terms">'
+    +'<div class="ds-discount">'
     +fld("Discount %",inp("ds_disc",dsDisc,"number"))
     +fld("GST / Tax %",inp("ds_tax",dsTax===""?S.settings.taxPct:dsTax,"number"))
     +'</div>'
-    +'<div class="pay-split"><h5>Payment — Split by Mode</h5>'
-    +'<div id="dsPayRows">'+payRowsHTML("ds",dsPay)+'</div>'
+    +'<div class="pay-split"><h5>Payment — Half Now / Udhaar</h5>'
+    +payQuickHTML("ds")
+    +'<div id="dsPayRows" style="margin-top:12px">'+payRowsHTML("ds",dsPay)+'</div>'
     +'<button type="button" class="btn sm ghost" data-action="ds-pay-add">+ Add Payment Mode</button>'
     +'<div id="dsSummary">'+dsSummaryHTML()+'</div>'
     +'<button type="button" class="btn gold ds-complete" id="dsCompleteBtn" data-action="ds-complete"'
@@ -2374,7 +2396,7 @@ function directSellPanelHTML(){
   var list=dsCustomers(), c=dsSelectedCustomer();
   if(!c){
     return '<div class="card"><h3>Direct Sell</h3>'
-      +'<div class="hint">Select a customer, add existing stock by Gem ID or barcode, and complete the sale.</div>'
+      +'<div class="hint">Select a customer, enter the details of stock that is not in inventory, and complete the sale.</div>'
       +'<div class="empty mt"><div class="big">No customers yet</div>Add a customer first, then sell to them here.'
       +'<div class="mt"><button class="btn gold" data-action="go" data-view="customers">Go to Customers</button></div></div></div>';
   }
@@ -2390,6 +2412,7 @@ function directSellPanelHTML(){
             +(x.company?" — "+esc(x.company):"")+' ('+esc(x.category||"Customer")+')</option>';
         }).join("")+'</select>')
     +'<div class="spread mt"><span class="small">Category</span><span class="pill">'+esc(c.category||"Customer")+'</span></div>'
+    +'<div class="spread mt"><span class="small">Balance Due / Udhaar</span><b>'+money(S.sales.filter(function(x){return x.customerId===c.id;}).reduce(function(a,x){return a+Math.max(0,x.total-x.paid);},0))+'</b></div>'
     +'</div></div>'
     +directSellHTML(c)
     +'</div>';
@@ -2819,11 +2842,8 @@ function gemCardHTML(g,tpl,showPrice,fmtOverride){
 /* ---- Gem Cards: search, select, download (PDF / image) and print ---- */
 function cardGems(){ return liveGems().filter(function(g){return g.status!=="Sold";}); }
 function cardChosen(){ return cardGems().filter(function(g){return cardSel[g.id];}); }
-function cardShowList(){ var c=cardChosen(); return c.length?c:cardGems().slice(0,6); }
-function cardMatches(g,q){
-  var hay=(g.id+" "+g.name+" "+g.category+" "+g.colour).toLowerCase();
-  return q.toLowerCase().split(/\s+/).filter(Boolean).every(function(t){return hay.indexOf(t)>=0;});
-}
+function cardShowList(){ return cardChosen(); }
+function cardMatches(g,q){ return stoneMatches(g,q); }
 function cardResultRow(g,mode){
   var sel=!!cardSel[g.id];
   var btn=mode==="selected"
@@ -2835,7 +2855,7 @@ function cardResultRow(g,mode){
 }
 function cardResultsHTML(){
   var q=cardQ.trim();
-  if(!q)return '<p class="small mt">Type in the search bar to find stones by Gemstone ID, name, category or colour, then select them for bulk cards.</p>';
+  if(!q)return '<p class="small mt">Type a Gem ID, gem name, category or colour to search, then select stones for bulk cards. Matching stones will appear here.</p>';
   var matches=cardGems().filter(function(g){return cardMatches(g,q);});
   if(!matches.length)return '<p class="small mt">No stones match &ldquo;<b>'+esc(q)+'</b>&rdquo;. Try a Gemstone ID, name, category or colour.</p>';
   return '<div class="small mt"><b>'+matches.length+'</b> matching stone'+(matches.length===1?"":"s")
@@ -2857,7 +2877,10 @@ function cardActionsHTML(g){
     +'<button class="btn sm ghost" data-action="card-print" data-id="'+g.id+'">Print</button></div>';
 }
 function cardsGridHTML(){
-  return cardShowList().map(function(g){
+  var list=cardShowList();
+  if(!list.length)return '<div class="card empty" style="grid-column:1/-1"><div class="big">No stones selected yet</div>'
+    +'Search above by Gem ID, gem name, category or colour and select stones to preview their gem cards here.</div>';
+  return list.map(function(g){
     return '<div>'+gemCardHTML(g,cardTpl,cardShowPrice)+cardActionsHTML(g)+'</div>';
   }).join("");
 }
@@ -3215,8 +3238,8 @@ VIEWS.cards=function(){
   +'<button class="btn ghost" data-action="cards-image">Download Image</button>'
   +'<button class="btn ghost" data-action="cards-print">Print</button>'
   +'<button class="btn ghost" data-action="go" data-view="barcode">Barcode Labels</button></div>'
-  +'<div class="small mt">Card size: <b>85.6 mm x 53.98 mm</b> (standard credit / ID card), QR code only. Search and select stones for bulk cards — if none are selected, the first 6 are shown. Selected: <b id="cardSelCount">'+chosen.length+'</b></div>'
-  +'<div class="row mt"><span style="flex:1;min-width:min(260px,100%)"><input id="cardQ" type="text" placeholder="Search by Gemstone ID, name, category or colour…" value="'+esc(cardQ)+'" aria-label="Search stones for bulk cards" autocomplete="off"></span>'
+  +'<div class="small mt">Card size: <b>85.6 mm x 53.98 mm</b> (standard credit / ID card), QR code only. Search by Gem ID, gem name, category or colour and select stones for bulk cards. Selected: <b id="cardSelCount">'+chosen.length+'</b></div>'
+  +'<div class="row mt"><span style="flex:1;min-width:min(260px,100%)"><input id="cardQ" type="text" placeholder="'+STONE_SEARCH_PH+'" value="'+esc(cardQ)+'" aria-label="Search stones for bulk cards" autocomplete="off"></span>'
   +'<button class="btn ghost" id="cardClearBtn" data-action="card-clear"'+(chosen.length?"":" disabled")+'>Clear Selection</button></div>'
   +'<div id="cardSelected">'+cardSelectedHTML()+'</div>'
   +'<div id="cardResults">'+cardResultsHTML()+'</div></div>'
@@ -3224,8 +3247,21 @@ VIEWS.cards=function(){
 };
 
 /* ================= Barcode & QR ================= */
+function labelResultsHTML(){
+  var q=labelQ.trim();
+  if(!q)return stoneSearchHint();
+  var matches=liveGems().filter(function(g){return g.status!=="Sold"&&stoneMatches(g,q);});
+  if(!matches.length)return stoneNoMatch(q);
+  return '<p class="small mt"><b>'+matches.length+'</b> matching stone'+(matches.length===1?"":"s")
+    +(matches.length>12?" — showing the first 12, refine your search to see more":"")+'</p>'
+    +'<div class="grid mt" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))">'
+    +matches.slice(0,12).map(function(g){
+      return '<div style="border:1px dashed #E8E2D3;border-radius:14px;padding:12px;text-align:center;background:var(--card)">'
+      +'<b>'+esc(g.name)+'</b><div class="small">'+g.id+' · '+ct(g.carat)+' · '+money(g.sellingRate*g.carat)+'</div>'
+      +'<div class="mt">'+barcodeSVG(g.id,150,44)+'</div><div class="mt">'+qrSVG(g.id,70)+'</div></div>';
+    }).join("")+'</div>';
+}
 VIEWS.barcode=function(){
-  var gems=liveGems().filter(function(g){return g.status!=="Sold";}).slice(0,12);
   return '<div class="grid cols2"><div class="card"><h3>Scan / Search by Barcode</h3>'
   +'<div class="hint">Connect a USB barcode scanner and scan — the scanner types the ID and presses Enter, and the profile opens immediately. You can also type the ID manually.</div>'
   +'<form id="scanForm"><div class="row mt"><span style="flex:1;min-width:200px"><input id="scanInput" type="text" placeholder="GEM-1001" autocomplete="off"></span>'
@@ -3233,14 +3269,10 @@ VIEWS.barcode=function(){
   +'<div class="row mt"><button class="btn ghost" data-action="camera-scan">Scan with Camera</button>'
   +'<span class="small">Camera scanning works in browsers that support the BarcodeDetector API.</span></div>'
   +'<div id="scanArea" class="mt"></div></div>'
-  +'<div class="card"><h3>Barcode Labels</h3><div class="hint">A unique barcode + QR for every stone. Reprint lost labels from here.</div>'
-  +'<div class="row mt"><button class="btn gold" data-action="labels-download">Labels Print File Download</button></div>'
-  +'<div class="grid mt" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))">'
-  +gems.map(function(g){
-    return '<div style="border:1px dashed #E8E2D3;border-radius:14px;padding:12px;text-align:center;background:var(--card)">'
-    +'<b>'+esc(g.name)+'</b><div class="small">'+ct(g.carat)+' · '+money(g.sellingRate*g.carat)+'</div>'
-    +'<div class="mt">'+barcodeSVG(g.id,150,44)+'</div><div class="mt">'+qrSVG(g.id,70)+'</div></div>';
-  }).join("")+'</div></div></div>';
+  +'<div class="card"><h3>Barcode Labels</h3><div class="hint">A unique barcode + QR for every stone. Search for a stone to reprint its label.</div>'
+  +'<div class="row mt"><span style="flex:1;min-width:min(260px,100%)"><input id="labelQ" type="text" placeholder="'+STONE_SEARCH_PH+'" value="'+esc(labelQ)+'" aria-label="Search stones for barcode labels" autocomplete="off"></span>'
+  +'<button class="btn gold" data-action="labels-download">Download All Labels Print File</button></div>'
+  +'<div id="labelResults">'+labelResultsHTML()+'</div></div></div>';
 };
 
 /* ================= Certification ================= */
@@ -3283,13 +3315,15 @@ function salePaySummaryHTML(){
   if(cart.length&&bal<-0.005)
     msg='<div class="alert red pay-msg"><span>Total paid is <b>'+money(-bal,1)+'</b> more than the sale total — reduce a payment amount.</span></div>';
   else if(cart.length&&bal>0.005&&paid>0)
-    msg='<div class="alert pay-msg"><span>Balance of <b>'+money(bal,1)+'</b> will remain due on this invoice.</span></div>';
+    msg='<div class="alert pay-msg"><span><b>'+money(paid,1)+'</b> paid now — the balance of <b>'+money(bal,1)+'</b> will go to Udhaar against the customer.</span></div>';
+  else if(cart.length&&bal>0.005)
+    msg='<div class="alert pay-msg"><span>Full amount of <b>'+money(bal,1)+'</b> will go to Udhaar against the customer — nothing to pay now.</span></div>';
   else if(cart.length&&paid>0)
     msg='<div class="alert green pay-msg"><span>Paid in full across '+payRowsClean(salePay).length+' payment mode'+(payRowsClean(salePay).length===1?"":"s")+'.</span></div>';
   return '<div class="pay-summary">'
     +'<div class="grand"><span>Sale Total</span><span>'+money(t.total,1)+'</span></div>'
-    +'<div><span>Total Paid</span><span>'+money(paid,1)+'</span></div>'
-    +'<div><span>'+(bal<0?"Excess":"Balance Due")+'</span><span>'+money(Math.abs(bal),1)+'</span></div></div>'+msg;
+    +'<div><span>Total Paid Now</span><span>'+money(paid,1)+'</span></div>'
+    +'<div><span>'+(bal<0?"Excess":"Balance Due / Udhaar")+'</span><span>'+money(Math.abs(bal),1)+'</span></div></div>'+msg;
 }
 function refreshSalePaySummary(){
   var box=document.getElementById("salePaySummary");
@@ -3305,7 +3339,7 @@ var INVOICE_COLS={
   tax:{label:"Tax",num:true,hideM:true,cell:function(s){return money(s.tax);}},
   total:{label:"Total",num:true,cell:function(s){return money(s.total);}},
   received:{label:"Received",num:true,hideM:true,cell:function(s){return money(s.paid);}},
-  balance:{label:"Balance",num:true,hideM:true,cell:function(s){return money(Math.max(0,s.total-s.paid));}},
+  balance:{label:"Balance Due / Udhaar",num:true,hideM:true,cell:function(s){return money(Math.max(0,s.total-s.paid));}},
   method:{label:"Method",hideM:true,cell:function(s){return esc(payMethodSummary(salePaymentSplit(s)));}},
   status:{label:"Status",cell:function(s){return statusPill(s.status);}}
 };
@@ -3317,7 +3351,7 @@ var CUSTOMER_COLS={
   country:{label:"Country",hideM:true,cell:function(c){return esc(c.country||"—");}},
   sales:{label:"Total Sales",num:true,cell:function(c){
     return money(S.sales.filter(function(s){return s.customerId===c.id;}).reduce(function(a,s){return a+s.total;},0));}},
-  outstanding:{label:"Outstanding",num:true,cell:function(c){
+  outstanding:{label:"Udhaar Due",num:true,cell:function(c){
     var due=S.sales.filter(function(s){return s.customerId===c.id;}).reduce(function(a,s){return a+Math.max(0,s.total-s.paid);},0);
     return due?'<b style="color:var(--red)">'+money(due)+'</b>':money(0);}},
   credit:{label:"Credit Limit",num:true,hideM:true,cell:function(c){return money(c.creditLimit||0);}}
@@ -3337,32 +3371,45 @@ function dynamicTable(colsDef,order,hidden,rows,actionsFn){
   +'<span class="row"><button class="page-btn" disabled>← Prev</button><span class="page-num">1</span>'
   +'<button class="page-btn" disabled>Next →</button></span></div>';
 }
+function saleStoneResultsHTML(){
+  var q=saleQ.trim();
+  if(!q)return stoneSearchHint();
+  var matches=liveGems().filter(function(g){return g.status==="Available"&&stoneMatches(g,q);});
+  if(!matches.length){
+    var exact=liveGems().filter(function(g){return g.id.toLowerCase()===q.toLowerCase();})[0];
+    if(exact)return '<p class="small mt"><b>'+esc(exact.id)+'</b> '+esc(exact.name)+' is '+esc(exact.status)+' — only Available stones can be sold.</p>';
+    return stoneNoMatch(q);
+  }
+  return '<p class="small mt"><b>'+matches.length+'</b> matching stone'+(matches.length===1?"":"s")
+    +(matches.length>8?" — showing the first 8, refine your search to see more":"")+'</p>'
+    +matches.slice(0,8).map(function(g){
+      var inCart=cart.some(function(c){return c.gemId===g.id;});
+      return '<div class="listitem"><span class="thumb">'+gemSVG(g,30)+'</span>'
+      +'<span style="flex:1;min-width:0"><b>'+esc(g.name)+'</b><br><span class="small">'+g.id+' · '+esc(g.category)+' · '+esc(g.colour)+' · '+ct(g.carat)+' · '+money(g.sellingRate)+'/ct</span></span>'
+      +'<button class="btn sm '+(inCart?"ghost":"gold")+'" data-action="cart-toggle" data-id="'+g.id+'">'+(inCart?"Remove":"Add to Cart")+'</button></div>';
+    }).join("");
+}
 VIEWS.sales=function(){
-  var avail=liveGems().filter(function(g){return g.status==="Available";});
   var reserved=liveGems().filter(function(g){return g.status==="Reserved";});
   return '<div id="directSellPanel" class="mb">'+directSellPanelHTML()+'</div>'
   +'<div class="grid cols2"><div class="card"><div class="spread"><h3>New Sale</h3></div>'
-  +'<div class="hint">Select a customer, add stones to the cart and set rate, discount and GST — stock is marked Sold as soon as the invoice is created. Payment can be split across modes, for example part Cash and part UPI. A reserved stone cannot be sold twice by mistake.</div>'
+  +'<div class="hint">Select a customer, search and add stones to the cart, and set rate, discount and GST — stock is marked Sold as soon as the invoice is created. Payment can be split across modes, for example part Cash and part UPI. Pay half now and keep the balance on Udhaar, or keep the full amount on Udhaar. A reserved stone cannot be sold twice by mistake.</div>'
   +'<div class="fgrid mt">'+fld("Customer",sel("sale_cust",custOptions(saleF.cust)))
   +(layoutCfg().saleFields.discount?fld("Discount %",inp("sale_disc",saleF.disc,"number")):"")
   +(layoutCfg().saleFields.tax?fld("GST / Tax %",inp("sale_tax",saleF.tax===""?S.settings.taxPct:saleF.tax,"number")):"")
   +(layoutCfg().saleFields.salesperson?fld("Salesperson",inp("sale_person",saleF.person||curUser().name)):"")
   +'</div>'
   +((layoutCfg().saleFields.paid||layoutCfg().saleFields.method)
-    ?'<div class="pay-split"><h5>Payment — Split by Mode</h5>'
-      +'<div id="salePayRows">'+payRowsHTML("sale",salePay)+'</div>'
+    ?'<div class="pay-split"><h5>Payment — Half Now / Udhaar</h5>'
+      +payQuickHTML("sale")
+      +'<div id="salePayRows" style="margin-top:12px">'+payRowsHTML("sale",salePay)+'</div>'
       +'<button type="button" class="btn sm ghost" data-action="sale-pay-add">+ Add Payment Mode</button>'
       +'<div id="salePaySummary">'+salePaySummaryHTML()+'</div></div>'
     :"")
-  +'<h3 class="mt">Available Stones</h3><div class="mt" style="max-height:300px;overflow-y:auto">'
-  +(avail.length?avail.map(function(g){
-      var inCart=cart.some(function(c){return c.gemId===g.id;});
-      return '<div class="listitem"><span class="thumb">'+gemSVG(g,30)+'</span>'
-      +'<span style="flex:1;min-width:0"><b>'+esc(g.name)+'</b><br><span class="small">'+g.id+' · '+ct(g.carat)+' · '+money(g.sellingRate)+'/ct</span></span>'
-      +'<button class="btn sm '+(inCart?"ghost":"gold")+'" data-action="cart-toggle" data-id="'+g.id+'">'+(inCart?"Remove":"Add to Cart")+'</button></div>';
-    }).join(""):'<p class="small">No stones are available.</p>')
-  +'</div>'
-  +(reserved.length?'<div class="alert mt"><span>Reserved stones are blocked from sale: '+reserved.map(function(g){return g.id;}).join(", ")+' — first set the status to Available in Stock if the reservation is cancelled.</span></div>':"")
+  +'<h3 class="mt">Select Stone</h3>'
+  +'<div class="row mt"><span style="flex:1;min-width:min(260px,100%)"><input id="saleQ" type="text" placeholder="'+STONE_SEARCH_PH+'" value="'+esc(saleQ)+'" aria-label="Search stones for this sale" autocomplete="off"></span></div>'
+  +'<div id="saleStoneResults">'+saleStoneResultsHTML()+'</div>'
+  +(reserved.length?'<div class="alert mt"><span>'+reserved.length+' reserved stone'+(reserved.length===1?" is":"s are")+' blocked from sale — first set the status to Available in Stock if the reservation is cancelled.</span></div>':"")
   +'</div>'
   +'<div><div class="card"><h3>Cart ('+cart.length+')</h3><div id="cartBox">'+cartHTML()+'</div></div></div></div>'
   +'<div class="card mt"><div class="spread"><h3>Invoices</h3><span class="seg">'
@@ -3378,7 +3425,7 @@ VIEWS.sales=function(){
   +'</div>';
 };
 function cartHTML(){
-  if(!cart.length)return '<div class="empty"><div class="big">The cart is empty</div>Add a stone from the list.</div>';
+  if(!cart.length)return '<div class="empty"><div class="big">The cart is empty</div>Search for a stone and add it to the cart.</div>';
   var discEl=document.getElementById("sale_disc"),taxEl=document.getElementById("sale_tax");
   var t=cartTotals(discEl?Number(discEl.value)||0:0,taxEl?Number(taxEl.value)||0:S.settings.taxPct);
   return cart.map(function(c,i){var g=gemById(c.gemId);if(!g)return "";
@@ -3416,9 +3463,11 @@ function amountInWords(n){
 }
 function docItemsFromSale(s){
   return s.items.map(function(i){
-    var g=gemById(i.gemId);
-    var specs=g?[g.category,g.origin,g.colour,g.shape+" · "+g.cut,g.clarity+" clarity",g.treatment,g.certNo?g.certLab+" "+g.certNo:""].filter(Boolean).join(" · "):"Parcel / lot sale";
-    return {gemId:i.gemId,name:i.name,specs:specs,carat:i.carat,qty:1,rate:i.rate,amount:i.amount,gem:g||null};
+    var g=i.manual?null:gemById(i.gemId);
+    var specs=g?[g.category,g.origin,g.colour,g.shape+" · "+g.cut,g.clarity+" clarity",g.treatment,g.certNo?g.certLab+" "+g.certNo:""].filter(Boolean).join(" · ")
+      :i.manual?[i.category,i.colour,i.shape,"Non-inventory stock (Direct Sell)"].filter(Boolean).join(" · ")
+      :"Parcel / lot sale";
+    return {gemId:i.manual?"Direct Sell":i.gemId,name:i.name,specs:specs,carat:i.carat,qty:i.qty||1,rate:i.rate,amount:i.amount,gem:g||null};
   });
 }
 function docDataInvoice(s,tpl){
@@ -3431,12 +3480,11 @@ function docDataInvoice(s,tpl){
   return {kind:"invoice",cls:tpl==="exportinv"?"export":(tpl||"standard"),title:t[0],subtitle:t[1],
     number:s.id,date:s.date,customer:c,partyLabel:"Billed To",
     meta:[["Invoice No.",s.id],["Invoice Date",fmtDate(s.date)],
-      ["Payment Method",split.length>1?"Multiple — "+payMethodSummary(split):payMethodSummary(split)],
+      ["Payment Method",(split.length>1?"Multiple — ":"")+payMethodSummary(split)+(s.total-s.paid>0.5&&split.length?" + Udhaar":"")],
       ["Salesperson",s.salesperson||"—"],["Status",s.status]],
     items:docItemsFromSale(s),subtotal:s.subtotal,discountPct:s.discountPct||0,discount:s.discount||0,
     taxPct:s.taxPct,tax:s.tax,total:s.total,received:s.paid,balance:Math.max(0,s.total-s.paid),
     paymentSplit:split,
-    paymentTerms:(c.terms||"As agreed")+(s.total-s.paid>0.5?" · Balance due on or before the agreed date":" · Paid in full"),
     notes:s.notes||"",terms:S.settings.terms};
 }
 function docDataQuote(q){
@@ -3454,9 +3502,8 @@ function docDataQuote(q){
     meta:[["Quotation No.",q.id],["Quotation Date",fmtDate(q.date)],["Valid Till",fmtDate(q.validTill)],["Status",q.status]],
     items:items,subtotal:sub,discountPct:0,discount:0,
     taxPct:sub?r2(tax/sub*100):S.settings.taxPct,tax:tax,total:q.total,received:0,balance:q.total,
-    paymentTerms:(c.terms||"As agreed")+" · Advance on order confirmation",
     notes:"Prices are valid until "+fmtDate(q.validTill)+". Stones are subject to availability at the time of confirmation.",
-    terms:q.terms||S.settings.terms};
+    terms:S.settings.terms};
 }
 function docDataReceipt(s){
   var c=custById(s.customerId)||{name:"Walk-in Customer"};
@@ -3467,12 +3514,11 @@ function docDataReceipt(s){
     number:(S.settings.receiptPrefix||"RCPT")+"-"+s.id,date:last?last.date:s.date,customer:c,partyLabel:"Received From",
     meta:[["Receipt No.",(S.settings.receiptPrefix||"RCPT")+"-"+s.id],["Receipt Date",fmtDate(last?last.date:s.date)],
       ["Against Invoice",s.id+" · "+fmtDate(s.date)],
-      ["Payment Method",split.length>1?"Multiple — "+payMethodSummary(split):payMethodSummary(split)],
+      ["Payment Method",(split.length>1?"Multiple — ":"")+payMethodSummary(split)+(s.total-s.paid>0.5&&split.length?" + Udhaar":"")],
       ["Invoice Status",s.status]],
     items:docItemsFromSale(s),subtotal:s.subtotal,discountPct:s.discountPct||0,discount:s.discount||0,
     taxPct:s.taxPct,tax:s.tax,total:s.total,received:s.paid,balance:Math.max(0,s.total-s.paid),
     paymentSplit:split,
-    paymentTerms:(c.terms||"As agreed"),
     notes:"Received with thanks the sum of "+money(s.paid,1)+" against invoice "+s.id+".",
     terms:S.settings.terms,payments:pays};
 }
@@ -3526,7 +3572,11 @@ function renderDoc(d,fmtOverride){
   +(c.address?esc(c.address)+(c.country?", "+esc(c.country):"")+"<br>":"")
   +(c.phone?esc(c.phone)+"<br>":"")+(c.email?esc(c.email)+"<br>":"")
   +(c.tax&&cfg.showGstin?"<b>GSTIN:</b> "+esc(c.tax):"")
-  +'</div><div class="doc-party"><div class="lab">Payment Terms</div>'+esc(d.paymentTerms)
+  +'</div><div class="doc-party"><div class="lab">Payment</div>'
+  +(d.kind==="quotation"
+    ?'Half payment or full Udhaar can be taken at the time of sale.'
+    :'Amount Received: <b>'+money(d.received,1)+'</b><br>'
+     +(d.balance>0.5?'Balance Due / Udhaar: <b>'+money(d.balance,1)+'</b>':'Paid in full'))
   +'<br><span class="small">Currency: '+esc(s.currency||"INR")+'</span>'
   +(d.kind==="quotation"?'<br><span class="small">This quotation is not a tax invoice.</span>':"")
   +(d.kind==="receipt"?'<br><span class="small">This receipt acknowledges payment against the invoice named above.</span>':"")
@@ -3550,7 +3600,7 @@ function renderDoc(d,fmtOverride){
   +taxRows
   +'<div class="grand"><span>Grand Total</span><span>'+money(d.total,1)+'</span></div>'
   +'<div><span>Amount Received</span><span>'+money(d.received,1)+'</span></div>'
-  +'<div class="due"><span>Balance Due</span><span>'+money(d.balance,1)+'</span></div></div></div>'
+  +'<div class="due"><span>Balance Due / Udhaar</span><span>'+money(d.balance,1)+'</span></div></div></div>'
   +(d.paymentSplit&&d.paymentSplit.length
     ?'<div class="doc-pay-split"><div class="lab">Payment Split</div><table><tbody>'
       +d.paymentSplit.map(function(p){
@@ -3583,7 +3633,7 @@ function docShareText(d){
       ?"\nPayment Split: "+d.paymentSplit.map(function(p){
           return payMethodLabel(p)+" "+money(p.amount,1);}).join(" · ")
       :"")
-    +"\nBalance Due: "+money(d.balance,1)
+    +"\nBalance Due / Udhaar: "+money(d.balance,1)
     +"\nPlease find the PDF attached / shared separately. Thank you.";
 }
 function docFooter(d,extra){
@@ -3641,7 +3691,7 @@ function docPDF(d){
   text(42,y,c.name||"Walk-in Customer",12,true,"0 0 0"); y-=14;
   [c.company,c.address?(c.address+(c.country?", "+c.country:"")):"",c.phone,c.email,(c.tax&&cfg.showGstin)?"GSTIN: "+c.tax:""]
     .filter(Boolean).forEach(function(l){ pdfWrap(l,58).forEach(function(w){ text(42,y,w,9,false,"0.38 0.38 0.38"); y-=12; }); });
-  y-=6; text(42,y,"Payment Terms: "+d.paymentTerms,9,false,"0.38 0.38 0.38"); y-=22;
+  y-=6; text(42,y,d.kind==="quotation"?"Half payment or full Udhaar can be taken at the time of sale.":"Amount Received: "+money(d.received,1).replace("₹","Rs. ")+(d.balance>0.5?"   Balance Due / Udhaar: "+money(d.balance,1).replace("₹","Rs. "):"   Paid in full"),9,false,"0.38 0.38 0.38"); y-=22;
   ops.push("0 0 0 rg 42 "+(y-4)+" 511 20 re f");
   text(48,y+2,"#",8.5,true,"0.918 0.894 0.859"); text(66,y+2,"Description",8.5,true,"0.918 0.894 0.859");
   text(310,y+2,"Gemstone ID",8.5,true,"0.918 0.894 0.859"); text(392,y+2,"Qty",8.5,true,"0.918 0.894 0.859");
@@ -3675,7 +3725,7 @@ function docPDF(d){
   ops.push("0.918 0.894 0.859 rg 362 "+(ty-5)+" 191 20 re f");
   tot("Grand Total",d.total,true);
   tot("Amount Received",d.received);
-  tot("Balance Due",d.balance,true);
+  tot("Balance Due / Udhaar",d.balance,true);
   y=Math.min(y,ty)-14;
   if(d.notes){ pdfWrap(d.notes,96).forEach(function(l){ ensure(14); text(42,y,l,8.8,false,"0.38 0.38 0.38"); y-=12; }); y-=6; }
   if(d.paymentSplit&&d.paymentSplit.length){
@@ -3741,17 +3791,43 @@ function docPDF(d){
 }
 
 /* ================= Quotations ================= */
+function captureQuoteForm(){
+  if(document.getElementById("q_cust"))quoteF={cust:val("q_cust"),valid:val("q_valid")};
+}
+function quoteStoneRow(g,selected){
+  return '<div class="cardresult"><span class="thumb">'+gemSVG(g,30)+'</span>'
+    +'<span class="cr-main"><b>'+esc(g.name)+'</b><br><span class="small">'+g.id+' · '+esc(g.category)+' · '+esc(g.colour)+' · '+ct(g.carat)+' · '+money(g.carat*g.sellingRate)+'</span></span>'
+    +'<button type="button" class="btn sm '+(selected?"danger":"gold")+'" data-action="quote-toggle" data-id="'+g.id+'">'
+    +(selected?"Remove":"Select")+'</button></div>';
+}
+function quoteSelectedHTML(){
+  if(!quoteCart.length)return "";
+  return '<div class="small mt"><b>Selected stones ('+quoteCart.length+')</b></div>'
+    +'<div class="cardresults" style="margin-top:8px">'
+    +quoteCart.map(function(id){var g=gemById(id);return g?quoteStoneRow(g,true):"";}).join("")+'</div>';
+}
+function quoteStoneResultsHTML(){
+  var q=quoteQ.trim();
+  if(!q)return stoneSearchHint();
+  var matches=liveGems().filter(function(g){return g.status==="Available"&&stoneMatches(g,q);});
+  if(!matches.length){
+    var exact=liveGems().filter(function(g){return g.id.toLowerCase()===q.toLowerCase();})[0];
+    if(exact)return '<p class="small mt"><b>'+esc(exact.id)+'</b> '+esc(exact.name)+' is '+esc(exact.status)+' — only Available stones can be quoted.</p>';
+    return stoneNoMatch(q);
+  }
+  return '<p class="small mt"><b>'+matches.length+'</b> matching stone'+(matches.length===1?"":"s")
+    +(matches.length>8?" — showing the first 8, refine your search to see more":"")+'</p>'
+    +'<div class="cardresults" style="margin-top:8px">'
+    +matches.slice(0,8).map(function(g){return quoteStoneRow(g,quoteCart.indexOf(g.id)>=0);}).join("")+'</div>';
+}
 VIEWS.quotes=function(){
-  var avail=liveGems().filter(function(g){return g.status==="Available";});
   return '<div class="grid cols2"><div class="card"><h3>New Quotation</h3>'
-  +'<div class="fgrid mt">'+fld("Customer",sel("q_cust",custOptions()))
-  +fld("Valid Till",inp("q_valid",daysAgo(-14),"date"))
-  +fld("Terms",inp("q_terms","","text","Prices valid till validity date"))+'</div>'
-  +'<h3 class="mt">Select Stones ('+quoteCart.length+' selected)</h3><div class="row mt">'
-  +avail.map(function(g){
-    return '<button class="btn sm '+(quoteCart.includes(g.id)?"gold":"ghost")+'" data-action="quote-toggle" data-id="'+g.id+'">'
-    +(quoteCart.includes(g.id)?"✓ ":"")+g.id+" "+esc(g.category)+" "+ct(g.carat)+'</button>';
-  }).join("")+'</div>'
+  +'<div class="fgrid mt">'+fld("Customer",sel("q_cust",custOptions(quoteF.cust)))
+  +fld("Valid Till",inp("q_valid",quoteF.valid||daysAgo(-14),"date"))+'</div>'
+  +'<h3 class="mt">Select Stone ('+quoteCart.length+' selected)</h3>'
+  +'<div id="quoteSelected">'+quoteSelectedHTML()+'</div>'
+  +'<div class="row mt"><span style="flex:1;min-width:min(260px,100%)"><input id="quoteQ" type="text" placeholder="'+STONE_SEARCH_PH+'" value="'+esc(quoteQ)+'" aria-label="Search stones for this quotation" autocomplete="off"></span></div>'
+  +'<div id="quoteStoneResults">'+quoteStoneResultsHTML()+'</div>'
   +'<div class="spread mt"><span>Quotation total (selling value + GST)</span><b>'
   +money(r2(quoteCart.reduce(function(a,id){var g=gemById(id);return a+(g?g.carat*g.sellingRate:0);},0)*(1+S.settings.taxPct/100)))
   +'</b></div><button class="btn gold mt" data-action="quote-create">Create Quotation</button></div>'
@@ -3808,20 +3884,22 @@ function refreshOrderTotals(){
 }
 function orderGemResultsHTML(){
   var q=orderGemQ.trim();
-  if(!q)return '<p class="small mt">Search available gems by Gemstone ID, name, category or colour, then add them to this item. You can add multiple gems to one item.</p>';
+  if(!q)return '<p class="small mt">Type a Gem ID, gem name, category or colour to search, then add matching gems to this item. You can add multiple gems to one item.</p>';
   var chosen={}; orderGems.forEach(function(o){chosen[o.gemId]=true;});
   var matches=liveGems().filter(function(g){
     return g.status==="Available"&&!chosen[g.id]&&cardMatches(g,q);
   });
   if(!matches.length)return '<p class="small mt">No available gems match &ldquo;<b>'+esc(q)+'</b>&rdquo;.</p>';
-  return '<div class="cardresults" style="margin-top:8px">'+matches.slice(0,8).map(function(g){
+  return '<p class="small mt"><b>'+matches.length+'</b> matching gem'+(matches.length===1?"":"s")
+    +(matches.length>8?" — showing the first 8, refine your search to see more":"")+'</p>'
+    +'<div class="cardresults" style="margin-top:8px">'+matches.slice(0,8).map(function(g){
     return '<div class="cardresult"><span class="thumb">'+gemSVG(g,30)+'</span>'
       +'<span class="cr-main"><b>'+esc(g.name)+'</b><br><span class="small">'+g.id+' · '+esc(g.category)+' · '+esc(g.colour)+' · '+ct(g.carat)+' · '+money(g.sellingRate)+'/ct</span></span>'
       +'<button type="button" class="btn sm gold" data-action="order-gem-add" data-id="'+g.id+'">Add Gem</button></div>';
   }).join("")+'</div>';
 }
 function orderSelectedGemsHTML(){
-  if(!orderGems.length)return '<p class="small mt">No gems added yet. Search above and add one or more gems to this item.</p>';
+  if(!orderGems.length)return '<p class="small mt">No gems added yet. Search above by Gem ID, gem name, category or colour and add one or more gems to this item.</p>';
   return '<div class="cardresults" style="margin-top:8px">'+orderGems.map(function(o){
     var g=gemById(o.gemId); if(!g)return "";
     return '<div class="cardresult"><span class="thumb">'+gemSVG(g,30)+'</span>'
@@ -3864,7 +3942,7 @@ VIEWS.orders=function(){
   +'</div>'
   +'<p class="small mt">Metal rate is prefilled from today\'s metal rate when it is set in Settings, adjusted for purity. You can change it for this order.</p>'
   +'<h3 class="mt">Add Gems to This Item</h3>'
-  +'<div class="row mt"><span style="flex:1;min-width:min(260px,100%)"><input id="ordGemQ" type="text" placeholder="Search by Gemstone ID, name, category or colour…" value="'+esc(orderGemQ)+'" aria-label="Search gems for this order" autocomplete="off"></span></div>'
+  +'<div class="row mt"><span style="flex:1;min-width:min(260px,100%)"><input id="ordGemQ" type="text" placeholder="'+STONE_SEARCH_PH+'" value="'+esc(orderGemQ)+'" aria-label="Search gems for this order" autocomplete="off"></span></div>'
   +'<div id="orderGemResults">'+orderGemResultsHTML()+'</div>'
   +'<h3 class="mt" id="orderGemsHeading">Gems in This Item ('+orderGems.length+')</h3>'
   +'<div id="orderSelectedGems">'+orderSelectedGemsHTML()+'</div>'
@@ -3981,6 +4059,7 @@ VIEWS.ordersquotes=function(){
 
 /* ================= Buyback & Exchange ================= */
 var buybackCustId="", buybackTypeF="", buybackStatusF="";
+var bbExchangeQ="", bbExchangeId="";
 function buybackList(){ if(!Array.isArray(S.buybacks))S.buybacks=[]; return S.buybacks; }
 function buybackById(id){ return buybackList().filter(function(b){return b.id===id;})[0]; }
 function buybackCaseForGem(gemId){
@@ -4081,10 +4160,36 @@ VIEWS.buyback=function(){
   +'Buyback issues a credit note and, for cash or bank settlement, a payout entry in Accounts. Exchange creates a new invoice for the exchange stone with the net credit applied.</p>'
   +'</div>';
 };
+function bbExchangeResultsHTML(){
+  var sel=bbExchangeId?gemById(bbExchangeId):null;
+  if(sel&&sel.status!=="Available")sel=null;
+  var html="";
+  if(sel)html+='<div class="cardresults" style="margin-top:8px"><div class="cardresult"><span class="thumb">'+gemSVG(sel,30)+'</span>'
+    +'<span class="cr-main"><b>'+esc(sel.name)+'</b><br><span class="small">'+sel.id+' · '+esc(sel.category)+' · '+esc(sel.colour)+' · '+ct(sel.carat)+' · '+money(sel.carat*sel.sellingRate)+'</span></span>'
+    +'<span class="pill green">Selected</span>'
+    +'<button type="button" class="btn sm ghost" data-action="bb-exchange-clear">Change</button></div></div>';
+  var q=bbExchangeQ.trim();
+  if(!q)return html+(sel?"":stoneSearchHint());
+  var matches=liveGems().filter(function(g){
+    return g.status==="Available"&&(!sel||g.id!==sel.id)&&stoneMatches(g,q);});
+  if(!matches.length)return html+stoneNoMatch(q);
+  return html+'<p class="small mt"><b>'+matches.length+'</b> matching stone'+(matches.length===1?"":"s")
+    +(matches.length>8?" — showing the first 8, refine your search to see more":"")+'</p>'
+    +'<div class="cardresults" style="margin-top:8px">'
+    +matches.slice(0,8).map(function(g){
+      return '<div class="cardresult"><span class="thumb">'+gemSVG(g,30)+'</span>'
+      +'<span class="cr-main"><b>'+esc(g.name)+'</b><br><span class="small">'+g.id+' · '+esc(g.category)+' · '+esc(g.colour)+' · '+ct(g.carat)+' · '+money(g.carat*g.sellingRate)+'</span></span>'
+      +'<button type="button" class="btn sm gold" data-action="bb-exchange-pick" data-id="'+g.id+'">Select</button></div>';
+    }).join("")+'</div>';
+}
+function refreshBbExchange(){
+  var r=document.getElementById("bbExchangeResults"); if(r)r.innerHTML=bbExchangeResultsHTML();
+  var h=document.getElementById("bb_exchange"); if(h)h.value=bbExchangeId;
+}
 function buybackForm(sale,item,gem){
+  bbExchangeQ=""; bbExchangeId="";
   var policy=Number(S.settings.buybackPolicyPct)||85;
   var valuation=r2(item.amount*policy/100);
-  var avail=liveGems().filter(function(g){return g.status==="Available";});
   openModal("Buyback / Exchange · "+gem.id,
     '<form id="buybackForm" data-sale="'+sale.id+'" data-id="'+gem.id+'"><div class="fgrid">'
     +fld("Type",sel("bb_type",optsOf(["Buyback","Exchange"])))
@@ -4096,9 +4201,10 @@ function buybackForm(sale,item,gem){
     +fld("Deduction (₹)",inp("bb_deduction","0","number"))
     +fld("Charges (₹)",inp("bb_charges","0","number"))
     +fld("Settlement Method",sel("bb_method",optsOf(["Credit Note","Cash","UPI","Bank Transfer"])))
-    +fld("Exchange Gemstone (Exchange only)",sel("bb_exchange",
-        '<option value="">— Select exchange stone —</option>'+avail.map(function(g){
-          return '<option value="'+g.id+'">'+g.id+' · '+esc(g.name)+' · '+ct(g.carat)+' · '+money(g.carat*g.sellingRate)+'</option>';}).join("")))
+    +'<div class="span2"><label class="fl">Exchange Gemstone (Exchange only) — Search Stone</label>'
+    +'<input id="bbExchangeQ" type="text" placeholder="'+STONE_SEARCH_PH+'" value="" aria-label="Search exchange gemstone" autocomplete="off">'
+    +'<input type="hidden" id="bb_exchange" value="">'
+    +'<div id="bbExchangeResults">'+bbExchangeResultsHTML()+'</div></div>' 
     +fld("Notes",inp("bb_notes","","text","Inspection remarks, customer request…"),"span2")
     +'</div><p class="small mt">Returned: <b>'+gem.id+' '+esc(gem.name)+'</b> · Invoice '+sale.id
     +' · Net credit: <b id="bb_net">'+money(valuation)+'</b></p>'
@@ -4146,6 +4252,34 @@ function completeBuyback(b){
 }
 
 /* ================= Transfers ================= */
+var trQ="", trGemId="";
+function trEligible(){ return liveGems().filter(function(g){return g.status!=="Sold"&&g.status!=="Transferred";}); }
+function trResultsHTML(){
+  var sel=trGemId?gemById(trGemId):null;
+  if(sel&&trEligible().indexOf(sel)<0)sel=null;
+  var html="";
+  if(sel)html+='<div class="cardresults" style="margin-top:8px"><div class="cardresult"><span class="thumb">'+gemSVG(sel,30)+'</span>'
+    +'<span class="cr-main"><b>'+esc(sel.name)+'</b><br><span class="small">'+sel.id+' · '+esc(sel.category)+' · '+esc(sel.colour)+' · '+ct(sel.carat)+' · at '+esc(sel.location||"Showroom")+'</span></span>'
+    +'<span class="pill green">Selected</span>'
+    +'<button type="button" class="btn sm ghost" data-action="tr-gem-clear">Change</button></div></div>';
+  var q=trQ.trim();
+  if(!q)return html+(sel?"":stoneSearchHint());
+  var matches=trEligible().filter(function(g){return (!sel||g.id!==sel.id)&&stoneMatches(g,q);});
+  if(!matches.length)return html+stoneNoMatch(q);
+  return html+'<p class="small mt"><b>'+matches.length+'</b> matching stone'+(matches.length===1?"":"s")
+    +(matches.length>8?" — showing the first 8, refine your search to see more":"")+'</p>'
+    +'<div class="cardresults" style="margin-top:8px">'
+    +matches.slice(0,8).map(function(g){
+      return '<div class="cardresult"><span class="thumb">'+gemSVG(g,30)+'</span>'
+      +'<span class="cr-main"><b>'+esc(g.name)+'</b><br><span class="small">'+g.id+' · '+esc(g.category)+' · '+esc(g.colour)+' · '+ct(g.carat)+' · at '+esc(g.location||"Showroom")+'</span></span>'
+      +statusPill(g.status)
+      +'<button type="button" class="btn sm gold" data-action="tr-gem-pick" data-id="'+g.id+'">Select</button></div>';
+    }).join("")+'</div>';
+}
+function refreshTr(){
+  var r=document.getElementById("trResults"); if(r)r.innerHTML=trResultsHTML();
+  var h=document.getElementById("tr_gem"); if(h)h.value=trGemId;
+}
 VIEWS.transfers=function(){
   var locs=S.warehouses||["Showroom"];
   var gems=liveGems().filter(function(g){return g.status!=="Sold"&&g.status!=="Transferred";});
@@ -4160,8 +4294,10 @@ VIEWS.transfers=function(){
   +'<div class="card mb"><h3>New Transfer</h3>'
   +'<div class="hint">Move a stone between storage locations within the showroom. It stays In Transit until received.</div>'
   +(gems.length?'<form id="transferForm"><div class="fgrid mt">'
-    +fld("Gemstone",sel("tr_gem",gems.map(function(g){
-        return '<option value="'+g.id+'">'+g.id+' · '+esc(g.name)+' · '+esc(g.location||"Showroom")+'</option>';}).join("")))
+    +'<div class="span2"><label class="fl">Select Stone — Search Gemstone</label>'
+    +'<input id="trQ" type="text" placeholder="'+STONE_SEARCH_PH+'" value="'+esc(trQ)+'" aria-label="Search gemstone to transfer" autocomplete="off">'
+    +'<input type="hidden" id="tr_gem" value="'+esc(trGemId)+'">'
+    +'<div id="trResults">'+trResultsHTML()+'</div></div>' 
     +fld("To Storage Location",sel("tr_to",optsOf(locs,locs[1]||locs[0])))
     +fld("Notes",inp("tr_notes","","text","Courier / hand carry…"),"span2")
     +'</div><button class="btn gold mt" type="submit">Start Transfer (In Transit)</button></form>'
@@ -4216,13 +4352,13 @@ VIEWS.suppliers=function(){
   return '<div class="card mb"><div class="spread"><h3>Suppliers ('+list.length+')</h3>'
   +'<div class="row"><button class="btn ghost" data-action="go" data-view="inward">+ Stock Inward</button>'
   +'<button class="btn gold" data-action="supplier-add">+ New Supplier</button></div></div>'
-  +'<div style="overflow-x:auto"><table><thead><tr><th>Supplier</th><th class="hideM">Country</th><th class="hideM">Terms</th><th class="num">Total Purchases</th><th class="num">Outstanding</th><th></th></tr></thead><tbody>'
+  +'<div style="overflow-x:auto"><table><thead><tr><th>Supplier</th><th class="hideM">Country</th><th class="num">Total Purchases</th><th class="num">Outstanding</th><th></th></tr></thead><tbody>'
   +list.map(function(c){
     var ps=S.purchases.filter(function(s){return s.supplierId===c.id;});
     var tot=ps.reduce(function(a,s){return a+s.total;},0);
     var due=ps.reduce(function(a,s){return a+Math.max(0,s.total-s.paid);},0);
     return '<tr><td><b>'+esc(c.company||c.name)+'</b><br><span class="small">'+c.id+' · '+esc(c.name)+'</span></td>'
-    +'<td class="hideM">'+esc(c.country)+'</td><td class="hideM">'+esc(c.terms)+'</td>'
+    +'<td class="hideM">'+esc(c.country)+'</td>'
     +'<td class="num">'+money(tot)+'</td><td class="num">'+(due?'<b style="color:var(--red)">'+money(due)+'</b>':money(0))+'</td>'
     +'<td><div class="row" style="flex-wrap:nowrap"><button class="btn sm ghost" data-action="supplier-view" data-id="'+c.id+'">Ledger</button>'
     +'<button class="btn sm ghost hideM" data-action="supplier-edit" data-id="'+c.id+'">Edit</button></div></td></tr>';
@@ -4259,7 +4395,7 @@ VIEWS.accounts=function(){
   return '<div class="grid kpis mb">'
   +kpi("Cashbook Balance",money(cashIn-cashOut),"Cash in "+money(cashIn)+" − out "+money(cashOut))
   +kpi("Bankbook Balance",money(bankIn-bankOut),"Bank/UPI in "+money(bankIn)+" − out "+money(bankOut))
-  +kpi("Receivables (Customer)",money(custDue),"Pending customer payments")
+  +kpi("Receivables (Customer)",money(custDue),"Customer Udhaar / balance due")
   +kpi("Payables (Supplier)",money(suppDue),"Pending supplier payments")
   +'</div><div class="grid cols2"><div class="card"><h3>Profit &amp; Loss Statement</h3><div class="mt">'
   +plRow("Sales Revenue",revenue)+plRow("Cost of Goods Sold",-cogs)+plRow("Gross Profit",revenue-cogs,true)
@@ -4291,7 +4427,7 @@ function reportRows(){
       rows:Object.keys(map).sort().map(function(k){var m=map[k];return [k,m.n,r2(m.ct)+" ct",money(m.cost),money(m.val),money(m.val-m.cost)];})};
   }
   if(reportType==="sales"){
-    return {head:["Invoice","Date","Customer","Items","Total","Received","Balance"],
+    return {head:["Invoice","Date","Customer","Items","Total","Received","Balance Due / Udhaar"],
       rows:S.sales.map(function(s){return [s.id,fmtDate(s.date),(custById(s.customerId)||{}).name||"—",s.items.length,money(s.total),money(s.paid),money(Math.max(0,s.total-s.paid))];})};
   }
   if(reportType==="purchase"){
@@ -4314,7 +4450,7 @@ function reportRows(){
       }).sort(function(a,b){return b[4]-a[4];})};
   }
   /* customer */
-  return {head:["Customer","Invoices","Total Sales","Received","Outstanding"],
+  return {head:["Customer","Invoices","Total Sales","Received","Udhaar Due"],
     rows:S.customers.filter(function(c){return !c.deleted;}).map(function(c){
       var ss=S.sales.filter(function(s){return s.customerId===c.id;});
       return [c.name,ss.length,money(ss.reduce(function(a,s){return a+s.total;},0)),
@@ -4565,7 +4701,7 @@ VIEWS.settings=function(){
   +fld("Default GST %",inp("set_tax",s.taxPct,"number"))
   +fld("Invoice Prefix",inp("set_invprefix",s.invoicePrefix))
   +fld("Bank Details",inp("set_bank",s.bank),"span3")
-  +fld("Invoice Terms",'<textarea id="set_terms" rows="3">'+esc(s.terms)+'</textarea>',"span3")
+  +fld("Terms &amp; Conditions (Invoice Footer)",'<textarea id="set_terms" rows="3">'+esc(s.terms)+'</textarea>',"span3")
   +fld("Company Logo",'<input id="set_logo" type="file" accept="image/*" aria-label="Company logo upload">')
   +'</div><button class="btn gold mt" type="submit">Save Settings</button></form></div>'
   +'<div><div class="card"><div class="spread"><div><h3>Today\'s Metal Rate</h3>'
@@ -4942,7 +5078,6 @@ function partyForm(kind,p){
    +fld("GSTIN / Tax Reg.",inp("pf_tax",p.tax))
    +(isCust?fld("Category",sel("pf_category",optsOf(["Wholesale","Retailer","Retail","Exporter","Manufacturer"],p.category||"Wholesale")))
            +fld("Credit Limit",inp("pf_credit",p.creditLimit||0,"number")):"")
-   +fld("Payment Terms",inp("pf_terms",p.terms||"30 days"))
    +(isCust?fld("Notes",inp("pf_notes",p.notes),"span2"):"")
    +'</div><div class="row mt"><button type="submit" class="btn gold">Save</button>'
    +'<button type="button" class="btn ghost" data-action="modal-close">Cancel</button></div></form>');
@@ -5002,30 +5137,31 @@ function payRowTotalFor(prefix){
   return cartTotals(discEl?Number(discEl.value)||0:0,
     taxEl?Number(taxEl.value)||0:S.settings.taxPct).total;
 }
-function dsAddGem(id){
-  if(!guard())return;
-  var g=gemById(id);
-  if(!g){ toast("No stock found for <b>"+esc(id)+"</b>"); return; }
-  if(g.status!=="Available"){ toast("<b>"+g.id+"</b> "+esc(g.name)+" is "+esc(g.status)+" — only Available stock can be sold"); return; }
-  if(dsCart.some(function(c){return c.gemId===g.id;})){ toast("<b>"+g.id+"</b> is already in the Direct Sell cart"); return; }
-  dsCart.push({gemId:g.id,rate:g.sellingRate});
-  dsQ="";
-  refreshDirectSell();
-  var q=document.getElementById("dsQ"); if(q)q.focus();
-  toast("<b>"+g.id+"</b> "+esc(g.name)+" added to Direct Sell cart");
+function captureDsManual(){
+  if(document.getElementById("ds_m_name")){
+    dsManual={name:val("ds_m_name"),category:val("ds_m_category"),colour:val("ds_m_colour"),
+      shape:val("ds_m_shape"),carat:val("ds_m_carat"),qty:val("ds_m_qty"),rate:val("ds_m_rate")};
+  }
 }
-function dsAddExact(){
-  var q=val("dsQ");
-  if(!q){ toast("Scan a barcode or type a Gem ID, name or category first"); return; }
-  var exact=liveGems().filter(function(g){return g.id.toLowerCase()===q.toLowerCase();})[0];
-  if(exact){ dsAddGem(exact.id); return; }
-  var matches=liveGems().filter(function(g){
-    return g.status==="Available"&&dsGemMatches(g,q)
-      &&!dsCart.some(function(c){return c.gemId===g.id;});
-  });
-  if(matches.length===1){ dsAddGem(matches[0].id); return; }
-  if(matches.length>1){ toast(matches.length+" stones match — select one from the list below"); return; }
-  toast("No available stock matches <b>"+esc(q)+"</b>");
+function refreshDsManualAmt(){
+  var el=document.getElementById("dsManualAmt");
+  if(el)el.textContent=money(r2((Number(dsManual.carat)||0)*(Number(dsManual.rate)||0)));
+}
+function dsAddManual(){
+  if(!guard())return;
+  captureDsManual();
+  var name=dsManual.name.trim(), carat=r2(Number(dsManual.carat)||0),
+      rate=Number(dsManual.rate)||0, qty=Math.max(1,Math.round(Number(dsManual.qty)||1));
+  if(!name||carat<=0||rate<=0){
+    toast("Please enter the <b>item / gem name, weight (carat) and rate per carat</b>");
+    return;
+  }
+  dsCart.push({manual:true,name:name,category:dsManual.category||"Other Item",
+    colour:dsManual.colour.trim(),shape:dsManual.shape.trim(),carat:carat,qty:qty,rate:rate});
+  dsManual={name:"",category:dsManual.category,colour:"",shape:"",carat:"",qty:"1",rate:""};
+  refreshDirectSell();
+  var n=document.getElementById("ds_m_name"); if(n)n.focus();
+  toast("<b>"+esc(name)+"</b> added to Direct Sell cart");
 }
 var saleF={cust:"",disc:"0",tax:"",paid:"",method:"Cash",person:""};
 
@@ -5039,8 +5175,17 @@ document.addEventListener("click",function(ev){
   else if(a==="dash-period"){ dashPeriod=Number(el.getAttribute("data-d"))||30; render(); }
   else if(a==="ds-cust-pick"){ dsCustId=id; dsCustQ=""; refreshDirectSell(); }
   /* direct sell + split payment rows */
-  else if(a==="ds-add"){ dsAddGem(id); }
-  else if(a==="ds-add-exact"){ dsAddExact(); }
+  else if(a==="ds-add-manual"){ dsAddManual(); }
+  else if(a==="ds-pay-half"||a==="ds-pay-full"||a==="ds-pay-udhaar"
+        ||a==="sale-pay-half"||a==="sale-pay-full"||a==="sale-pay-udhaar"){
+    var qp=a.indexOf("ds-")===0?"ds":"sale", qrows=payStateFor(qp);
+    var qtotal=payRowTotalFor(qp);
+    if(qtotal<=0){ toast(qp==="ds"?"Add an item to the cart first":"Add a stone to the cart first"); return; }
+    var qamt=a.indexOf("-half")>0?String(r2(qtotal/2)):a.indexOf("-full")>0?String(qtotal):"";
+    var qrow={method:(qrows[0]&&qrows[0].method)||"Cash",amount:qamt,ref:(qrows[0]&&qrows[0].ref)||""};
+    if(qp==="ds")dsPay=[qrow]; else salePay=[qrow];
+    refreshPayRows(qp);
+  }
   else if(a==="ds-remove"){ dsCart.splice(Number(el.getAttribute("data-i")),1); refreshDirectSell(); }
   else if(a==="ds-complete"){ createDirectSale(); }
   else if(a==="ds-pay-add"||a==="sale-pay-add"){
@@ -5189,7 +5334,7 @@ document.addEventListener("click",function(ev){
       +fld("Pieces",inp("ps_pieces","0","number"))
       +fld("Selling Rate /ct *",inp("ps_rate",Math.round(p2.ratePerCarat*1.8),"number"))
       +fld("Amount Received",inp("ps_paid","","number"))
-      +fld("Payment Method",sel("ps_method",optsOf(["Cash","UPI","Bank Transfer","Credit"])))
+      +fld("Payment Method",sel("ps_method",optsOf(["Cash","UPI","Bank Transfer","Udhaar"])))
       +'</div><div class="row mt"><button class="btn gold" type="submit">Create Sale + Invoice</button></div></form>');
   }
   else if(a==="category-add"){
@@ -5211,9 +5356,13 @@ document.addEventListener("click",function(ev){
   else if(a==="card-pdf"){ var cg1=gemById(id); if(cg1)downloadCardsPDF([cg1],cg1.id+"-gem-card.pdf"); }
   else if(a==="card-image"){ var cg2=gemById(id); if(cg2)downloadCardsImage([cg2],cg2.id+"-gem-card.png"); }
   else if(a==="card-print"){ var cg3=gemById(id); if(cg3)printCards([cg3],cg3.id+"-gem-card-print.html"); }
-  else if(a==="cards-pdf"){ downloadCardsPDF(cardShowList(),"gemstone-cards.pdf"); }
-  else if(a==="cards-image"){ downloadCardsImage(cardShowList(),"gemstone-cards.png"); }
-  else if(a==="cards-print"){ printCards(cardShowList(),"gemstone-cards-print.html"); }
+  else if(a==="cards-pdf"||a==="cards-image"||a==="cards-print"){
+    var bulkCards=cardShowList();
+    if(!bulkCards.length){ toast("Search and select at least one stone for bulk cards first"); return; }
+    if(a==="cards-pdf")downloadCardsPDF(bulkCards,"gemstone-cards.pdf");
+    else if(a==="cards-image")downloadCardsImage(bulkCards,"gemstone-cards.png");
+    else printCards(bulkCards,"gemstone-cards-print.html");
+  }
   /* barcode */
   else if(a==="labels-download"){
     var gems=liveGems().filter(function(g){return g.status!=="Sold";});
@@ -5277,7 +5426,7 @@ document.addEventListener("click",function(ev){
     if(!guard())return;
     var s3=S.sales.filter(function(x){return x.id===id;})[0];
     payCtx={kind:"sale",id:id};
-    openModal("Receive Payment — "+id,'<p class="small">Balance due: <b>'+money(s3.total-s3.paid)+'</b></p>'
+    openModal("Receive Payment — "+id,'<p class="small">Balance due / Udhaar: <b>'+money(s3.total-s3.paid)+'</b></p>'
       +'<form id="payForm"><div class="fgrid mt">'+fld("Amount *",inp("pay_amt",r2(s3.total-s3.paid),"number"))
       +fld("Method",sel("pay_method",optsOf(["Cash","UPI","Bank Transfer","Card","Cheque"])))
       +'</div><div class="row mt"><button class="btn gold" type="submit">Receive Payment</button></div></form>');
@@ -5296,17 +5445,18 @@ document.addEventListener("click",function(ev){
   }
   /* quotes */
   else if(a==="quote-toggle"){
+    captureQuoteForm();
     var qi=quoteCart.indexOf(id);
     if(qi>=0)quoteCart.splice(qi,1); else quoteCart.push(id);
     render();
   }
   else if(a==="quote-create"){
     if(!guard())return;
-    if(!quoteCart.length){ toast("Select at least one stone for the quotation"); return; }
+    if(!quoteCart.length){ toast("Search and select at least one stone for the quotation"); return; }
     var total=r2(quoteCart.reduce(function(acc,gid){var g=gemById(gid);return acc+(g?g.carat*g.sellingRate:0);},0)*(1+S.settings.taxPct/100));
     var q={id:S.settings.quotePrefix+"-"+(S.seq.quote++),date:today(),customerId:val("q_cust"),gemIds:quoteCart.slice(),
-      total:total,validTill:val("q_valid")||daysAgo(-14),status:"Draft",terms:val("q_terms")};
-    S.quotations.push(q); logAudit("Quotation "+q.id+" created"); quoteCart=[]; save(); render();
+      total:total,validTill:val("q_valid")||daysAgo(-14),status:"Draft"};
+    S.quotations.push(q); logAudit("Quotation "+q.id+" created"); quoteCart=[]; quoteQ=""; quoteF={cust:"",valid:""}; save(); render();
     toast("Quotation <b>"+q.id+"</b> created — "+money(total));
   }
   else if(a==="quote-status"){
@@ -5328,7 +5478,7 @@ document.addEventListener("click",function(ev){
       var tax=r2(sub*S.settings.taxPct/100);
       var sale={id:S.settings.invoicePrefix+"-"+(S.seq.inv++),date:today(),customerId:q2.customerId,items:items,
         subtotal:sub,discountPct:0,discount:0,taxPct:S.settings.taxPct,tax:tax,total:r2(sub+tax),paid:0,
-        method:"Credit",salesperson:curUser().name,status:"Unpaid",notes:"Converted from "+q2.id};
+        method:"Udhaar",salesperson:curUser().name,status:"Unpaid",notes:"Converted from "+q2.id+" · Full amount on Udhaar"};
       q2.gemIds.forEach(function(gid){gemById(gid).status="Sold";});
       q2.status="Converted"; S.sales.push(sale);
       logAudit("Quotation "+q2.id+" converted to invoice "+sale.id); save(); go("sales");
@@ -5396,6 +5546,12 @@ document.addEventListener("click",function(ev){
     S.warehouses=(S.warehouses||[]).filter(function(w){return w!==id;});
     logAudit("Storage location removed: "+id); save(); render(); toast("Location removed");
   }
+  else if(a==="bb-exchange-pick"){ bbExchangeId=id; refreshBbExchange(); }
+  else if(a==="bb-exchange-clear"){ bbExchangeId=""; refreshBbExchange();
+    var bbq=document.getElementById("bbExchangeQ"); if(bbq)bbq.focus(); }
+  else if(a==="tr-gem-pick"){ trGemId=id; refreshTr(); }
+  else if(a==="tr-gem-clear"){ trGemId=""; refreshTr();
+    var trq=document.getElementById("trQ"); if(trq)trq.focus(); }
   else if(a==="buyback-for-customer"){ buybackCustId=id; closeModal(); go("buyback"); }
   else if(a==="buyback-start"){
     if(!guard())return;
@@ -5451,7 +5607,7 @@ document.addEventListener("click",function(ev){
     var quotes=S.quotations.filter(function(s){return s.customerId===id;});
     openModal(c.name,'<div class="grid kpis" style="grid-template-columns:repeat(3,1fr)">'
       +kpi("Total Sales",money(sales.reduce(function(x,s){return x+s.total;},0)),sales.length+" invoices")
-      +kpi("Outstanding",money(sales.reduce(function(x,s){return x+Math.max(0,s.total-s.paid);},0)),"Credit limit "+money(c.creditLimit||0))
+      +kpi("Udhaar Due",money(sales.reduce(function(x,s){return x+Math.max(0,s.total-s.paid);},0)),"Credit limit "+money(c.creditLimit||0))
       +kpi("Quotations",quotes.length,quotes.map(function(q){return q.id;}).join(", ")||"—")
       +'</div><p class="small mt">'+esc(c.company||"")+" · "+esc(c.phone)+" · "+esc(c.email)+"<br>"+esc(c.address||"")
       +(c.notes?"<br>Note: "+esc(c.notes):"")+'</p>'
@@ -5467,7 +5623,7 @@ document.addEventListener("click",function(ev){
     openModal(sp.company||sp.name,'<div class="grid kpis" style="grid-template-columns:repeat(3,1fr)">'
       +kpi("Total Purchases",money(ps.reduce(function(x,s){return x+s.total;},0)),ps.length+" purchases")
       +kpi("Paid",money(ps.reduce(function(x,s){return x+s.paid;},0)),"")
-      +kpi("Outstanding",money(ps.reduce(function(x,s){return x+Math.max(0,s.total-s.paid);},0)),"Terms: "+esc(sp.terms||""))
+      +kpi("Outstanding",money(ps.reduce(function(x,s){return x+Math.max(0,s.total-s.paid);},0)),"Balance to be paid")
       +'</div><p class="small mt">'+esc(sp.name)+" · "+esc(sp.phone)+" · "+esc(sp.email)+"<br>"+esc(sp.address||"")+", "+esc(sp.country||"")+'</p>'
       +(ps.length?'<h3 class="mt">Supplier Ledger</h3>'+ps.map(function(p){
           return '<div class="listitem"><span style="flex:1"><b>'+p.id+'</b> · '+fmtDate(p.date)+'<br><span class="small">'+esc(p.invoiceNo||"")+" · "+p.items+' items</span></span>'
@@ -5524,7 +5680,7 @@ document.addEventListener("click",function(ev){
   }
   else if(a==="reset-sample"){
     confirmBox("Sample Data Reset","Current data will be replaced with sample data. Take a backup first if you need the data.","Reset",function(){
-      S=seed(); cart=[]; quoteCart=[]; cardSel={}; cardQ=""; bulkSel={}; inwardQueue=[]; save(); go("dashboard");
+      S=seed(); cart=[]; quoteCart=[]; saleQ=""; quoteQ=""; labelQ=""; trQ=""; trGemId=""; cardSel={}; cardQ=""; bulkSel={}; inwardQueue=[]; save(); go("dashboard");
       toast("Sample data loaded");
     });
   }
@@ -5536,7 +5692,7 @@ document.addEventListener("click",function(ev){
       S.quotations=[]; S.transfers=[]; S.expenses=[]; S.payments=[]; S.orders=[]; S.approvals=[];
       S=normalizeSingleShowroom(S);
       S.audit=[{date:today(),user:curUser().name,action:"All data cleared — fresh start"}];
-      cart=[]; quoteCart=[]; inwardQueue=[]; save(); go("dashboard");
+      cart=[]; quoteCart=[]; saleQ=""; quoteQ=""; labelQ=""; trQ=""; trGemId=""; inwardQueue=[]; save(); go("dashboard");
       toast("Data cleared — now enter your real stock");
     });
   }
@@ -5681,10 +5837,13 @@ function createSale(){
     toast("Total paid <b>"+money(paid,1)+"</b> is more than the sale total <b>"+money(total,1)+"</b> — reduce a payment amount");
     return;
   }
+  var balDue=r2(total-paid);
   var sale={id:S.settings.invoicePrefix+"-"+(S.seq.inv++),date:today(),customerId:saleF.cust,items:items,
     subtotal:sub,discountPct:discPct,discount:disc,taxPct:taxPct,tax:tax,total:total,paid:r2(paid),
-    method:payMethodSummary(split),payments:[],salesperson:saleF.person||curUser().name,
-    status:paid>=total-0.005?"Paid":paid>0?"Partially Paid":"Unpaid",notes:""};
+    method:payMethodSummary(split)+(balDue>0.005&&split.length?" + Udhaar":""),payments:[],
+    salesperson:saleF.person||curUser().name,
+    status:paid>=total-0.005?"Paid":paid>0?"Partially Paid":"Unpaid",
+    notes:balDue>0.005?"Balance due / Udhaar "+money(balDue):""};
   cart.forEach(function(c){gemById(c.gemId).status="Sold";});
   S.sales.push(sale);
   if(discPct>0)requestApproval("Discount",sale.id,disc,
@@ -5695,9 +5854,11 @@ function createSale(){
     S.payments.unshift({id:payId,date:today(),kind:"Customer Receipt",partyId:sale.customerId,ref:sale.id,amount:p.amount,method:p.method,note:p.ref});
   });
   logAudit("Invoice "+sale.id+" created — "+money(total)
-    +(split.length?" · paid "+money(paid)+" ("+payMethodSummary(split)+")":""));
+    +(split.length?" · paid "+money(paid)+" ("+payMethodSummary(split)+")":"")
+    +(balDue>0.005?" · Udhaar "+money(balDue):""));
   cart=[]; salePay=[{method:"Cash",amount:"",ref:""}]; save(); render();
-  toast("Invoice <b>"+sale.id+"</b> created — "+money(total)+" · stock marked Sold");
+  toast("Invoice <b>"+sale.id+"</b> created — "+money(total)+" · stock marked Sold"
+    +(balDue>0.005?" · Udhaar "+money(balDue):""));
   setTimeout(function(){
     var btn=document.querySelector('[data-action="invoice-view"][data-id="'+sale.id+'"]');
     if(btn)btn.click();
@@ -5707,28 +5868,31 @@ function createDirectSale(){
   if(!guard())return;
   var c=dsSelectedCustomer();
   if(!c){ toast("Select a customer first"); return; }
-  if(!dsCart.length){ toast("The Direct Sell cart is empty — add a gem from stock first"); return; }
-  var bad=dsCart.filter(function(item){var g=gemById(item.gemId);return !g||g.status!=="Available";});
-  if(bad.length){ toast("Some stones are no longer available — please check the cart"); refreshDirectSell(); return; }
-  if(dsCart.some(function(item){return !(Number(item.rate)>0);})){
-    toast("Enter a rate per carat above zero for every gem in the cart"); return;
+  if(!dsCart.length){ toast("The Direct Sell cart is empty — enter the item details and add an item first"); return; }
+  if(dsCart.some(function(item){return !item.name||!(Number(item.carat)>0)||!(Number(item.rate)>0);})){
+    toast("Enter a name, weight (carat) and rate per carat above zero for every item in the cart"); return;
   }
   var t=dsTotals();
   if(t.total<=0){ toast("The sale total must be above zero"); return; }
-  var split=payRowsClean(dsPay), paid=payRowsTotal(split);
-  if(Math.abs(r2(t.total-paid))>0.005){
-    toast("Total paid <b>"+money(paid,1)+"</b> must match the sale total <b>"+money(t.total,1)+"</b>");
+  var split=payRowsClean(dsPay), paid=payRowsTotal(split), balDue=r2(t.total-paid);
+  if(paid>t.total+0.005){
+    toast("Total paid <b>"+money(paid,1)+"</b> is more than the sale total <b>"+money(t.total,1)+"</b> — reduce a payment amount");
     refreshDsSummary();
     return;
   }
-  var items=dsCart.map(function(item){var g=gemById(item.gemId);
-    return {gemId:g.id,name:g.name+" — "+g.colour+", "+g.shape,carat:g.carat,rate:Number(item.rate),
-      amount:r2(g.carat*item.rate),cost:r2(g.carat*g.purchaseRate)};});
+  /* Non-inventory stock: the items exist only on this invoice. Nothing is
+     taken from inventory and no inventory stock is marked Sold. */
+  var items=dsCart.map(function(item){
+    return {gemId:"DIRECT",manual:true,name:item.name,category:item.category||"Other Item",
+      colour:item.colour||"",shape:item.shape||"",carat:Number(item.carat),qty:item.qty||1,
+      rate:Number(item.rate),amount:r2(item.carat*item.rate),cost:0};});
   var sale={id:S.settings.invoicePrefix+"-"+(S.seq.inv++),date:today(),customerId:c.id,items:items,
     subtotal:t.sub,discountPct:t.discPct,discount:t.disc,taxPct:t.taxPct,tax:t.tax,total:t.total,paid:r2(paid),
-    method:payMethodSummary(split),payments:[],salesperson:curUser().name,
-    status:"Paid",notes:"Direct Sell",source:"Direct Sell"};
-  dsCart.forEach(function(item){gemById(item.gemId).status="Sold";});
+    method:payMethodSummary(split)+(balDue>0.005&&split.length?" + Udhaar":""),payments:[],
+    salesperson:curUser().name,
+    status:paid>=t.total-0.005?"Paid":paid>0?"Partially Paid":"Unpaid",
+    notes:"Direct Sell — non-inventory stock"+(balDue>0.005?" · Balance due / Udhaar "+money(balDue):""),
+    source:"Direct Sell"};
   S.sales.push(sale);
   if(t.discPct>0)requestApproval("Discount",sale.id,t.disc,
     t.discPct+"% discount on invoice "+sale.id+" (discount "+money(t.disc)+")",null);
@@ -5738,12 +5902,15 @@ function createDirectSale(){
     S.payments.unshift({id:payId,date:today(),kind:"Customer Receipt",partyId:sale.customerId,ref:sale.id,amount:p.amount,method:p.method,note:p.ref});
   });
   logAudit("Direct Sell invoice "+sale.id+" created for "+c.name+" — "+money(t.total)
-    +" · paid "+money(paid)+" ("+payMethodSummary(split)+")");
-  dsCart=[]; dsQ=""; dsDisc="0"; dsTax=""; dsPay=[{method:"Cash",amount:"",ref:""}];
+    +" · paid "+money(paid)+(split.length?" ("+payMethodSummary(split)+")":"")
+    +(balDue>0.005?" · Udhaar "+money(balDue):""));
+  dsCart=[]; dsDisc="0"; dsTax=""; dsPay=[{method:"Cash",amount:"",ref:""}];
+  dsManual={name:"",category:"",colour:"",shape:"",carat:"",qty:"1",rate:""};
   save(); render();
-  toast("Direct Sell complete — invoice <b>"+sale.id+"</b> · "+money(t.total)+" · stock marked Sold");
+  toast("Direct Sell complete — invoice <b>"+sale.id+"</b> · "+money(t.total)
+    +(balDue>0.005?" · Paid "+money(paid)+" · Udhaar "+money(balDue):" · Paid in full"));
   openDoc(docDataInvoice(sale,invTpl),
-    '<button class="btn ghost" data-action="receipt-view" data-id="'+sale.id+'">Payment Receipt</button>');
+    paid>0?'<button class="btn ghost" data-action="receipt-view" data-id="'+sale.id+'">Payment Receipt</button>':"");
 }
 function startCameraScan(){
   var area=document.getElementById("scanArea");
@@ -5838,7 +6005,7 @@ document.addEventListener("submit",function(ev){
     var kind=f.getAttribute("data-kind"), pid=f.getAttribute("data-id");
     if(!val("pf_name")){ toast("Please enter a name"); return; }
     var data={name:val("pf_name"),company:val("pf_company"),phone:val("pf_phone"),email:val("pf_email"),
-      address:val("pf_address"),country:val("pf_country"),tax:val("pf_tax"),terms:val("pf_terms")};
+      address:val("pf_address"),country:val("pf_country"),tax:val("pf_tax")};
     if(kind==="customer"){ data.category=val("pf_category"); data.creditLimit=num("pf_credit"); data.notes=val("pf_notes"); }
     var list=kind==="customer"?S.customers:S.suppliers;
     if(pid){ Object.assign(list.filter(function(x){return x.id===pid;})[0],data); }
@@ -5905,7 +6072,7 @@ document.addEventListener("submit",function(ev){
     if(buybackCaseForGem(gemId)){ toast("A case already exists for <b>"+gemId+"</b>"); return; }
     var type=val("bb_type"), exId=val("bb_exchange"), ex=exId?gemById(exId):null;
     if(type==="Exchange"&&(!ex||ex.status!=="Available")){
-      toast("Select an Available exchange gemstone"); return; }
+      toast("Search and select an Available exchange gemstone"); return; }
     var valuation=r2(num("bb_valuation")), deduction=r2(num("bb_deduction")), charges=r2(num("bb_charges"));
     var netCredit=r2(Math.max(0,valuation-deduction-charges));
     if(valuation<=0){ toast("Enter a valuation more than zero"); return; }
@@ -5932,13 +6099,13 @@ document.addEventListener("submit",function(ev){
   else if(fid==="transferForm"){
     if(!guard())return;
     var tgem=gemById(val("tr_gem")), toLoc=val("tr_to");
-    if(!tgem){ toast("Select a gemstone"); return; }
+    if(!tgem){ toast("Search and select a gemstone to transfer"); return; }
     if((tgem.location||"Showroom")===toLoc){ toast(tgem.id+" is already at "+esc(toLoc)); return; }
     S.seq=S.seq||{}; if(!S.seq.transfer)S.seq.transfer=(S.transfers||[]).length+1;
     var trec={id:"TRF-"+(S.seq.transfer++),gemId:tgem.id,fromLoc:tgem.location||"Showroom",
       toLoc:toLoc,date:today(),status:"In Transit",notes:val("tr_notes"),prevStatus:tgem.status};
     if(!Array.isArray(S.transfers))S.transfers=[];
-    S.transfers.unshift(trec); tgem.status="Transferred";
+    S.transfers.unshift(trec); tgem.status="Transferred"; trQ=""; trGemId="";
     logAudit("Transfer "+trec.id+" — "+tgem.id+" "+trec.fromLoc+" to "+toLoc);
     save(); render(); toast(tgem.id+" marked In Transit to <b>"+esc(toLoc)+"</b>");
   }
@@ -6118,7 +6285,8 @@ document.addEventListener("change",function(ev){
   else if(e.id==="bb_cust"){ buybackCustId=e.value; render(); }
   else if(e.id==="bb_typeF"){ buybackTypeF=e.value; render(); }
   else if(e.id==="bb_statusF"){ buybackStatusF=e.value; render(); }
-  else if(e.id==="dsCustSelect"){ dsCustId=e.value; dsCustQ=""; refreshDirectSell(); }
+  else if(e.id==="dsCustSelect"){ captureDsManual(); dsCustId=e.value; dsCustQ=""; refreshDirectSell(); }
+  else if(e.id==="ds_m_category"){ dsManual.category=e.value; }
   else if(e.id==="ord_metal"){
     var pur=document.getElementById("ord_purity");
     if(pur)pur.innerHTML=orderPurityOptions(e.value,e.value==="Gold"?"22K":"925");
@@ -6192,7 +6360,7 @@ document.addEventListener("change",function(ev){
       try{
         var data=JSON.parse(String(r2f.result));
         if(!data.settings||!Array.isArray(data.gems))throw new Error("bad");
-        S=normalizeSingleShowroom(data); cart=[]; quoteCart=[]; inwardQueue=[];
+        S=normalizeSingleShowroom(data); cart=[]; quoteCart=[]; saleQ=""; quoteQ=""; labelQ=""; trQ=""; trGemId=""; inwardQueue=[];
         logAudit("Backup restored"); save(); go("dashboard");
         toast("Backup restored — the complete data is back");
       }catch(err){ toast("This is not a valid backup file"); }
@@ -6206,6 +6374,7 @@ document.addEventListener("input",function(ev){
   if(e.hasAttribute&&e.hasAttribute("data-carat")){
     var cv=e.value, dot=cv.indexOf(".");
     if(dot>=0&&cv.length-dot-1>2)e.value=cv.slice(0,dot+3);
+    if(e.id==="ds_m_carat"){ dsManual.carat=e.value; refreshDsManualAmt(); }
     return;
   }
   /* Dimensions: auto-format with × between values, max 2 decimal places each */
@@ -6244,15 +6413,15 @@ document.addEventListener("input",function(ev){
     if(netEl)netEl.textContent=money(Math.max(0,num("bb_valuation")-num("bb_deduction")-num("bb_charges")));
   }
   else if(e.id==="dsCustQ"){ dsCustQ=e.value; var dcr=document.getElementById("dsCustResults"); if(dcr)dcr.innerHTML=dsCustResultsHTML(); }
-  else if(e.id==="dsQ"){ dsQ=e.value; var dsr=document.getElementById("dsResults"); if(dsr)dsr.innerHTML=dsResultsHTML(); }
+  else if(e.id&&e.id.indexOf("ds_m_")===0){ captureDsManual(); refreshDsManualAmt(); }
   else if(e.id==="ds_disc"){ dsDisc=e.value; refreshDsSummary(); }
   else if(e.id==="ds_tax"){ dsTax=e.value; refreshDsSummary(); }
   else if(e.hasAttribute&&e.hasAttribute("data-ds-rate")){
     var di=Number(e.getAttribute("data-ds-rate"));
     if(dsCart[di]){
       dsCart[di].rate=Number(e.value)||0;
-      var dg=gemById(dsCart[di].gemId), damt=dg&&document.getElementById("dsAmt-"+dg.id);
-      if(dg&&damt)damt.textContent=money(dg.carat*dsCart[di].rate);
+      var damt=document.getElementById("dsAmt-"+di);
+      if(damt)damt.textContent=money(dsCart[di].carat*dsCart[di].rate);
     }
     refreshDsSummary();
   }
@@ -6269,6 +6438,11 @@ document.addEventListener("input",function(ev){
   }
   else if(e.id==="stockQ"){ stockF.q=e.value; stockF.page=1; refreshStock(); }
   else if(e.id==="cardQ"){ cardQ=e.value; var cr=document.getElementById("cardResults"); if(cr)cr.innerHTML=cardResultsHTML(); }
+  else if(e.id==="saleQ"){ saleQ=e.value; var sr=document.getElementById("saleStoneResults"); if(sr)sr.innerHTML=saleStoneResultsHTML(); }
+  else if(e.id==="quoteQ"){ quoteQ=e.value; var qr=document.getElementById("quoteStoneResults"); if(qr)qr.innerHTML=quoteStoneResultsHTML(); }
+  else if(e.id==="labelQ"){ labelQ=e.value; var lbr=document.getElementById("labelResults"); if(lbr)lbr.innerHTML=labelResultsHTML(); }
+  else if(e.id==="bbExchangeQ"){ bbExchangeQ=e.value; refreshBbExchange(); }
+  else if(e.id==="trQ"){ trQ=e.value; refreshTr(); }
   else if(e.id==="ordGemQ"){ orderGemQ=e.value; var ogr=document.getElementById("orderGemResults"); if(ogr)ogr.innerHTML=orderGemResultsHTML(); }
   else if(e.id==="ord_weight"||e.id==="ord_metalRate"||e.id==="ord_making"){ refreshOrderTotals(); }
   else if(e.hasAttribute&&e.hasAttribute("data-order-rate")){
@@ -6336,7 +6510,7 @@ if(window.gemstoneDesktop && window.gemstoneDesktop.onUpdateStatus){
 refreshCurrentVersion();
 document.addEventListener("keydown",function(ev){
   var t=ev.target, typing=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable);
-  if(ev.key==="Enter"&&t&&t.id==="dsQ"){ ev.preventDefault(); dsAddExact(); return; }
+  if(ev.key==="Enter"&&t&&t.id&&t.id.indexOf("ds_m_")===0){ ev.preventDefault(); dsAddManual(); return; }
   if(ev.altKey&&!typing){
     var map={"1":"dashboard","2":"stock","3":"sales","4":"inward","5":"customers","6":"reports"};
     if(map[ev.key]){ ev.preventDefault(); closeModal(); go(map[ev.key]); }
