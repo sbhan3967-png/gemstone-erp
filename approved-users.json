@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "id": "demo@gemstoneerp.in",
+      "name": "Demo User",
+      "role": "Owner",
+      "approved": true,
+      "passwordSha256": "b4acc2aaa1b81b6196e8306c12c68d7cffd0d443333100264e453845ee8865f3"
+    }
+  ]
+}
