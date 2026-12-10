@@ -1325,6 +1325,22 @@ body.locked .login-screen{display:grid;place-items:center;min-height:100dvh;padd
 @media print{
   .gemcard.realcard{width:85.6mm;height:53.98mm;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
 }
+/* Side panel exactly like the Muse ERP screen + clickable dashboard cards */
+.nav{padding:10px 12px 20px}
+.nav .grp{padding:15px 12px 5px}
+.nav button{border-radius:99px;padding:7px 12px;min-height:36px;font-size:13.5px}
+#bb_typeF,#bb_statusF{width:auto;min-width:150px;flex:0 1 180px}
+.nav button.on{background:var(--highlight);color:var(--gold2)}
+body.dark .nav button.on{background:var(--highlight);color:#E3C078}
+.nav .cnt{margin-left:auto;background:var(--gold);color:#fff;border:0;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;line-height:1.35}
+button.kpi{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.kpi-click{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.kpi-click:hover,.dash-card:hover{border-color:var(--gold);box-shadow:0 8px 24px rgba(84,64,32,.13)}
+.kpi-click:focus-visible,.dash-card:focus-visible{outline:2px solid rgba(176,139,60,.65);outline-offset:2px}
+.dash-card{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+button.chip{cursor:pointer;font:inherit}
+button.chip:hover{border-color:var(--gold);color:var(--gold2)}
+@media(max-width:900px){.nav button{min-height:44px}}
 </style>
 </head>
 <body class="locked">
@@ -1364,6 +1380,8 @@ body.locked .login-screen{display:grid;place-items:center;min-height:100dvh;padd
 <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></symbol>
 <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 11-2.3-5.6M20 3v5h-5"/></symbol>
+<symbol id="i-buyback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M7 7.5C7 5.6 9.2 4.5 12 4.5s5 1.4 5 3.5c0 4.5-10 2.5-10 7 0 2.1 2.2 3.5 5 3.5s5-1.1 5-3"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></symbol>
 <symbol id="i-chevrons" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 6l-6 6 6 6M18 6l-6 6 6 6"/></symbol>
 </defs></svg>
 
@@ -1504,10 +1522,10 @@ function seed(){
   return {
     settings:{company:"Gemstone Trading Co.",tagline:"Fine Gemstones · Wholesale & Retail",address:"Jaipur, Rajasthan, India",
       phone:"+91 98XXX XXXXX",email:"sales@gemstonetrading.example",adminEmail:"sales@gemstonetrading.example",telegramBotToken:"",telegramChatId:"",telegramUpdateOffset:0,gstin:"08XXXXX0000X1Z5",currency:"INR",symbol:"₹",
-      taxPct:3,invoicePrefix:"INV",quotePrefix:"QTN",bank:"Bank: HDFC Bank · A/c 0000XXXXXX · IFSC HDFC0000000",
+      taxPct:3,buybackPolicyPct:85,invoicePrefix:"INV",quotePrefix:"QTN",bank:"Bank: HDFC Bank · A/c 0000XXXXXX · IFSC HDFC0000000",
       terms:"Goods once sold will not be taken back. Exchange within 7 days with original invoice. Natural gemstones may show natural inclusions.",
       logo:""},
-    seq:{gem:1019,inv:104,quote:57,parcel:4,purchase:3,customer:6,supplier:5,order:1,approval:6},
+    seq:{gem:1019,inv:104,quote:57,parcel:4,purchase:3,customer:6,supplier:5,order:1,approval:6,buyback:1,transfer:1,creditNote:1},
     gems:gems,
     customers:[
       {id:"CUS-1",name:"Rajesh Malhotra",company:"Malhotra Jewels",phone:"+91 98110 22334",email:"rajesh@malhotrajewels.example",address:"Karol Bagh, New Delhi",country:"India",tax:"07AAKCM1234F1Z5",category:"Wholesale",creditLimit:1000000,opening:0,terms:"30 days",notes:"Prefers unheated sapphires",deleted:false},
@@ -1550,7 +1568,9 @@ function seed(){
       {id:"PAR-3",name:"Citrine Parcel — Brazil",category:"Citrine",supplierId:"SUP-1",date:daysAgo(30),totalCarat:90,totalPieces:40,ratePerCarat:650,totalCost:58500,remainingCarat:63.2,remainingPieces:28,location:"Showroom",specs:"Emerald cut, Madeira colour",deleted:false}
     ],
     transfers:[],
-    warehouses:["Showroom"],
+    buybacks:[],
+    creditNotes:[],
+    warehouses:["Showroom","Main Vault","Display Counter","Certification Lab"],
     expenses:[
       {id:uid("EXP"),date:daysAgo(6),category:"Certification Charges",amount:18500,method:"Bank Transfer",note:"GRS + GIA reports"},
       {id:uid("EXP"),date:daysAgo(4),category:"Transportation",amount:4200,method:"Cash",note:"Courier to Mumbai"},
@@ -1600,31 +1620,36 @@ function seed(){
   };
 }
 
-/* Single showroom only: older saved data may carry branches, warehouses or
-   transfers — normalise everything to the one showroom on load/restore. */
+/* One showroom, with storage locations inside it (Main Vault, Display
+   Counter, Certification Lab) so Transfers work like the main ERP.
+   Existing records, locations, transfers and buybacks are preserved. */
 function normalizeSingleShowroom(data){
   if(!data||typeof data!=="object")return data;
   data.settings=data.settings||{};
   delete data.settings.branch;
-  data.warehouses=["Showroom"];
-  data.transfers=[];
-  (data.gems||[]).forEach(function(g){
-    g.location="Showroom";
-    if(g.status==="Transferred")g.status="Available";
+  if(!Array.isArray(data.warehouses)||!data.warehouses.length)
+    data.warehouses=["Showroom","Main Vault","Display Counter","Certification Lab"];
+  ["Showroom","Main Vault","Display Counter","Certification Lab"].forEach(function(w){
+    if(data.warehouses.indexOf(w)<0)data.warehouses.push(w);
   });
-  (data.parcels||[]).forEach(function(p){ p.location="Showroom"; });
-  (data.purchases||[]).forEach(function(p){ p.warehouse="Showroom"; });
+  if(!Array.isArray(data.transfers))data.transfers=[];
+  if(!Array.isArray(data.buybacks))data.buybacks=[];
+  if(!Array.isArray(data.creditNotes))data.creditNotes=[];
+  (data.gems||[]).forEach(function(g){ if(!g.location)g.location="Showroom"; });
+  (data.parcels||[]).forEach(function(p){ if(!p.location)p.location="Showroom"; });
+  (data.purchases||[]).forEach(function(p){ if(!p.warehouse)p.warehouse="Showroom"; });
   if(!Array.isArray(data.orders))data.orders=[];
   if(!Array.isArray(data.approvals))data.approvals=[];
   if(!Array.isArray(data.signups))data.signups=[];
   data.seq=data.seq||{};
   if(!data.seq.order)data.seq.order=data.orders.length+1;
   if(!data.seq.approval)data.seq.approval=data.approvals.length+1;
+  if(!data.seq.buyback)data.seq.buyback=data.buybacks.length+1;
+  if(!data.seq.transfer)data.seq.transfer=data.transfers.length+1;
+  if(!data.seq.creditNote)data.seq.creditNote=data.creditNotes.length+1;
   var lay=data.settings.layout;
   if(lay){
     if(Array.isArray(lay.stockColumns))lay.stockColumns=lay.stockColumns.filter(function(k){return k!=="location";});
-    if(Array.isArray(lay.sidebarOrder))lay.sidebarOrder=lay.sidebarOrder.filter(function(k){return k!=="transfers";});
-    if(lay.sidebarHidden)delete lay.sidebarHidden.transfers;
     /* One-time: Direct Sell joins the Sales side panel and the Approval
        Panel joins Parties (Customers + Suppliers) in a saved sidebar order. */
     if(!lay.navPartiesV1){
@@ -1662,6 +1687,13 @@ function normalizeSingleShowroom(data){
       }
       lay.navUpdateV1=true;
     }
+    /* One-time: side panel reset to the exact Muse ERP layout — Dashboard,
+       Inventory group, Sales (Sale, Orders & Quotations, Buyback & Exchange),
+       Parties, Finance, System (Masters, Settings, Logs, Update). A saved
+       custom order/hidden list from the old menu must not hide or scramble it. */
+    if(!lay.navMainV2){
+      lay.sidebarOrder=[]; lay.sidebarHidden={}; lay.navMainV2=true;
+    }
     if(lay.stockHidden)delete lay.stockHidden.location;
   }
   return data;
@@ -1686,7 +1718,7 @@ function guard(){ if(!canEdit()){ toast("Changes are not allowed in the Viewer r
 var LAYOUT_DEFAULTS={
   primary:"#B08B3C",accent:"#F1EAD9",background:"#F7F4EC",sidebarTheme:"light",
   font:"sans",density:"comfortable",cardStyle:"soft",
-  sidebarOrder:[],sidebarHidden:{},navPartiesV1:true,navUpdateV1:true,
+  sidebarOrder:[],sidebarHidden:{},navPartiesV1:true,navUpdateV1:true,navMainV2:true,
   dashboardOrder:["kpis","chart","valuation","recentAdded","recentSold","alerts"],dashboardHidden:{},
   stockColumns:["gemstone","category","origin","shape","carat","purchase","selling","certificate","status"],
   stockHidden:{colour:true,clarity:true,treatment:true,qty:true,shape:true,origin:true},
@@ -1822,35 +1854,38 @@ function toast(msg){
 "use strict";
 /* ================= Navigation & routing ================= */
 var NAV=[
- ["Overview",[["dashboard","Dashboard","i-grid"]]],
- ["Inventory",[["stock","Stock Management","i-cube"],["inward","Stock Inward","i-bag"],["parcels","Parcels & Lots","i-layers"],["master","Gemstone Master","i-book"]]],
- ["Cards & Codes",[["cards","Gemstone Cards","i-tag"],["barcode","Barcode & QR","i-bar"],["certs","Certification","i-award"]]],
- ["Sales",[["sales","Sales & Invoices","i-cart"],["directsell","Direct Sell","i-swap"],["orders","Orders","i-hammer"],["quotes","Quotations","i-clipboard"]]],
- ["Parties",[["customers","Customers (CRM)","i-users"],["suppliers","Suppliers & Purchases","i-truck"],["approvals","Approval Panel","i-shield"]]],
- ["Finance",[["accounts","Accounting","i-bookopen"],["reports","Reports & Analytics","i-barchart"]]],
- ["System",[["users","Users, Roles & Audit","i-users"],["settings","Settings & Backup","i-gear"],["update","Update","i-refresh"]]]
+ ["",[["dashboard","Dashboard","i-grid"]]],
+ ["Inventory",[["stock","Inventory","i-cube"],["inward","Stock Inward","i-in"],["parcels","Parcels & Lots","i-layers"],["cards","Tags & Gem Cards","i-tag"],["certs","Certification","i-shield"],["transfers","Transfers","i-swap"]]],
+ ["Sales",[["sales","Sale","i-cart"],["ordersquotes","Orders & Quotations","i-clipboard"],["buyback","Buyback & Exchange","i-buyback"]]],
+ ["Parties",[["customers","Parties · Customers","i-users"],["suppliers","Purchase · Suppliers","i-bag"],["approvals","Approval Panel","i-shield"]]],
+ ["Finance",[["accounts","Accounts","i-bookopen"],["reports","Reports","i-barchart"]]],
+ ["System",[["master","Masters","i-wrench"],["settings","Settings","i-gear"],["logs","Logs","i-file"],["update","Update","i-refresh"]]]
 ];
 var TITLES={
  dashboard:["Dashboard","Business overview calculated from your live records"],
  update:["Update","Current version, latest version, download progress and restart to install"],
- stock:["Stock Management","Complete inventory profile for every gemstone"],
+ stock:["Inventory","Complete inventory profile for every gemstone"],
  inward:["Stock Inward","Purchase entries, multiple stones and CSV bulk upload"],
  parcels:["Parcels & Lots","Parcel breakdown with weight and cost reconciliation"],
- master:["Gemstone Master","Precious, semi-precious and custom categories"],
- cards:["Gemstone Card Generator","Real card size 85.6 mm x 53.98 mm — QR code only, download PDF or image, and print"],
+ master:["Masters","Gemstone categories, storage locations, users and roles"],
+ cards:["Tags & Gem Cards","Real card size 85.6 mm x 53.98 mm — QR code only, download PDF or image, and print"],
  barcode:["Barcode & QR Codes","Scan to open the profile — print labels"],
  certs:["Grading & Certification","Verified certificates kept separate from user-entered grading"],
- sales:["Sales & Invoices","Cart, discount, GST, partial payment, invoice templates"],
+ sales:["Sale","Direct Sell, cart, discount, GST, split payment and invoices"],
  directsell:["Direct Sell","Sell existing stock by Gem ID or barcode — split payment across modes"],
  orders:["Orders","Gold and silver items made with selected gemstones"],
  quotes:["Quotations","Quotation to invoice conversion"],
+ ordersquotes:["Orders & Quotations","Gold and silver item orders, and quotations to invoice conversion"],
+ buyback:["Buyback & Exchange","Existing-customer buyback and exchange — verify, value, approve and settle"],
+ transfers:["Transfers","Move stones between storage locations within the showroom"],
+ logs:["Logs","Every important action in the ERP, newest first"],
  approvals:["Approval Panel","Pending approvals, decisions and full approval history"],
- customers:["Customers (CRM)","Customer profiles, ledgers, outstanding balances and history"],
- suppliers:["Suppliers & Purchases","Purchase orders, supplier ledgers and payments"],
- accounts:["Accounting","Cashbook, bankbook, P&L, receivables and payables"],
- reports:["Reports & Analytics","Inventory, sales, purchase and profitability reports"],
+ customers:["Parties · Customers","Customer profiles, ledgers, outstanding balances and history"],
+ suppliers:["Purchase · Suppliers","Purchase orders, supplier ledgers and payments"],
+ accounts:["Accounts","Cashbook, bankbook, P&L, receivables and payables"],
+ reports:["Reports","Inventory, sales, purchase and profitability reports"],
  users:["Users, Roles & Audit","Role-based permissions and activity log"],
- settings:["Settings & Backup","Company profile, currency, tax, backup and restore"]
+ settings:["Settings","Company profile, currency, tax, backup and restore"]
 };
 var view="dashboard";
 var dashRange="month";
@@ -1873,6 +1908,7 @@ function alertsList(){
   });
   S.sales.forEach(function(s){ if(s.total-s.paid>0.5) out.push({t:"Customer payment pending: "+s.id+" — "+money(s.total-s.paid)+" due",v:"sales"}); });
   S.purchases.forEach(function(p){ if(p.total-p.paid>0.5) out.push({t:"Supplier payment pending: "+p.id+" — "+money(p.total-p.paid)+" due",v:"suppliers"}); });
+  (S.buybacks||[]).filter(function(b){return b.status==="Requested"||b.status==="Approved";}).forEach(function(b){ out.push({t:b.type+" "+b.id+" is "+b.status.toLowerCase()+" — "+b.gemId,v:"buyback"}); });
   var pendAppr=(S.approvals||[]).filter(function(a){return a.status==="Pending";}).length;
   if(pendAppr)out.push({t:pendAppr+" approval request"+(pendAppr===1?"":"s")+" pending in the Approval Panel",v:"approvals"});
   var uc=liveGems().filter(function(g){return g.status==="Under Certification";});
@@ -1881,22 +1917,22 @@ function alertsList(){
 }
 function renderNav(){
   var counts={stock:liveGems().filter(function(g){return g.status==="Available";}).length,
-    sales:S.sales.length,customers:S.customers.filter(function(c){return !c.deleted;}).length,
-    orders:(S.orders||[]).filter(function(o){return ["Pending","In Making","Ready"].indexOf(o.status)>=0;}).length,
-    approvals:(S.approvals||[]).filter(function(a){return a.status==="Pending";}).length,
-    users:(S.signups||[]).filter(function(x){return x.status==="Pending";}).length||undefined,
-    parcels:S.parcels.filter(function(p){return !p.deleted;}).length};
+    sales:S.sales.filter(function(x){return x.total-x.paid>0.5;}).length,
+    buyback:(S.buybacks||[]).filter(function(b){return b.status==="Requested"||b.status==="Approved";}).length,
+    approvals:(S.approvals||[]).filter(function(a){return a.status==="Pending";}).length};
   var cfg=layoutCfg(),flat=[],groupOf={};
   NAV.forEach(function(grp){grp[1].forEach(function(it){flat.push(it);groupOf[it[0]]=grp[0];});});
   var order=orderedVisible(cfg.sidebarOrder,cfg.sidebarHidden,flat.map(function(i){return i[0];}));
   if(order.indexOf("settings")<0)order.push("settings");
   if(order.indexOf("dashboard")<0)order.unshift("dashboard");
-  var lastGrp="",html="";
+  if(order.indexOf("buyback")<0)order.push("buyback");
+  var active={directsell:"sales",orders:"ordersquotes",quotes:"ordersquotes",barcode:"cards",users:"master"}[view]||view;
+  var lastGrp=null,html="";
   order.forEach(function(key){
     var it=flat.filter(function(i){return i[0]===key;})[0]; if(!it)return;
-    if(groupOf[key]!==lastGrp){html+='<div class="grp">'+groupOf[key]+'</div>';lastGrp=groupOf[key];}
-    html+='<button data-action="go" data-view="'+it[0]+'" class="'+(view===it[0]?"on":"")+'"><svg><use href="#'+it[2]+'"/></svg><span class="navlab">'+it[1]+'</span>'
-      +(counts[it[0]]!=null?'<span class="cnt">'+counts[it[0]]+'</span>':"")+'</button>';
+    if(groupOf[key]!==lastGrp){ if(groupOf[key])html+='<div class="grp">'+groupOf[key]+'</div>'; lastGrp=groupOf[key]; }
+    html+='<button data-action="go" data-view="'+it[0]+'" class="'+(active===it[0]?"on":"")+'"'+(active===it[0]?' aria-current="page"':"")+'><svg><use href="#'+it[2]+'"/></svg><span class="navlab">'+it[1]+'</span>'
+      +(counts[it[0]]>0?'<span class="cnt">'+counts[it[0]]+'</span>':"")+'</button>';
   });
   document.getElementById("nav").innerHTML=html;
   document.getElementById("brandName").textContent=S.settings.company;
@@ -1958,10 +1994,12 @@ var dsQ="", dsCart=[], dsDisc="0", dsTax="";
 var dsPay=[{method:"Cash",amount:"",ref:""}];
 var salePay=[{method:"Cash",amount:"",ref:""}];
 var KARAT_COLORS=["#B08B3C","#2FBF71","#3B82F6","#A855F7","#F59E0B","#14B8A6","#EC4899","#E45858"];
-function kpi(lab,val,note,icon,color){
+function kpi(lab,val,note,icon,color,target){
   icon=icon||"i-chart"; color=color||"#B08B3C";
-  return '<div class="kpi"><div class="kpi-top"><span class="kpi-ic" style="background:'+color+'1f;color:'+color+'"><svg><use href="#'+icon+'"/></svg></span>'
-    +'<span class="lab">'+lab+'</span></div><div class="val">'+val+'</div><div class="note">'+note+'</div></div>';
+  var inner='<div class="kpi-top"><span class="kpi-ic" style="background:'+color+'1f;color:'+color+'"><svg><use href="#'+icon+'"/></svg></span>'
+    +'<span class="lab">'+lab+'</span></div><div class="val">'+val+'</div><div class="note">'+note+'</div>';
+  if(target)return '<button type="button" class="kpi kpi-click" data-action="go" data-view="'+target+'" aria-label="'+lab.replace(/<[^>]*>/g,"")+' — open">'+inner+'</button>';
+  return '<div class="kpi">'+inner+'</div>';
 }
 function pageKpis(v){
   var gems=liveGems(), avail=gems.filter(function(g){return g.status==="Available";});
@@ -2041,10 +2079,26 @@ function pageKpis(v){
       ["Currency",esc(S.settings.currency||"INR"),"Default GST "+(S.settings.taxPct||0)+"%","i-wallet","#2FBF71"],
       ["Records",gems.length+" stones",S.sales.length+" invoices · "+S.customers.length+" customers","i-cube","#3B82F6"],
       ["Showroom","Single Showroom","All records in one place","i-tag","#A855F7"]],
+    ordersquotes:[["Orders",(S.orders||[]).length,"Gold & silver items","i-hammer","#B08B3C"],
+      ["Open Orders",(S.orders||[]).filter(function(o){return ["Pending","In Making","Ready"].indexOf(o.status)>=0;}).length,"Pending, in making or ready","i-clipboard","#F59E0B"],
+      ["Quotations",S.quotations.length,"All time","i-file","#3B82F6"],
+      ["Quote Value",moneyShort(S.quotations.reduce(function(a,q){return a+q.total;},0)),"All quotations","i-wallet","#A855F7"]],
+    buyback:[["Open Requests",(S.buybacks||[]).filter(function(b){return b.status==="Requested"||b.status==="Approved";}).length,"Awaiting approval or settlement","i-buyback","#F59E0B"],
+      ["Completed",(S.buybacks||[]).filter(function(b){return b.status==="Completed";}).length,"Buybacks & exchanges settled","i-award","#2FBF71"],
+      ["Credit Issued",moneyShort((S.buybacks||[]).filter(function(b){return b.status==="Completed";}).reduce(function(a,b){return a+b.netCredit;},0)),"Net credit on completed cases","i-wallet","#B08B3C"],
+      ["Eligible Purchases",eligibleBuybackCount(),"Sold stones with no open case","i-gem","#A855F7"]],
+    transfers:[["Storage Locations",(S.warehouses||[]).length,"Within the showroom","i-bank","#B08B3C"],
+      ["In Transit",(S.transfers||[]).filter(function(t){return t.status==="In Transit";}).length,"Waiting to be received","i-swap","#F59E0B"],
+      ["Received",(S.transfers||[]).filter(function(t){return t.status==="Received";}).length,"Completed transfers","i-award","#2FBF71"],
+      ["Stones in Stock",avail.length,"Currently available","i-cube","#3B82F6"]],
+    logs:[["Total Entries",S.audit.length,"Recorded actions","i-file","#B08B3C"],
+      ["Today",S.audit.filter(function(a){return a.date===today();}).length,fmtDate(today()),"i-award","#2FBF71"],
+      ["Users",new Set(S.audit.map(function(a){return a.user;})).size,"Active in logs","i-users","#3B82F6"],
+      ["Latest Action",esc((S.audit[0]||{}).action||"—"),S.audit[0]?fmtDate(S.audit[0].date):"No activity yet","i-trend","#A855F7"]],
     update:[]
   };
   var rows=M[v]; if(!rows||!rows.length)return "";
-  return '<div class="grid kpis mb">'+rows.map(function(r){return kpi(r[0],r[1],r[2],r[3],r[4]);}).join("")+'</div>';
+  return '<div class="grid kpis mb">'+rows.map(function(r){return kpi(r[0],r[1],r[2],r[3],r[4],r[5]);}).join("")+'</div>';
 }
 function seriesDays(days,list,amtFn){
   var out=[];
@@ -2402,44 +2456,44 @@ VIEWS.dashboard=function(){
     +'<div class="qa-row no-print">'
     +'<button class="btn gold" data-action="go" data-view="sales"><svg><use href="#i-cart"/></svg> New Sale</button>'
     +'<button class="btn outline" data-action="go" data-view="inward"><svg><use href="#i-bag"/></svg> Stock Inward</button>'
-    +'<button class="btn ghost" data-action="go" data-view="quotes"><svg><use href="#i-clipboard"/></svg> New Quotation</button>'
-    +'<button class="btn ghost" data-action="go" data-view="customers"><svg><use href="#i-users"/></svg> Customers</button>'
+    +'<button class="btn ghost" data-action="go" data-view="buyback"><svg><use href="#i-buyback"/></svg> Buyback / Exchange</button>'
+    +'<button class="btn ghost" data-action="go" data-view="customers"><svg><use href="#i-users"/></svg> Parties</button>'
     +'<button class="btn ghost" data-action="go" data-view="cards"><svg><use href="#i-tag"/></svg> Gem Cards</button>'
     +'<button class="btn ghost" data-action="go" data-view="reports"><svg><use href="#i-chart"/></svg> Reports</button></div>'
     +'<div class="chip-row">'
-    +'<span class="chip"><svg><use href="#i-cube"/></svg> <b>'+avail.length+'</b> stones · '+ct(totCt)+'</span>'
-    +'<span class="chip"><svg><use href="#i-award"/></svg> <b>'+verified+'</b> verified certificates</span>'
-    +'<span class="chip"><svg><use href="#i-bell"/></svg> <b>'+alertsList().length+'</b> alerts</span>'
-    +'<span class="chip"><svg><use href="#i-users"/></svg> <b>'+S.customers.filter(function(c){return !c.deleted;}).length+'</b> customers</span></div>';
+    +'<button type="button" class="chip" data-action="go" data-view="stock"><svg><use href="#i-cube"/></svg> <b>'+avail.length+'</b> stones · '+ct(totCt)+'</button>'
+    +'<button type="button" class="chip" data-action="go" data-view="certs"><svg><use href="#i-award"/></svg> <b>'+verified+'</b> verified certificates</button>'
+    +'<button type="button" class="chip" data-action="go" data-view="buyback"><svg><use href="#i-buyback"/></svg> <b>'+(S.buybacks||[]).filter(function(b){return b.status==="Requested"||b.status==="Approved";}).length+'</b> open buyback / exchange</button>'
+    +'<button type="button" class="chip" data-action="go" data-view="customers"><svg><use href="#i-users"/></svg> <b>'+S.customers.filter(function(c){return !c.deleted;}).length+'</b> customers</button></div>';
   return head+dashboardWidgets({
     kpis:'<div class="grid kpis6">'
-      +kpi("Sales · "+dashPeriod+"d",moneyShort(salesTot),salesR.length+" invoices in period","i-cart","#2FBF71")
-      +kpi("Purchases · "+dashPeriod+"d",moneyShort(purTot),purR.length+" entries in period","i-bag","#3B82F6")
-      +kpi("Stock Value",moneyShort(sellVal),avail.length+" stones · "+ct(totCt),"i-cube","#B08B3C")
-      +kpi("Receivables",moneyShort(custDue),custDue?"<b class='bad'>To be collected</b>":"All clear","i-wallet","#F59E0B")
-      +kpi("Payables",moneyShort(suppDue),suppDue?"<b class='bad'>To be paid</b>":"All clear","i-receipt","#E45858")
-      +kpi("Net Profit",canSeeCost()?moneyShort(net):"—","Revenue "+moneyShort(revenue)+" · expenses "+moneyShort(exp),"i-trend","#A855F7")
+      +kpi("Sales · "+dashPeriod+"d",moneyShort(salesTot),salesR.length+" invoices in period","i-cart","#2FBF71","sales")
+      +kpi("Purchases · "+dashPeriod+"d",moneyShort(purTot),purR.length+" entries in period","i-bag","#3B82F6","suppliers")
+      +kpi("Stock Value",moneyShort(sellVal),avail.length+" stones · "+ct(totCt),"i-cube","#B08B3C","stock")
+      +kpi("Receivables",moneyShort(custDue),custDue?"<b class='bad'>To be collected</b>":"All clear","i-wallet","#F59E0B","customers")
+      +kpi("Payables",moneyShort(suppDue),suppDue?"<b class='bad'>To be paid</b>":"All clear","i-receipt","#E45858","suppliers")
+      +kpi("Net Profit",canSeeCost()?moneyShort(net):"—","Revenue "+moneyShort(revenue)+" · expenses "+moneyShort(exp),"i-trend","#A855F7","accounts")
       +'</div>',
     chart:'<div class="grid cols2">'
-      +'<div class="card"><h3>Sales Trend</h3><div class="hint">Daily sales, last '+dashPeriod+' days</div><div class="mt">'
+      +'<div class="card dash-card" data-action="go" data-view="sales" tabindex="0" title="Open"><h3>Sales Trend</h3><div class="hint">Daily sales, last '+dashPeriod+' days</div><div class="mt">'
       +lineChart([{vals:salesSeries.map(function(d){return d.val;}),color:"#B08B3C",fill:true}],labels)+'</div></div>'
-      +'<div class="card"><h3>Purchase Trend</h3><div class="hint">Daily purchases, last '+dashPeriod+' days</div><div class="mt">'
+      +'<div class="card dash-card" data-action="go" data-view="suppliers" tabindex="0" title="Open"><h3>Purchase Trend</h3><div class="hint">Daily purchases, last '+dashPeriod+' days</div><div class="mt">'
       +lineChart([{vals:purSeries.map(function(d){return d.val;}),color:"#3B82F6",fill:true}],labels)+'</div></div></div>'
-      +'<div class="card mt"><h3>Sales vs Purchases</h3><div class="hint">Last '+dashPeriod+' days</div><div class="mt">'
+      +'<div class="card mt dash-card" data-action="go" data-view="reports" tabindex="0" title="Open Reports"><h3>Sales vs Purchases</h3><div class="hint">Last '+dashPeriod+' days</div><div class="mt">'
       +lineChart([{vals:salesSeries.map(function(d){return d.val;}),color:"#B08B3C",fill:true},
                   {vals:purSeries.map(function(d){return d.val;}),color:"#2FBF71",fill:false}],labels)
       +'</div><div class="legend-row"><span><span class="sw" style="background:#B08B3C"></span>Sales '+moneyShort(salesTot)+'</span>'
       +'<span><span class="sw" style="background:#2FBF71"></span>Purchases '+moneyShort(purTot)+'</span></div></div>'
       +'<div class="grid cols2 mt">'
-      +'<div class="card"><h3>Revenue by Category</h3><div class="hint">Gemstone category share of sales</div><div class="mt">'
+      +'<div class="card dash-card" data-action="go" data-view="reports" tabindex="0" title="Open"><h3>Revenue by Category</h3><div class="hint">Gemstone category share of sales</div><div class="mt">'
       +donutChart(catItems,"REVENUE")+'</div></div>'
-      +'<div class="card"><h3>Payment Channels</h3><div class="hint">Collections by payment method</div><div class="mt">'
+      +'<div class="card dash-card" data-action="go" data-view="accounts" tabindex="0" title="Open"><h3>Payment Channels</h3><div class="hint">Collections by payment method</div><div class="mt">'
       +donutChart(chanItems,"COLLECTED")+'</div></div></div>',
     valuation:'<div class="grid cols2">'
-      +'<div class="card"><h3>Inventory</h3><div class="hint">Stock valuation by category, at selling value</div><div class="mt">'
+      +'<div class="card dash-card" data-action="go" data-view="stock" tabindex="0" title="Open"><h3>Inventory</h3><div class="hint">Stock valuation by category, at selling value</div><div class="mt">'
       +(catRows.length?catRows.map(function(c){return '<div style="margin-bottom:13px"><div class="spread"><span><b>'+esc(c)+'</b></span><span>'+moneyShort(catVal[c])+'</span></div><div class="bar"><i style="width:'+Math.round(catVal[c]/catMax*100)+'%"></i></div></div>';}).join(""):'<div class="empty">Stock is empty</div>')
       +'</div><h3 class="mt">Recently Added</h3>'+recent.map(function(g){return gemRowMini(g);}).join("")+'</div>'
-      +'<div class="card"><h3>Accounts</h3><div class="hint">Cash, bank and profit summary</div><div class="mt" style="display:grid;gap:4px">'
+      +'<div class="card dash-card" data-action="go" data-view="accounts" tabindex="0" title="Open"><h3>Accounts</h3><div class="hint">Cash, bank and profit summary</div><div class="mt" style="display:grid;gap:4px">'
       +'<div class="listitem"><span style="flex:1">Cashbook Balance</span><b>'+money(cashIn-cashOut)+'</b></div>'
       +'<div class="listitem"><span style="flex:1">Bankbook Balance</span><b>'+money(bankIn-bankOut)+'</b></div>'
       +'<div class="listitem"><span style="flex:1">Gross Profit</span><b>'+(canSeeCost()?money(revenue-cogs):"—")+'</b></div>'
@@ -2448,7 +2502,7 @@ VIEWS.dashboard=function(){
       +'</div><div class="row mt"><button class="btn outline sm" data-action="go" data-view="accounts">Open Accounts</button>'
       +'<button class="btn ghost sm" data-action="go" data-view="reports">Reports</button></div></div></div>',
     recentAdded:'<div class="grid cols2">'
-      +'<div class="card"><h3>Top Customers</h3><div class="hint">By total sales value</div><div class="mt">'
+      +'<div class="card dash-card" data-action="go" data-view="customers" tabindex="0" title="Open"><h3>Top Customers</h3><div class="hint">By total sales value</div><div class="mt">'
       +(topCust.length?topCust.map(function(id){
           var c=custById(id)||{name:"—",company:""};
           var ini=String(c.name).trim().split(/\s+/).map(function(w){return w[0];}).slice(0,2).join("");
@@ -2457,13 +2511,13 @@ VIEWS.dashboard=function(){
             +'<b>'+moneyShort(custAgg[id])+'</b></div>';
         }).join(""):'<p class="small">No sales yet</p>')
       +'</div></div>'
-      +'<div class="card"><h3>Recent Activity</h3><div class="hint">Latest actions in the app</div><div class="mt">'
+      +'<div class="card dash-card" data-action="go" data-view="logs" tabindex="0" title="Open"><h3>Recent Activity</h3><div class="hint">Latest actions in the app</div><div class="mt">'
       +S.audit.slice(0,6).map(function(a){
           return '<div class="listitem"><span class="kpi-ic" style="width:36px;height:36px;flex-basis:36px;border-radius:11px;background:rgba(176,139,60,.13);color:#B08B3C"><svg style="width:18px;height:18px"><use href="#i-file"/></svg></span>'
             +'<span style="flex:1;min-width:0">'+esc(a.action)+'<br><span class="small">'+esc(a.user)+' · '+fmtDate(a.date)+'</span></span></div>';
         }).join("")
       +'</div></div></div>',
-    recentSold:'<div class="card"><div class="spread"><div><h3>Outstanding Summary</h3>'
+    recentSold:'<div class="card dash-card" data-action="go" data-view="accounts" tabindex="0" title="Open Accounts"><div class="spread"><div><h3>Outstanding Summary</h3>'
       +'<div class="hint">Customer receivables and supplier payables</div></div>'
       +'<span class="pill '+(custDue?"amber":"green")+'">'+unpaid.length+' open invoices</span></div>'
       +'<div class="grid cols2 mt"><div><div class="spread"><span>Receivables</span><b>'+money(custDue)+'</b></div>'
@@ -2479,7 +2533,7 @@ VIEWS.dashboard=function(){
             +'<span class="pill amber">Pending</span><b>'+money(p.total-p.paid)+'</b></div>';}).join("")
       +(suppDue?"":'<p class="small mt">No supplier balance pending.</p>')
       +'</div></div></div>',
-    alerts:'<div class="card"><h3>Alerts</h3><div class="mt" style="display:grid;gap:9px">'
+    alerts:'<div class="card dash-card" data-action="go" data-view="approvals" tabindex="0" title="Open Approval Panel"><h3>Alerts</h3><div class="mt" style="display:grid;gap:9px">'
       +(alerts.length?alerts.map(function(a){return '<div class="alert"><span style="flex:1">'+esc(a.t)+'</span><button class="btn sm ghost" data-action="go" data-view="'+a.v+'">Open</button></div>';}).join("")
         :'<div class="alert green">No alerts — everything is in order.</div>')
       +'</div></div>'
@@ -2696,7 +2750,22 @@ VIEWS.parcels=function(){
 };
 
 /* ================= Master ================= */
+var mastersTab="categories";
 VIEWS.master=function(){
+  var tabs='<div class="seg mb">'+[["categories","Gemstone Categories"],["locations","Storage Locations"],["users","Users & Roles"]].map(function(t){
+    return '<button data-action="masters-tab" data-t="'+t[0]+'" class="'+(mastersTab===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("")+'</div>';
+  if(mastersTab==="users")return tabs+VIEWS.users();
+  if(mastersTab==="locations"){
+    return tabs+'<div class="card"><h3>Storage Locations</h3><div class="hint">Locations inside the showroom — stones move between them from Transfers.</div>'
+    +(S.warehouses||[]).map(function(w){
+        var here=liveGems().filter(function(g){return g.location===w&&g.status!=="Sold";});
+        return '<div class="listitem"><span style="flex:1"><b>'+esc(w)+'</b><br><span class="small">'+here.length+' stones · '+ct(here.reduce(function(a,g){return a+g.carat;},0))+'</span></span>'
+        +(w==="Showroom"?'':'<button class="btn sm danger" data-action="location-del" data-id="'+esc(w)+'">Remove</button>')+'</div>';
+      }).join("")
+    +'<form id="locationForm"><div class="row mt"><span style="flex:1;min-width:min(260px,100%)">'
+    +fld("New Storage Location",inp("loc_name","","text","e.g. Safe Locker"))+'</span>'
+    +'<button class="btn gold" type="submit" style="align-self:end">Add Location</button></div></form></div>';
+  }
   function group(g){
     return '<div class="card"><h3>'+g+' Gemstones</h3><div style="overflow-x:auto"><table><thead><tr><th>Name</th><th class="hideM">Species</th><th>Hardness</th><th class="hideM">Sp. Gravity</th><th class="hideM">Refractive Index</th><th class="num">In Stock</th></tr></thead><tbody>'
     +S.categories.filter(function(c){return c.group===g;}).map(function(c){
@@ -2704,7 +2773,7 @@ VIEWS.master=function(){
       return '<tr><td><b>'+esc(c.name)+'</b></td><td class="hideM">'+esc(c.species||"")+'</td><td>'+esc(c.hardness||"")+'</td><td class="hideM">'+esc(c.sg||"")+'</td><td class="hideM">'+esc(c.ri||"")+'</td><td class="num">'+n+'</td></tr>';
     }).join("")+'</tbody></table></div></div>';
   }
-  return '<div class="spread mb"><p class="small" style="margin:0">Create unlimited custom categories — name, species and hardness are all configurable.</p>'
+  return tabs+'<div class="spread mb"><p class="small" style="margin:0">Create unlimited custom categories — name, species and hardness are all configurable.</p>'
   +'<button class="btn gold" data-action="category-add">+ Custom Category</button></div>'
   +'<div class="grid colsEq">'+group("Precious")+group("Semi-Precious")+'</div>'
   +(S.categories.some(function(c){return c.group==="Custom";})?'<div class="mt">'+group("Custom")+'</div>':"");
@@ -3144,7 +3213,8 @@ VIEWS.cards=function(){
   +'<span class="small"><b>Bulk cards:</b></span>'
   +'<button class="btn gold" data-action="cards-pdf">Download PDF</button>'
   +'<button class="btn ghost" data-action="cards-image">Download Image</button>'
-  +'<button class="btn ghost" data-action="cards-print">Print</button></div>'
+  +'<button class="btn ghost" data-action="cards-print">Print</button>'
+  +'<button class="btn ghost" data-action="go" data-view="barcode">Barcode Labels</button></div>'
   +'<div class="small mt">Card size: <b>85.6 mm x 53.98 mm</b> (standard credit / ID card), QR code only. Search and select stones for bulk cards — if none are selected, the first 6 are shown. Selected: <b id="cardSelCount">'+chosen.length+'</b></div>'
   +'<div class="row mt"><span style="flex:1;min-width:min(260px,100%)"><input id="cardQ" type="text" placeholder="Search by Gemstone ID, name, category or colour…" value="'+esc(cardQ)+'" aria-label="Search stones for bulk cards" autocomplete="off"></span>'
   +'<button class="btn ghost" id="cardClearBtn" data-action="card-clear"'+(chosen.length?"":" disabled")+'>Clear Selection</button></div>'
@@ -3270,8 +3340,8 @@ function dynamicTable(colsDef,order,hidden,rows,actionsFn){
 VIEWS.sales=function(){
   var avail=liveGems().filter(function(g){return g.status==="Available";});
   var reserved=liveGems().filter(function(g){return g.status==="Reserved";});
-  return '<div class="grid cols2"><div class="card"><div class="spread"><h3>New Sale</h3>'
-  +'<button class="btn sm ghost" data-action="go" data-view="directsell">Direct Sell</button></div>'
+  return '<div id="directSellPanel" class="mb">'+directSellPanelHTML()+'</div>'
+  +'<div class="grid cols2"><div class="card"><div class="spread"><h3>New Sale</h3></div>'
   +'<div class="hint">Select a customer, add stones to the cart and set rate, discount and GST — stock is marked Sold as soon as the invoice is created. Payment can be split across modes, for example part Cash and part UPI. A reserved stone cannot be sold twice by mistake.</div>'
   +'<div class="fgrid mt">'+fld("Customer",sel("sale_cust",custOptions(saleF.cust)))
   +(layoutCfg().saleFields.discount?fld("Discount %",inp("sale_disc",saleF.disc,"number")):"")
@@ -3859,6 +3929,9 @@ function applyApprovalDecision(ap,decision){
       if(decision==="Approved")o.approved=true;
       else if(o.status!=="Delivered"){ o.status="Cancelled"; releaseOrderGems(o); }
     }
+  }else if(ap.payload&&ap.payload.buybackId){
+    var bb=buybackById(ap.payload.buybackId);
+    if(bb&&bb.status==="Requested")bb.status=decision;
   }else if(ap.type==="Price Change"&&ap.payload&&ap.payload.gemId){
     var g=gemById(ap.payload.gemId);
     if(g)g.sellingRate=(decision==="Approved"?ap.payload.newRate:ap.payload.oldRate);
@@ -3895,6 +3968,234 @@ VIEWS.approvals=function(){
   +(history.length?'<div class="cardresults mt">'+history.map(function(a){return approvalRow(a,false);}).join("")+'</div>'
     :'<p class="small mt">No decided approvals in this list yet.</p>')
   +'</div>';
+};
+
+/* ================= Orders & Quotations (one side-panel entry) ================= */
+var oqTab="orders";
+VIEWS.ordersquotes=function(){
+  return '<div class="seg mb">'
+    +[["orders","Orders"],["quotes","Quotations"]].map(function(t){
+      return '<button data-action="oq-tab" data-t="'+t[0]+'" class="'+(oqTab===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("")
+    +'</div>'+(oqTab==="quotes"?VIEWS.quotes():VIEWS.orders());
+};
+
+/* ================= Buyback & Exchange ================= */
+var buybackCustId="", buybackTypeF="", buybackStatusF="";
+function buybackList(){ if(!Array.isArray(S.buybacks))S.buybacks=[]; return S.buybacks; }
+function buybackById(id){ return buybackList().filter(function(b){return b.id===id;})[0]; }
+function buybackCaseForGem(gemId){
+  return buybackList().filter(function(b){
+    return b.gemId===gemId&&["Requested","Approved","Completed"].indexOf(b.status)>=0;})[0];
+}
+function eligibleBuybacks(customerId){
+  var out=[];
+  S.sales.forEach(function(sale){
+    if(sale.customerId!==customerId||sale.status==="Returned"||sale.status==="Cancelled")return;
+    sale.items.forEach(function(item){
+      var g=gemById(item.gemId);
+      if(g&&!g.deleted&&g.status==="Sold")out.push({sale:sale,item:item,gem:g});
+    });
+  });
+  return out;
+}
+function eligibleBuybackCount(){
+  var n=0;
+  S.customers.filter(function(c){return !c.deleted;}).forEach(function(c){
+    eligibleBuybacks(c.id).forEach(function(e){ if(!buybackCaseForGem(e.gem.id))n++; });
+  });
+  return n;
+}
+function setBuybackStatus(b,status){
+  b.status=status;
+  (S.approvals||[]).forEach(function(ap){
+    if(ap.payload&&ap.payload.buybackId===b.id&&ap.status==="Pending"&&(status==="Approved"||status==="Rejected")){
+      ap.status=status; ap.approver=curUser().name; ap.decisionDate=today();
+      ap.decisionReason="Decided in Buyback & Exchange";
+    }
+  });
+}
+function buybackDetailHTML(b){
+  var c=custById(b.customerId)||{};
+  function sp(lab,v){return '<div><span>'+lab+'</span><b>'+esc(v==null||v===""?"—":v)+'</b></div>';}
+  return '<div class="spec">'
+    +sp("Customer",c.name)+sp("Date",fmtDate(b.date))+sp("Type",b.type)+sp("Status",b.status)
+    +sp("Original Invoice",b.saleId)+sp("Returned Gemstone",b.gemId+" · "+b.gemName)
+    +sp("Condition",b.condition)+sp("Certificate Verified",b.certVerified?"Yes":"No")
+    +sp("Original Value",money(b.originalAmount))+sp("Valuation",money(b.valuation))
+    +sp("Deduction",money(b.deduction))+sp("Charges",money(b.charges))
+    +sp("Net Credit",money(b.netCredit))+sp("Settlement Method",b.method)
+    +(b.type==="Exchange"?sp("Exchange Gemstone",b.exchangeGemId+" · "+b.exchangeName)
+      +sp("Exchange Value",money(b.exchangeValue))
+      +sp(b.difference>=0?"Difference Payable":"Difference Refundable",money(Math.abs(b.difference))):"")
+    +(b.resultRef?sp("Result Document",b.resultRef):"")
+    +(b.notes?sp("Notes",b.notes):"")+'</div>';
+}
+VIEWS.buyback=function(){
+  var customers=S.customers.filter(function(c){return !c.deleted;});
+  if(!customers.some(function(c){return c.id===buybackCustId;}))
+    buybackCustId=customers.length?customers[0].id:"";
+  var cust=custById(buybackCustId);
+  var eligible=buybackCustId?eligibleBuybacks(buybackCustId):[];
+  var rows=buybackList().slice().reverse().filter(function(b){
+    return (!buybackTypeF||b.type===buybackTypeF)&&(!buybackStatusF||b.status===buybackStatusF);});
+  return '<div class="card mb"><h3>1. Find the Existing Customer</h3>'
+  +'<div class="hint">Only stones sold to this customer on a live invoice are eligible for buyback or exchange.</div>'
+  +'<div class="fgrid mt">'+fld("Customer",sel("bb_cust",custOptions(buybackCustId)))+'</div>'
+  +(cust?'<p class="small mt"><b>'+esc(cust.name)+'</b> · '+esc(cust.company||"")+' · '+esc(cust.phone||"")
+    +' · <b>'+eligible.length+'</b> eligible purchase(s)</p>':"")
+  +'</div>'
+  +'<div class="card mb"><h3>2. Customer Purchases Eligible for Buyback / Exchange</h3>'
+  +'<div class="hint">Original invoice value is shown for valuation. A stone with an open or completed case cannot be submitted again.</div>'
+  +(eligible.length?'<div class="mt">'+eligible.map(function(e){
+      var blocked=buybackCaseForGem(e.gem.id);
+      return '<div class="listitem"><span class="thumb">'+gemSVG(e.gem,30)+'</span>'
+      +'<span style="flex:1;min-width:200px"><b>'+esc(e.gem.name)+'</b> <span class="small">'+e.gem.id+' · '+ct(e.gem.carat)+' · '+esc(e.gem.origin)+'</span>'
+      +'<br><span class="small">Invoice '+e.sale.id+' · '+fmtDate(e.sale.date)+' · '+(e.gem.certNo?esc(e.gem.certLab)+" "+esc(e.gem.certNo):"No certificate on record")+'</span></span>'
+      +'<span style="text-align:right"><b>'+money(e.item.amount)+'</b><br><span class="small">original value</span></span>'
+      +(blocked?'<span class="pill amber">Case '+blocked.id+' · '+esc(blocked.status)+'</span>'
+        :'<button class="btn sm gold" data-action="buyback-start" data-sale="'+e.sale.id+'" data-id="'+e.gem.id+'">Start Buyback / Exchange</button>')
+      +'</div>';}).join("")+'</div>'
+    :'<p class="small mt">No eligible purchases — this customer has no sold gemstone on a live invoice.</p>')
+  +'</div>'
+  +'<div class="card"><div class="spread"><h3>3. Requests, Approval &amp; Settlement</h3><span class="row">'
+  +sel("bb_typeF",'<option value="">All types</option>'+optsOf(["Buyback","Exchange"],buybackTypeF))
+  +sel("bb_statusF",'<option value="">All statuses</option>'+optsOf(["Requested","Approved","Completed","Rejected","Cancelled"],buybackStatusF))
+  +'</span></div>'
+  +(rows.length?'<div class="mt">'+rows.map(function(b){
+      var c=custById(b.customerId)||{};
+      return '<div class="listitem" style="align-items:flex-start"><span style="flex:1;min-width:220px">'
+      +'<b>'+b.id+'</b> <span class="pill">'+esc(b.type)+'</span> '+statusPill(b.status)
+      +'<br><span class="small">'+esc(c.name||"—")+' · '+fmtDate(b.date)+' · Returned '+b.gemId+' '+esc(b.gemName)+' (Invoice '+b.saleId+')'
+      +(b.type==="Exchange"?' · Exchange '+b.exchangeGemId+' '+esc(b.exchangeName):"")
+      +(b.resultRef?' · '+esc(b.resultRef):"")+'</span></span>'
+      +'<span style="text-align:right"><span class="small">Net credit</span><br><b>'+money(b.netCredit)+'</b></span>'
+      +'<span class="row">'
+      +'<button class="btn sm ghost" data-action="buyback-detail" data-id="'+b.id+'">View Details</button>'
+      +(b.status==="Requested"?'<button class="btn sm gold" data-action="buyback-approve" data-id="'+b.id+'">Approve</button>'
+        +'<button class="btn sm danger" data-action="buyback-reject" data-id="'+b.id+'">Reject</button>':"")
+      +(b.status==="Approved"?'<button class="btn sm gold" data-action="buyback-complete" data-id="'+b.id+'">Complete &amp; Settle</button>'
+        +'<button class="btn sm ghost" data-action="buyback-cancel" data-id="'+b.id+'">Cancel</button>':"")
+      +'</span></div>';}).join("")+'</div>'
+    :'<p class="small mt">No buyback or exchange requests yet. Select a customer above and start a case against one of their previous purchases.</p>')
+  +'<p class="small mt">Workflow: Requested → Approved → Completed. On completion the returned stone moves to Returned status for inspection before restocking. '
+  +'Buyback issues a credit note and, for cash or bank settlement, a payout entry in Accounts. Exchange creates a new invoice for the exchange stone with the net credit applied.</p>'
+  +'</div>';
+};
+function buybackForm(sale,item,gem){
+  var policy=Number(S.settings.buybackPolicyPct)||85;
+  var valuation=r2(item.amount*policy/100);
+  var avail=liveGems().filter(function(g){return g.status==="Available";});
+  openModal("Buyback / Exchange · "+gem.id,
+    '<form id="buybackForm" data-sale="'+sale.id+'" data-id="'+gem.id+'"><div class="fgrid">'
+    +fld("Type",sel("bb_type",optsOf(["Buyback","Exchange"])))
+    +fld("Condition",sel("bb_condition",optsOf(["Excellent","Good","Minor Wear","Damaged"])))
+    +fld("Certificate Verified",sel("bb_cert",optsOf(["Yes","No"],gem.certNo?"Yes":"No")))
+    +fld("Buyback Policy % of Original Value",inp("bb_policy",policy,"number"))
+    +fld("Original Purchase Value (₹)",inp("bb_original",r2(item.amount),"number"))
+    +fld("Valuation (₹)",inp("bb_valuation",valuation,"number"))
+    +fld("Deduction (₹)",inp("bb_deduction","0","number"))
+    +fld("Charges (₹)",inp("bb_charges","0","number"))
+    +fld("Settlement Method",sel("bb_method",optsOf(["Credit Note","Cash","UPI","Bank Transfer"])))
+    +fld("Exchange Gemstone (Exchange only)",sel("bb_exchange",
+        '<option value="">— Select exchange stone —</option>'+avail.map(function(g){
+          return '<option value="'+g.id+'">'+g.id+' · '+esc(g.name)+' · '+ct(g.carat)+' · '+money(g.carat*g.sellingRate)+'</option>';}).join("")))
+    +fld("Notes",inp("bb_notes","","text","Inspection remarks, customer request…"),"span2")
+    +'</div><p class="small mt">Returned: <b>'+gem.id+' '+esc(gem.name)+'</b> · Invoice '+sale.id
+    +' · Net credit: <b id="bb_net">'+money(valuation)+'</b></p>'
+    +'<div class="row mt"><button class="btn gold" type="submit">Submit Request</button>'
+    +'<button class="btn ghost" type="button" data-action="modal-close">Cancel</button></div></form>',"",true);
+}
+function completeBuyback(b){
+  var gem=gemById(b.gemId);
+  if(gem){ gem.status="Returned"; gem.location="Showroom"; }
+  if(!Array.isArray(S.creditNotes))S.creditNotes=[];
+  S.seq=S.seq||{}; if(!S.seq.creditNote)S.seq.creditNote=S.creditNotes.length+1;
+  if(b.type==="Exchange"){
+    var ex=gemById(b.exchangeGemId);
+    if(!ex||ex.status!=="Available"){ toast("The exchange stone is no longer Available — choose another stone"); return false; }
+    ex.status="Sold";
+    var sub=r2(b.exchangeValue), disc=r2(Math.min(b.netCredit,sub));
+    var taxable=r2(sub-disc), tax=r2(taxable*(S.settings.taxPct||0)/100), total=r2(taxable+tax);
+    var sale={id:S.settings.invoicePrefix+"-"+(S.seq.inv++),date:today(),customerId:b.customerId,
+      items:[{gemId:ex.id,name:ex.name+" — "+ex.colour+", "+ex.shape,carat:ex.carat,
+        rate:ex.sellingRate,amount:sub,cost:r2(ex.carat*ex.purchaseRate)}],
+      subtotal:sub,discountPct:sub?r2(disc/sub*100):0,discount:disc,taxPct:S.settings.taxPct||0,tax:tax,
+      total:total,paid:0,method:"Credit Note",salesperson:curUser().name,
+      status:total>0.5?"Unpaid":"Paid",notes:"Exchange "+b.id+" — returned "+b.gemId};
+    S.sales.push(sale);
+    b.resultRef="Invoice "+sale.id;
+    if(b.netCredit>sub){
+      var cn={id:"CN-"+(S.seq.creditNote++),date:today(),customerId:b.customerId,
+        amount:r2(b.netCredit-sub),ref:b.id};
+      S.creditNotes.push(cn); b.resultRef+=" · Credit Note "+cn.id;
+    }
+  }else{
+    var cn2={id:"CN-"+(S.seq.creditNote++),date:today(),customerId:b.customerId,
+      amount:b.netCredit,ref:b.id};
+    S.creditNotes.push(cn2); b.resultRef="Credit Note "+cn2.id;
+    if(b.method!=="Credit Note"){
+      S.expenses.unshift({id:uid("EXP"),date:today(),category:"Buyback Payout",
+        amount:b.netCredit,method:b.method,note:b.id+" · "+b.gemId});
+      S.payments.unshift({id:uid("PAY"),date:today(),kind:"Buyback Payout",
+        partyId:b.customerId,ref:b.id,amount:b.netCredit,method:b.method});
+    }
+  }
+  b.status="Completed";
+  logAudit(b.type+" "+b.id+" completed — "+b.gemId+", net credit "+money(b.netCredit));
+  return true;
+}
+
+/* ================= Transfers ================= */
+VIEWS.transfers=function(){
+  var locs=S.warehouses||["Showroom"];
+  var gems=liveGems().filter(function(g){return g.status!=="Sold"&&g.status!=="Transferred";});
+  var history=(S.transfers||[]).slice().reverse();
+  return '<div class="grid kpis mb">'
+  +locs.map(function(w){
+      var here=liveGems().filter(function(g){return g.location===w&&g.status!=="Sold";});
+      return kpi(esc(w),here.length+" stones",ct(here.reduce(function(a,g){return a+g.carat;},0))
+        +" · "+moneyShort(here.reduce(function(a,g){return a+g.carat*g.sellingRate;},0))+" selling value",
+        "i-bank","#B08B3C","stock");}).join("")
+  +'</div>'
+  +'<div class="card mb"><h3>New Transfer</h3>'
+  +'<div class="hint">Move a stone between storage locations within the showroom. It stays In Transit until received.</div>'
+  +(gems.length?'<form id="transferForm"><div class="fgrid mt">'
+    +fld("Gemstone",sel("tr_gem",gems.map(function(g){
+        return '<option value="'+g.id+'">'+g.id+' · '+esc(g.name)+' · '+esc(g.location||"Showroom")+'</option>';}).join("")))
+    +fld("To Storage Location",sel("tr_to",optsOf(locs,locs[1]||locs[0])))
+    +fld("Notes",inp("tr_notes","","text","Courier / hand carry…"),"span2")
+    +'</div><button class="btn gold mt" type="submit">Start Transfer (In Transit)</button></form>'
+    :'<p class="small mt">No stones are available to transfer.</p>')
+  +'</div>'
+  +'<div class="card"><h3>Transfer History</h3>'
+  +(history.length?'<div class="mt">'+history.map(function(t){
+      var g=gemById(t.gemId)||{};
+      return '<div class="listitem"><span style="flex:1;min-width:220px"><b>'+t.gemId+'</b> '+esc(g.name||"")
+      +'<br><span class="small">'+esc(t.fromLoc)+' → '+esc(t.toLoc)+' · '+fmtDate(t.date)
+      +(t.notes?' · '+esc(t.notes):"")+'</span></span>'+statusPill(t.status)
+      +(t.status==="In Transit"?'<button class="btn sm gold" data-action="transfer-receive" data-id="'+t.id+'">Approve &amp; Receive</button>':"")
+      +'</div>';}).join("")+'</div>'
+    :'<p class="small mt">No transfers yet.</p>')
+  +'</div>';
+};
+
+/* ================= Logs ================= */
+var logQ="";
+function logRowsHTML(){
+  var q=logQ.trim().toLowerCase();
+  var rows=S.audit.filter(function(a){
+    return !q||(a.action+" "+a.user+" "+a.date).toLowerCase().indexOf(q)>=0;});
+  if(!rows.length)return '<div class="empty"><div class="big">No log entries</div>Actions you take in the ERP will be recorded here.</div>';
+  return '<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Action</th><th>By</th></tr></thead><tbody>'
+    +rows.slice(0,100).map(function(a){
+      return '<tr><td>'+fmtDate(a.date)+'</td><td><b>'+esc(a.action)+'</b></td><td>'+esc(a.user)+'</td></tr>';}).join("")
+    +'</tbody></table></div><p class="small mt">Showing '+Math.min(rows.length,100)+' of '+rows.length+' entries</p>';
+}
+VIEWS.logs=function(){
+  return '<div class="card"><div class="spread"><h3>Activity Log</h3>'
+  +'<span class="pill">'+S.audit.length+' entries</span></div>'
+  +'<div class="mt">'+fld("Search Logs",inp("logQ",logQ,"text","Search action or user…"))+'</div>'
+  +'<div id="logResults" class="mt">'+logRowsHTML()+'</div></div>';
 };
 
 /* ================= Customers ================= */
@@ -4731,7 +5032,7 @@ var saleF={cust:"",disc:"0",tax:"",paid:"",method:"Cash",person:""};
 document.addEventListener("click",function(ev){
   var el=ev.target.closest("[data-action]"); if(!el)return;
   var a=el.getAttribute("data-action"), id=el.getAttribute("data-id");
-  if(a==="go"){ closeModal(); go(el.getAttribute("data-view")); }
+  if(a==="go"){ closeModal(); if(el.getAttribute("data-tab"))oqTab=el.getAttribute("data-tab"); go(el.getAttribute("data-view")); }
   else if(a==="modal-close"){ closeModal(); }
   else if(a==="confirm-yes"){ closeModal(); if(confirmCb)confirmCb(); confirmCb=null; }
   else if(a==="dash-range"){ dashRange=el.getAttribute("data-r"); render(); }
@@ -5086,6 +5387,60 @@ document.addEventListener("click",function(ev){
       +(decision==="Approved"?"Approve":"Reject")+'</button>'
       +'<button class="btn ghost" type="button" data-action="modal-close">Cancel</button></div></form>');
   }
+  else if(a==="oq-tab"){ oqTab=el.getAttribute("data-t"); render(); }
+  else if(a==="masters-tab"){ mastersTab=el.getAttribute("data-t"); render(); }
+  else if(a==="location-del"){
+    if(!guard())return;
+    if(liveGems().some(function(g){return g.location===id&&g.status!=="Sold";})){
+      toast("Stones are stored at <b>"+esc(id)+"</b> — transfer them first"); return; }
+    S.warehouses=(S.warehouses||[]).filter(function(w){return w!==id;});
+    logAudit("Storage location removed: "+id); save(); render(); toast("Location removed");
+  }
+  else if(a==="buyback-for-customer"){ buybackCustId=id; closeModal(); go("buyback"); }
+  else if(a==="buyback-start"){
+    if(!guard())return;
+    var bsale=S.sales.filter(function(x){return x.id===el.getAttribute("data-sale");})[0];
+    var bgem=gemById(id);
+    var bitem=bsale?bsale.items.filter(function(i){return i.gemId===id;})[0]:null;
+    if(!bsale||!bgem||!bitem){ toast("That purchase could not be found"); return; }
+    if(buybackCaseForGem(id)){ toast("A buyback / exchange case already exists for <b>"+id+"</b>"); return; }
+    buybackForm(bsale,bitem,bgem);
+  }
+  else if(a==="buyback-detail"){
+    var bd=buybackById(id);
+    if(bd)openModal(bd.id+" · "+bd.type+" · "+bd.status,buybackDetailHTML(bd),
+      '<button class="btn ghost" data-action="modal-close">Close</button>',true);
+  }
+  else if(a==="buyback-approve"||a==="buyback-reject"||a==="buyback-cancel"){
+    if(!guard())return;
+    var bb2=buybackById(id); if(!bb2)return;
+    var next=a==="buyback-approve"?"Approved":a==="buyback-reject"?"Rejected":"Cancelled";
+    setBuybackStatus(bb2,next);
+    logAudit(bb2.type+" "+bb2.id+" "+next.toLowerCase());
+    save(); render(); toast(bb2.id+" "+next.toLowerCase());
+  }
+  else if(a==="buyback-complete"){
+    if(!guard())return;
+    var bb3=buybackById(id); if(!bb3||bb3.status!=="Approved")return;
+    confirmBox("Complete "+bb3.id+"?",
+      "The returned stone "+bb3.gemId+" moves to Returned status for inspection. "
+      +(bb3.type==="Exchange"
+        ? "The exchange stone "+bb3.exchangeGemId+" is sold on a new invoice with "+money(bb3.netCredit)+" credit applied."
+        : "A credit note of "+money(bb3.netCredit)+" is issued"+(bb3.method!=="Credit Note"?" and a "+esc(bb3.method)+" payout is recorded in Accounts":"")+"."),
+      "Complete & Settle",function(){
+        if(completeBuyback(bb3)){ save(); render(); toast(bb3.id+" completed — "+esc(bb3.resultRef)); }
+      });
+  }
+  else if(a==="transfer-receive"){
+    if(!guard())return;
+    var tr=(S.transfers||[]).filter(function(t){return t.id===id;})[0];
+    if(!tr||tr.status!=="In Transit")return;
+    var tg=gemById(tr.gemId);
+    tr.status="Received"; tr.receivedDate=today();
+    if(tg){ tg.location=tr.toLoc; tg.status=tr.prevStatus&&tr.prevStatus!=="Transferred"?tr.prevStatus:"Available"; }
+    logAudit("Transfer "+tr.id+" received — "+tr.gemId+" at "+tr.toLoc);
+    save(); render(); toast(tr.gemId+" received at <b>"+esc(tr.toLoc)+"</b>");
+  }
   /* parties */
   else if(a==="customer-add"){ if(guard())partyForm("customer"); }
   else if(a==="customer-edit"){ if(guard())partyForm("customer",custById(id)); }
@@ -5104,7 +5459,8 @@ document.addEventListener("click",function(ev){
           return '<div class="listitem"><span style="flex:1"><b>'+s.id+'</b> · '+fmtDate(s.date)+'<br><span class="small">'
           +s.items.map(function(i){return esc(i.name);}).join(", ")+'</span></span><b>'+money(s.total)+'</b>'+statusPill(s.status)+'</div>';
         }).join(""):'<p class="small mt">No purchases yet.</p>'),
-      '<button class="btn ghost" data-action="customer-edit" data-id="'+id+'">Edit</button>',true);
+      '<button class="btn gold" data-action="buyback-for-customer" data-id="'+id+'">Buyback / Exchange</button>'
+      +'<button class="btn ghost" data-action="customer-edit" data-id="'+id+'">Edit</button>',true);
   }
   else if(a==="supplier-view"){
     var sp=suppById(id), ps=S.purchases.filter(function(s){return s.supplierId===id;});
@@ -5539,6 +5895,61 @@ document.addEventListener("submit",function(ev){
     save(); closeModal(); go("sales");
     toast("Invoice <b>"+sale.id+"</b> created — parcel remaining: "+ct(sp2.remainingCarat)+"");
   }
+  else if(fid==="buybackForm"){
+    if(!guard())return;
+    var saleId=f.getAttribute("data-sale"), gemId=f.getAttribute("data-id");
+    var sale=S.sales.filter(function(x){return x.id===saleId;})[0];
+    var gem=gemById(gemId);
+    var item=sale?sale.items.filter(function(i){return i.gemId===gemId;})[0]:null;
+    if(!sale||!gem||!item){ toast("That purchase could not be found"); return; }
+    if(buybackCaseForGem(gemId)){ toast("A case already exists for <b>"+gemId+"</b>"); return; }
+    var type=val("bb_type"), exId=val("bb_exchange"), ex=exId?gemById(exId):null;
+    if(type==="Exchange"&&(!ex||ex.status!=="Available")){
+      toast("Select an Available exchange gemstone"); return; }
+    var valuation=r2(num("bb_valuation")), deduction=r2(num("bb_deduction")), charges=r2(num("bb_charges"));
+    var netCredit=r2(Math.max(0,valuation-deduction-charges));
+    if(valuation<=0){ toast("Enter a valuation more than zero"); return; }
+    S.seq=S.seq||{}; if(!S.seq.buyback)S.seq.buyback=buybackList().length+1;
+    var rec={id:"BB-"+(S.seq.buyback++),date:today(),type:type,status:"Requested",
+      customerId:sale.customerId,saleId:sale.id,gemId:gem.id,gemName:gem.name,
+      originalAmount:r2(num("bb_original")||item.amount),policyPct:num("bb_policy"),
+      valuation:valuation,deduction:deduction,charges:charges,netCredit:netCredit,
+      method:val("bb_method"),condition:val("bb_condition"),
+      certVerified:val("bb_cert")==="Yes",
+      exchangeGemId:type==="Exchange"?ex.id:"",exchangeName:type==="Exchange"?ex.name:"",
+      exchangeValue:type==="Exchange"?r2(ex.carat*ex.sellingRate):0,
+      difference:type==="Exchange"?r2(ex.carat*ex.sellingRate-netCredit):0,
+      notes:val("bb_notes"),resultRef:""};
+    buybackList().unshift(rec);
+    S.settings.buybackPolicyPct=num("bb_policy")||S.settings.buybackPolicyPct;
+    requestApproval("Buyback",rec.id,netCredit,
+      type+" request for "+gem.id+" "+gem.name+" sold on "+sale.id,{buybackId:rec.id});
+    logAudit(type+" "+rec.id+" requested — "+gem.id+", net credit "+money(netCredit));
+    buybackCustId=sale.customerId;
+    save(); closeModal(); go("buyback");
+    toast(type+" <b>"+rec.id+"</b> requested — approve it here or in the Approval Panel");
+  }
+  else if(fid==="transferForm"){
+    if(!guard())return;
+    var tgem=gemById(val("tr_gem")), toLoc=val("tr_to");
+    if(!tgem){ toast("Select a gemstone"); return; }
+    if((tgem.location||"Showroom")===toLoc){ toast(tgem.id+" is already at "+esc(toLoc)); return; }
+    S.seq=S.seq||{}; if(!S.seq.transfer)S.seq.transfer=(S.transfers||[]).length+1;
+    var trec={id:"TRF-"+(S.seq.transfer++),gemId:tgem.id,fromLoc:tgem.location||"Showroom",
+      toLoc:toLoc,date:today(),status:"In Transit",notes:val("tr_notes"),prevStatus:tgem.status};
+    if(!Array.isArray(S.transfers))S.transfers=[];
+    S.transfers.unshift(trec); tgem.status="Transferred";
+    logAudit("Transfer "+trec.id+" — "+tgem.id+" "+trec.fromLoc+" to "+toLoc);
+    save(); render(); toast(tgem.id+" marked In Transit to <b>"+esc(toLoc)+"</b>");
+  }
+  else if(fid==="locationForm"){
+    if(!guard())return;
+    var locName=val("loc_name");
+    if(!locName){ toast("Enter a location name"); return; }
+    if((S.warehouses||[]).indexOf(locName)>=0){ toast("That location already exists"); return; }
+    S.warehouses.push(locName);
+    logAudit("Storage location added: "+locName); save(); render(); toast("Location added");
+  }
   else if(fid==="categoryForm"){
     if(!guard())return;
     if(!val("ct_name")){ toast("Please enter the category name"); return; }
@@ -5704,6 +6115,9 @@ document.addEventListener("change",function(ev){
     var prow=payStateFor(pm[0])[Number(pm[1])];
     if(prow){ prow.method=e.value; refreshPayRows(pm[0]); }
   }
+  else if(e.id==="bb_cust"){ buybackCustId=e.value; render(); }
+  else if(e.id==="bb_typeF"){ buybackTypeF=e.value; render(); }
+  else if(e.id==="bb_statusF"){ buybackStatusF=e.value; render(); }
   else if(e.id==="dsCustSelect"){ dsCustId=e.value; dsCustQ=""; refreshDirectSell(); }
   else if(e.id==="ord_metal"){
     var pur=document.getElementById("ord_purity");
@@ -5820,7 +6234,16 @@ document.addEventListener("input",function(ev){
     saveLayout(function(cfg){cfg[lk]=lv;},false);
     return;
   }
-  if(e.id==="dsCustQ"){ dsCustQ=e.value; var dcr=document.getElementById("dsCustResults"); if(dcr)dcr.innerHTML=dsCustResultsHTML(); }
+  if(e.id==="logQ"){ logQ=e.value; var lr=document.getElementById("logResults"); if(lr)lr.innerHTML=logRowsHTML(); }
+  else if(e.id==="bb_policy"||e.id==="bb_valuation"||e.id==="bb_deduction"||e.id==="bb_charges"||e.id==="bb_original"){
+    if(e.id==="bb_policy"||e.id==="bb_original"){
+      var vv=document.getElementById("bb_valuation");
+      if(vv)vv.value=r2(num("bb_original")*num("bb_policy")/100);
+    }
+    var netEl=document.getElementById("bb_net");
+    if(netEl)netEl.textContent=money(Math.max(0,num("bb_valuation")-num("bb_deduction")-num("bb_charges")));
+  }
+  else if(e.id==="dsCustQ"){ dsCustQ=e.value; var dcr=document.getElementById("dsCustResults"); if(dcr)dcr.innerHTML=dsCustResultsHTML(); }
   else if(e.id==="dsQ"){ dsQ=e.value; var dsr=document.getElementById("dsResults"); if(dsr)dsr.innerHTML=dsResultsHTML(); }
   else if(e.id==="ds_disc"){ dsDisc=e.value; refreshDsSummary(); }
   else if(e.id==="ds_tax"){ dsTax=e.value; refreshDsSummary(); }
@@ -5881,6 +6304,12 @@ document.addEventListener("focusout",function(ev){
   else if(e.hasAttribute&&e.hasAttribute("data-carat")&&e.value!==""){
     var n=Number(e.value);
     if(!isNaN(n))e.value=r2(n).toFixed(2);
+  }
+});
+document.addEventListener("keydown",function(ev){
+  var el=ev.target;
+  if(el&&el.classList&&el.classList.contains("dash-card")&&(ev.key==="Enter"||ev.key===" ")){
+    ev.preventDefault(); go(el.getAttribute("data-view"));
   }
 });
 document.getElementById("menuBtn").addEventListener("click",function(){
