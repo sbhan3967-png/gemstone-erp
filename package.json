@@ -14,6 +14,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
+      "include": "build/installer.nsh",
       "oneClick": false
     },
     "productName": "Gemstone ERP",
@@ -42,5 +43,5 @@
     "dist:win": "electron-builder --win",
     "start": "electron ."
   },
-  "version": "1.0.7"
+  "version": "1.0.8"
 }
