@@ -971,6 +971,10 @@ video.scan,video.livecam{border-radius:14px}
 .ds-cust-form{min-width:0}
 .ds-cust-result{width:100%;text-align:left;background:var(--card);border:0;border-bottom:1px solid var(--line);cursor:pointer;font:inherit;color:inherit}
 .ds-cust-result:hover{background:var(--cream2)}
+/* Add New Party / Add New Supplier next to the selector on the Sale and Purchase screens */
+.party-select-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.party-select-row select{flex:1 1 150px;min-width:0;width:auto}
+.party-select-row .btn{white-space:nowrap;flex:0 1 auto}
 @media(max-width:1080px){.ds-cust-top{grid-template-columns:1fr;gap:16px}}
 /* Direct Sell (Sales section) + split payment */
 .ds-panel{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
@@ -2397,8 +2401,9 @@ function directSellPanelHTML(){
   if(!c){
     return '<div class="card"><h3>Direct Sell</h3>'
       +'<div class="hint">Select a customer, enter the details of stock that is not in inventory, and complete the sale.</div>'
-      +'<div class="empty mt"><div class="big">No customers yet</div>Add a customer first, then sell to them here.'
-      +'<div class="mt"><button class="btn gold" data-action="go" data-view="customers">Go to Customers</button></div></div></div>';
+      +'<div class="empty mt"><div class="big">No customers yet</div>Add the new party here, then sell to them right away.'
+      +'<div class="mt"><button class="btn gold" data-action="ds-party-add">+ Add New Party</button> '
+      +'<button class="btn ghost" data-action="go" data-view="customers">Go to Customers</button></div></div></div>';
   }
   return '<div class="card"><div class="ds-cust-top">'
     +'<div class="ds-cust-form"><h3>Customer</h3>'
@@ -2406,11 +2411,12 @@ function directSellPanelHTML(){
     +'<div class="mt">'+fld("Search Customer",inp("dsCustQ",dsCustQ,"text","Name, company, phone or category"))+'</div>'
     +'<div id="dsCustResults">'+dsCustResultsHTML()+'</div></div>'
     +'<div class="ds-cust-form">'
-    +fld("Select Customer",'<select id="dsCustSelect" aria-label="Select customer">'
+    +fld("Select Customer",'<div class="party-select-row"><select id="dsCustSelect" aria-label="Select customer">'
       +list.map(function(x){
           return '<option value="'+x.id+'"'+(x.id===c.id?" selected":"")+'>'+esc(x.name)
             +(x.company?" — "+esc(x.company):"")+' ('+esc(x.category||"Customer")+')</option>';
-        }).join("")+'</select>')
+        }).join("")+'</select>'
+      +'<button type="button" class="btn gold" data-action="ds-party-add">+ Add New Party</button></div>')
     +'<div class="spread mt"><span class="small">Category</span><span class="pill">'+esc(c.category||"Customer")+'</span></div>'
     +'<div class="spread mt"><span class="small">Balance Due / Udhaar</span><b>'+money(S.sales.filter(function(x){return x.customerId===c.id;}).reduce(function(a,x){return a+Math.max(0,x.total-x.paid);},0))+'</b></div>'
     +'</div></div>'
@@ -2697,10 +2703,11 @@ function num(id){ return Number(val(id))||0; }
 VIEWS.inward=function(){
   var gf=layoutCfg().gemFields;
   return '<div class="grid cols2"><div class="card"><h3>New Purchase / Stock Entry</h3>'
-  +'<div class="hint">The Entry ID is generated automatically. You can add multiple stones in one entry — fill in the first stone, add it to the queue, then enter the next.</div>'
+  +'<div class="hint">The Entry ID is generated automatically. You can add multiple stones in one entry — fill in the first stone, add it to the queue, then enter the next. If the supplier is new, use Add New Supplier next to the supplier selector to enter their details here and continue the purchase.</div>'
   +'<form id="inwardForm"><div class="fgrid mt">'
   +fld("Purchase Date",inp("iw_date",today(),"date"))
-  +(gf.supplier?fld("Supplier",sel("iw_supplier",suppOptions())):"")
+  +(gf.supplier?fld("Supplier",'<div class="party-select-row">'+sel("iw_supplier",suppOptions())
+      +'<button type="button" class="btn gold" data-action="purchase-supplier-add">+ Add New Supplier</button></div>',"span2"):"")
   +fld("Supplier Invoice No.",inp("iw_inv","","text","e.g. AGE/2026/118"))
   +fld("Purchase Type",sel("iw_type",optsOf(["Cut & Polished","Rough","Parcel","Consignment","Exchange"])))
   +fld("Amount Paid Now",inp("iw_paid","0","number"))
@@ -3393,8 +3400,9 @@ VIEWS.sales=function(){
   var reserved=liveGems().filter(function(g){return g.status==="Reserved";});
   return '<div id="directSellPanel" class="mb">'+directSellPanelHTML()+'</div>'
   +'<div class="grid cols2"><div class="card"><div class="spread"><h3>New Sale</h3></div>'
-  +'<div class="hint">Select a customer, search and add stones to the cart, and set rate, discount and GST — stock is marked Sold as soon as the invoice is created. Payment can be split across modes, for example part Cash and part UPI. Pay half now and keep the balance on Udhaar, or keep the full amount on Udhaar. A reserved stone cannot be sold twice by mistake.</div>'
-  +'<div class="fgrid mt">'+fld("Customer",sel("sale_cust",custOptions(saleF.cust)))
+  +'<div class="hint">Select a customer, search and add stones to the cart, and set rate, discount and GST — stock is marked Sold as soon as the invoice is created. If the party is new, use Add New Party next to the customer selector to enter their details here and continue the sale. Payment can be split across modes, for example part Cash and part UPI. Pay half now and keep the balance on Udhaar, or keep the full amount on Udhaar. A reserved stone cannot be sold twice by mistake.</div>'
+  +'<div class="fgrid mt">'+fld("Customer",'<div class="party-select-row">'+sel("sale_cust",custOptions(saleF.cust))
+      +'<button type="button" class="btn gold" data-action="sale-party-add">+ Add New Party</button></div>',"span2")
   +(layoutCfg().saleFields.discount?fld("Discount %",inp("sale_disc",saleF.disc,"number")):"")
   +(layoutCfg().saleFields.tax?fld("GST / Tax %",inp("sale_tax",saleF.tax===""?S.settings.taxPct:saleF.tax,"number")):"")
   +(layoutCfg().saleFields.salesperson?fld("Salesperson",inp("sale_person",saleF.person||curUser().name)):"")
@@ -5065,10 +5073,16 @@ function gemForm(g){
    +'<button type="button" class="btn ghost" data-action="modal-close">Cancel</button></div></form>');
   renderFormPhotos();
 }
-function partyForm(kind,p){
+/* returnTo ("sale", "ds" or "purchase") is set when the party is added from
+   the Sale or Purchase screen: after saving, the new party is selected for
+   that sale or purchase so it can be completed immediately, without leaving
+   the screen. */
+function partyForm(kind,p,returnTo){
   p=p||{}; var isCust=kind==="customer";
-  openModal((p.id?"Edit ":"New ")+(isCust?"Customer":"Supplier"),
-   '<form id="partyForm" data-kind="'+kind+'" data-id="'+(p.id||"")+'"><div class="fgrid">'
+  openModal(returnTo==="purchase"?"Add New Supplier":returnTo?"Add New Party":(p.id?"Edit ":"New ")+(isCust?"Customer":"Supplier"),
+   (returnTo==="purchase"?'<p class="small mb">Enter the new supplier\'s details and save — the supplier will be selected for this purchase, and the purchase details you have typed so far will stay as they are.</p>'
+    :returnTo?'<p class="small mb">Enter the new party\'s details and save — the party will be selected for this sale, and your cart and payment details will stay as they are.</p>':"")
+   +'<form id="partyForm" data-kind="'+kind+'" data-id="'+(p.id||"")+'" data-return="'+(returnTo||"")+'"><div class="fgrid">'
    +fld("Name *",inp("pf_name",p.name))
    +fld("Company",inp("pf_company",p.company))
    +fld("Phone",inp("pf_phone",p.phone,"tel"))
@@ -5079,8 +5093,9 @@ function partyForm(kind,p){
    +(isCust?fld("Category",sel("pf_category",optsOf(["Wholesale","Retailer","Retail","Exporter","Manufacturer"],p.category||"Wholesale")))
            +fld("Credit Limit",inp("pf_credit",p.creditLimit||0,"number")):"")
    +(isCust?fld("Notes",inp("pf_notes",p.notes),"span2"):"")
-   +'</div><div class="row mt"><button type="submit" class="btn gold">Save</button>'
+   +'</div><div class="row mt"><button type="submit" class="btn gold">'+(returnTo==="purchase"?"Save Supplier &amp; Continue Purchase":returnTo?"Save Party &amp; Continue Sale":"Save")+'</button>'
    +'<button type="button" class="btn ghost" data-action="modal-close">Cancel</button></div></form>');
+  if(returnTo){ var nf=document.getElementById("pf_name"); if(nf)nf.focus(); }
 }
 function readPhoto(input,cb){
   if(!input||!input.files||!input.files[0]){cb("");return;}
@@ -5174,6 +5189,19 @@ document.addEventListener("click",function(ev){
   else if(a==="dash-range"){ dashRange=el.getAttribute("data-r"); render(); }
   else if(a==="dash-period"){ dashPeriod=Number(el.getAttribute("data-d"))||30; render(); }
   else if(a==="ds-cust-pick"){ dsCustId=id; dsCustQ=""; refreshDirectSell(); }
+  /* Add a new party without leaving the Sale screen: capture the sale
+     details typed so far, then open the party form over the sale. */
+  else if(a==="sale-party-add"||a==="ds-party-add"){
+    if(!guard())return;
+    captureSaleForm(); captureDsManual();
+    partyForm("customer",null,a==="ds-party-add"?"ds":"sale");
+  }
+  /* Add a new supplier without leaving the Purchase screen: the supplier
+     form opens over the purchase, so everything typed so far stays put. */
+  else if(a==="purchase-supplier-add"){
+    if(!guard())return;
+    partyForm("supplier",null,"purchase");
+  }
   /* direct sell + split payment rows */
   else if(a==="ds-add-manual"){ dsAddManual(); }
   else if(a==="ds-pay-half"||a==="ds-pay-full"||a==="ds-pay-udhaar"
@@ -6014,7 +6042,35 @@ document.addEventListener("submit",function(ev){
       data.opening=0; data.deleted=false; list.push(data);
     }
     logAudit((pid?"Edited ":"Added ")+kind+" "+data.name);
-    save(); closeModal(); render(); toast(esc(data.name)+" saved");
+    /* Added from the Sale screen: select the new party for that sale so it
+       can be completed immediately. Cart and payment state are kept in
+       memory, so re-rendering the sale screen loses nothing.
+       Added from the Purchase screen: select the new supplier in place
+       without re-rendering, so the purchase details typed so far — stone,
+       rates, invoice number, amount paid — are kept exactly as they are. */
+    var returnTo=f.getAttribute("data-return")||"";
+    if(returnTo==="sale"&&data.id)saleF.cust=data.id;
+    if(returnTo==="ds"&&data.id){ dsCustId=data.id; dsCustQ=""; }
+    save(); closeModal();
+    if(returnTo==="purchase"&&data.id){
+      var suppSel=document.getElementById("iw_supplier");
+      if(suppSel){ suppSel.innerHTML=suppOptions(data.id); suppSel.value=data.id; }
+      else render();
+      toast("<b>"+esc(data.name)+"</b> added and selected — continue the purchase");
+      setTimeout(function(){
+        var selEl=document.getElementById("iw_supplier");
+        if(selEl){ selEl.scrollIntoView({block:"center"}); selEl.focus(); }
+      },60);
+    }else{
+      render();
+      if(returnTo){
+        toast("<b>"+esc(data.name)+"</b> added and selected — continue the sale");
+        setTimeout(function(){
+          var selEl=document.getElementById(returnTo==="ds"?"dsCustSelect":"sale_cust");
+          if(selEl){ selEl.scrollIntoView({block:"center"}); selEl.focus(); }
+        },60);
+      }else toast(esc(data.name)+" saved");
+    }
   }
   else if(fid==="parcelForm"){
     if(!guard())return;
