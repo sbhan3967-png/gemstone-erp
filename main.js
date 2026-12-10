@@ -181,13 +181,18 @@ function setupAutoUpdate() {
     emitUpdateStatus({ state: 'error', message: 'Update check failed: ' + message });
   });
 
-  // Check on launch, then every 4 hours.
+  // Check on launch, then every 4 hours. The interval is stored and
+  // unref'd so it can never keep the process alive after the window is
+  // closed, and it is cleared on before-quit (see below).
   autoUpdater.checkForUpdates().catch((err) => {
     console.error('Auto-update check error:', err && err.message ? err.message : err);
   });
-  setInterval(() => {
+  global.__gemstoneUpdateInterval = setInterval(() => {
     autoUpdater.checkForUpdates().catch(() => {});
   }, 4 * 60 * 60 * 1000);
+  if (global.__gemstoneUpdateInterval && global.__gemstoneUpdateInterval.unref) {
+    global.__gemstoneUpdateInterval.unref();
+  }
 
   // ---- Renderer bridge (System -> Update page, signup approval email) ----
   ipcMain.handle('gemstone:get-version', () => app.getVersion());
@@ -289,5 +294,23 @@ app.whenReady().then(() => {
 });
 
 app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') app.quit();
+  if (process.platform !== 'darwin') {
+    // Normal quit path. A forced-exit fallback runs 2 seconds later so
+    // the process can never linger in Task Manager after the window is
+    // closed (e.g. a stuck auto-updater download or a renderer
+    // beforeunload handler blocking quit). A lingering process is what
+    // made the NSIS installer show "cannot be closed, click Retry".
+    app.quit();
+    setTimeout(() => {
+      try { app.exit(0); } catch (e) { /* already gone */ }
+    }, 2000);
+  }
+});
+
+// Clear timers/listeners on quit so nothing can hold the process open.
+app.on('before-quit', () => {
+  if (global.__gemstoneUpdateInterval) {
+    clearInterval(global.__gemstoneUpdateInterval);
+    global.__gemstoneUpdateInterval = null;
+  }
 });
