@@ -28,10 +28,7 @@
       "signAndEditExecutable": false
     }
   },
-  "dependencies": {
-    "electron-updater": "^6.3.9"
-  },
-  "description": "Gemstone Business Management ERP \u2014 Electron desktop app with auto-update",
+  "description": "Gemstone Business Management ERP - Electron desktop app with in-app update (no NSIS auto-update)",
   "devDependencies": {
     "electron": "^33.0.0",
     "electron-builder": "^25.1.8"
@@ -43,5 +40,5 @@
     "dist:win": "electron-builder --win",
     "start": "electron ."
   },
-  "version": "1.0.9"
+  "version": "1.0.10"
 }
