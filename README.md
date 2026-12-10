@@ -14,8 +14,13 @@ items, and an Approval Panel.
 ## Files
 
 - `main.js` — Electron main process, window (1280x800), secure preload,
-  auto-update wiring.
-- `preload.js` — secure contextBridge only; no Node access in the renderer.
+  auto-update wiring. System -> Update page is wired to electron-updater
+  (check / download / restart), plus the `gemstone-erp://` protocol for
+  signup approval links and a mailto approval-email sender.
+- `preload.js` — secure contextBridge only; exposes `gemstoneDesktop` /
+  `gemstoneUpdater` (`getVersion`, `checkForUpdates`, `downloadUpdate`,
+  `restartToInstall`, `onUpdateStatus`, `sendSignupApprovalEmail`,
+  `printDocument`, `onApprovalLink`). No Node access in the renderer.
 - `renderer/index.html` — the ERP app (single offline file).
 - `package.json` — app metadata, electron-builder config, GitHub publish.
 
@@ -53,6 +58,9 @@ project setup — always build on Windows.
   download finishes, the app asks: "Restart Now" or "Later".
   Choosing "Restart Now" installs the update and restarts the app.
   Choosing "Later" installs it when the app is next quit.
+- System -> Update in the app shows the current and latest versions and
+  lets the user check, download and restart to install manually — no
+  zip file is involved anywhere in updating.
 - The app never updates silently without the user being told.
 
 ## Publishing a new release (so clients get the update)
@@ -79,6 +87,15 @@ document, and never commit it to the repo.
 
 ## Version history
 
+- v1.0.3 — Login first (demo ID approved via GitHub approved-users.json),
+  sign-up with email/Telegram approval, System -> Update page wired to
+  electron-updater (no zip anywhere), gem cards at real card size
+  85.6 x 53.98 mm with QR code only (no barcode on the card), carat
+  decimals (3.24) and Dimensions x-formatting (9.1 x 7.2 x 4.8).
+- v1.0.2 — Dashboard cleaned (Metal Rate moved to Settings, Customer
+  panel and Sale/Quotation/Purchase lists removed), Direct Sell moved
+  to Sales with split payments, Approval Panel under Parties.
+- v1.0.1 — Carat decimals and Dimensions x-formatting fix.
 - v1.0.0 — First Electron release with auto-update, KaratOS layout,
   English only, clean professional layout. Renderer refreshed
   2026-12-10 with the latest Windows desktop app: fixed sidebar,
