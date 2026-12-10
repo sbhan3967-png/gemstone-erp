@@ -1,4 +1,5 @@
 {
+  "_comment": "Approved login users for Gemstone ERP. passwordSha256 is the SHA-256 hex hash of the user's password. Set approved to false to block a user.",
   "users": [
     {
       "id": "demo@gemstoneerp.in",
@@ -6,6 +7,13 @@
       "role": "Owner",
       "approved": true,
       "passwordSha256": "b4acc2aaa1b81b6196e8306c12c68d7cffd0d443333100264e453845ee8865f3"
+    },
+    {
+      "id": "demo.user",
+      "name": "Demo User",
+      "role": "Demo",
+      "approved": true,
+      "passwordSha256": "407ce7a014f9e6e55cf785cc32dc6c16003c7afdfddb18d25ce3e8d5e27cd77b"
     }
   ]
 }
