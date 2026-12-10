@@ -974,15 +974,11 @@ video.scan,video.livecam{border-radius:14px}
 .rate-val{font-family:"Playfair Display",Georgia,serif;font-size:23px;font-weight:700;color:var(--ink);text-align:right}
 .rate-sub{font-size:11.5px;color:var(--muted);text-align:right}
 /* Direct Sell customer selector (Sales section) */
-.ds-cust-top{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.ds-cust-form{min-width:0}
-.ds-cust-result{width:100%;text-align:left;background:var(--card);border:0;border-bottom:1px solid var(--line);cursor:pointer;font:inherit;color:inherit}
-.ds-cust-result:hover{background:var(--cream2)}
+.ds-cust-form{min-width:0;max-width:640px}
 /* Add New Party / Add New Supplier next to the selector on the Sale and Purchase screens */
 .party-select-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
 .party-select-row select{flex:1 1 150px;min-width:0;width:auto}
 .party-select-row .btn{white-space:nowrap;flex:0 1 auto}
-@media(max-width:1080px){.ds-cust-top{grid-template-columns:1fr;gap:16px}}
 /* Direct Sell (Sales section) + split payment */
 .ds-panel{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
 .ds-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -1358,17 +1354,10 @@ button.chip{cursor:pointer;font:inherit}
 button.chip:hover{border-color:var(--gold);color:var(--gold2)}
 @media(max-width:900px){.nav button{min-height:44px}}
 
-/* Dashboard search panel: autocomplete from the first letters typed */
-.dash-search-panel{position:relative;z-index:55;background:linear-gradient(135deg,var(--card),var(--cream2));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:18px}
-.dash-search-panel h3{font-size:20px;margin-bottom:4px}
-.dash-search-wrap{position:relative;margin-top:14px}
-.dash-search-box{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:5px 8px 5px 18px;transition:border-color .15s,box-shadow .15s}
-.dash-search-box:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(176,139,60,.16)}
-.dash-search-box>svg{width:20px;height:20px;color:var(--gold);flex:0 0 20px}
-.dash-search-box input{flex:1;min-width:0;border:0!important;outline:0;background:none;box-shadow:none!important;font-size:16px;min-height:42px;padding:6px 2px;color:var(--ink)}
-.dash-search-clear{width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:1px solid var(--line);background:var(--cream2);color:var(--body);font-size:16px;line-height:1}
-.dash-search-clear:hover{border-color:var(--gold);color:var(--gold2)}
-.dash-suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 48px rgba(43,33,21,.22);max-height:min(480px,70vh);overflow-y:auto;padding:8px;z-index:60}
+/* Top search panel: autocomplete from the first letters typed */
+.search{position:relative}
+#dashSearchResults{position:absolute;right:0;top:calc(100% + 8px);width:min(560px,calc(100vw - 24px));z-index:60}
+.dash-suggest{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 48px rgba(43,33,21,.22);max-height:min(480px,70vh);overflow-y:auto;padding:8px}
 .dash-suggest .dsug-group{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 12px 5px}
 .dash-suggest .dsug-group:first-child{padding-top:6px}
 .dsug{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
@@ -1383,20 +1372,18 @@ button.chip:hover{border-color:var(--gold);color:var(--gold2)}
 .dsug .swatch{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);background:var(--cream2)}
 .dsug .swatch svg{width:20px;height:20px}
 .dash-suggest .dsug-empty{padding:18px 14px;color:var(--muted);text-align:center}
-.dash-search-hint{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.dash-search-hint .chip{cursor:default}
 .detail-sec{margin-top:22px}
 .detail-sec>h3{font-size:17px;margin-bottom:8px}
 .detail-gemrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;cursor:pointer;font:inherit;color:inherit}
 .detail-gemrow:last-child{border-bottom:0}
 .detail-gemrow:hover{background:var(--cream2)}
 @media(max-width:640px){
-  .dash-search-panel{padding:16px 14px}
-  .dash-search-box{padding-left:14px}
   .dsug{gap:9px;padding:10px 8px}
   .dsug .dsug-meta{display:none}
   .dsug .dsug-meta.keep{display:block}
 }
+/* Main heading only: no sub-heading statement under it on any panel */
+#pageSub,.hint{display:none!important}
 </style>
 </head>
 <body class="locked">
@@ -1519,12 +1506,12 @@ button.chip:hover{border-color:var(--gold);color:var(--gold2)}
       <button class="iconbtn" id="menuBtn" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
       <div class="ttitle">
         <h1 id="pageTitle">Dashboard</h1>
-        <div class="sub" id="pageSub">Business overview from your live records</div>
       </div>
-      <div class="search">
+      <div class="search" id="topSearch">
         <svg width="17" height="17" style="color:var(--muted);flex:0 0 17px"><use href="#i-search"/></svg>
-        <input id="globalSearch" type="text" placeholder="Search Gem ID, name, barcode…" aria-label="Global search">
+        <input id="globalSearch" type="text" placeholder="Search party, Gem ID, name, category, colour…" aria-label="Search parties and gemstones" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="dashSuggestList">
         <button class="btn sm gold" data-action="global-search">Search</button>
+        <div id="dashSearchResults"></div>
       </div>
       <button class="iconbtn" id="darkBtn" data-action="dark-toggle" aria-label="Switch to dark mode"><svg><use href="#i-moon"/></svg></button>
       <button class="iconbtn" data-action="alerts" aria-label="Notifications"><svg><use href="#i-bell"/></svg><span class="dot" id="alertDot" style="display:none">0</span></button>
@@ -1942,7 +1929,7 @@ var TITLES={
  cards:["Tags & Gem Cards","Real card size 85.6 mm x 53.98 mm — QR code only, download PDF or image, and print"],
  barcode:["Barcode & QR Codes","Scan to open the profile — print labels"],
  certs:["Grading & Certification","Verified certificates kept separate from user-entered grading"],
- sales:["Sale","Direct Sell for non-inventory stock, cart, discount, GST, half payment / Udhaar and invoices"],
+ sales:["Sale","New Sale for inventory stock — cart, discount, GST, half payment / Udhaar and invoices. Direct Sell is optional, on the toggle"],
  directsell:["Direct Sell","Sell stock that is not in inventory — enter the item details manually"],
  orders:["Orders","Gold and silver items made with selected gemstones"],
  quotes:["Quotations","Quotation to invoice conversion"],
@@ -2019,7 +2006,6 @@ function render(){
   renderNav();
   var t=TITLES[view]||[view,""];
   document.getElementById("pageTitle").textContent=t[0];
-  document.getElementById("pageSub").textContent=t[1];
   document.getElementById("view").innerHTML=(view==="dashboard"?"":pageKpis(view))+VIEWS[view]();
   if(view==="update"){ refreshCurrentVersion(); paintUpdate(); }
   var av=document.getElementById("appVersion");
@@ -2037,7 +2023,13 @@ function render(){
   var sc=document.getElementById("scrim"); if(sc)sc.classList.remove("show");
   window.scrollTo(0,0);
 }
-function go(v){ view=v; render(); }
+function go(v){
+  /* Clicking Sale always opens the main Sale screen; Direct Sell only
+     appears when its toggle on that page is switched on. */
+  if(v==="sales")saleMode="sale";
+  if(v==="directsell"){ saleMode="direct"; v="sales"; }
+  view=v; render();
+}
 
 /* ================= Dashboard ================= */
 function rangeStart(r){
@@ -2059,7 +2051,13 @@ function rangeEnd(r){
 }
 function inRange(date,r){ return date>=rangeStart(r)&&date<=rangeEnd(r); }
 var dashPeriod=30;
-var dsCustId="", dsCustQ="";
+/* Sale is the main screen; Direct Sell is optional and stays hidden
+   until its toggle on the Sale page is switched on. */
+var saleMode="sale";
+/* Selling inventory stock inside Direct Sell is optional: off by
+   default (manual non-inventory items only), on via its toggle bar. */
+var dsInventoryOn=false, dsInvQ="";
+var dsCustId="";
 /* Direct Sell (Sales section) state + split-payment rows.
    A payment row is {method, amount, ref}; amount stays a string while typing. */
 var PAY_MODES=["Cash","UPI","Card","Bank Transfer","Cheque","Other"];
@@ -2278,25 +2276,6 @@ function dsSelectedCustomer(){
   dsCustId=c?c.id:"";
   return c;
 }
-function dsCustMatches(c,q){
-  var hay=(c.id+" "+c.name+" "+(c.company||"")+" "+(c.phone||"")+" "+(c.email||"")+" "+(c.category||"")).toLowerCase();
-  return q.toLowerCase().split(/\s+/).filter(Boolean).every(function(t){return hay.indexOf(t)>=0;});
-}
-function dsCustResultsHTML(){
-  var q=dsCustQ.trim();
-  if(!q)return '<p class="small" style="margin-top:8px">Search by name, company, phone or category — for example Wholesale.</p>';
-  var matches=dsCustomers().filter(function(c){return dsCustMatches(c,q);});
-  if(!matches.length)return '<p class="small" style="margin-top:8px">No customer matches &ldquo;<b>'+esc(q)+'</b>&rdquo;.</p>';
-  return '<div class="cardresults" style="margin-top:8px">'
-    +matches.slice(0,6).map(function(c){
-      return '<button type="button" class="cardresult ds-cust-result" data-action="ds-cust-pick" data-id="'+c.id+'">'
-        +'<span class="cr-main"><b>'+esc(c.name)+'</b><br><span class="small">'
-        +esc([c.company,c.phone].filter(Boolean).join(" \u00b7 ")||c.id)+'</span></span>'
-        +'<span class="pill">'+esc(c.category||"Customer")+'</span>'
-        +(c.id===dsCustId?'<span class="pill green">Selected</span>':"")+'</button>';
-    }).join("")+'</div>'
-    +(matches.length>6?'<p class="small" style="margin-top:8px">Showing the first 6 of '+matches.length+' matches — refine your search to see more.</p>':"");
-}
 /* ---- Split payment helpers ---- */
 function payRowsClean(rows){
   return (rows||[]).filter(function(r){return Number(r.amount)>0;})
@@ -2348,14 +2327,9 @@ function payRowsHTML(prefix,rows){
   }).join("");
 }
 function payStateFor(prefix){ return prefix==="ds"?dsPay:salePay; }
-/* Half payment / full Udhaar shortcuts, shared by Sale and Direct Sell. */
-function payQuickHTML(prefix){
-  return '<div class="pay-quick">'
-    +'<button type="button" class="btn sm ghost" data-action="'+prefix+'-pay-half">Pay Half Now</button>'
-    +'<button type="button" class="btn sm ghost" data-action="'+prefix+'-pay-full">Pay Full</button>'
-    +'<button type="button" class="btn sm ghost" data-action="'+prefix+'-pay-udhaar">Full Udhaar</button></div>'
-    +'<p class="small" style="margin-top:6px">Pay half now and the remaining balance stays as Udhaar against the customer, or keep the full amount on Udhaar.</p>';
-}
+/* No Pay Half / Pay Full / Udhaar buttons: the amount paid decides
+   automatically — less than the total leaves the balance on Udhaar,
+   the full amount is Paid. */
 
 /* ---- Direct Sell (Sales section) ---- */
 function dsTotals(){
@@ -2412,26 +2386,44 @@ function refreshDsSummary(){
     btn.textContent="Complete Direct Sell"+(t.total?" · "+money(t.total,1):"");
   }
 }
+function dsInvResultsHTML(){
+  var q=dsInvQ.trim();
+  if(!q)return "";
+  var matches=liveGems().filter(function(g){return g.status==="Available"&&stoneMatches(g,q);});
+  if(!matches.length)return stoneNoMatch(q);
+  return '<p class="small mt"><b>'+matches.length+'</b> matching stone'+(matches.length===1?"":"s")+'</p>'
+    +matches.slice(0,8).map(function(g){
+      var inCart=dsCart.some(function(item){return item.gemId===g.id;});
+      return '<div class="listitem"><span class="thumb">'+gemSVG(g,30)+'</span>'
+      +'<span style="flex:1;min-width:0"><b>'+esc(g.name)+'</b><br><span class="small">'+g.id+' · '+esc(g.category)+' · '+esc(g.colour)+' · '+ct(g.carat)+' · '+money(g.sellingRate)+'/ct</span></span>'
+      +'<button type="button" class="btn sm '+(inCart?"ghost":"gold")+'" data-action="ds-inv-add" data-id="'+g.id+'"'+(inCart?" disabled":"")+'>'+(inCart?"Added":"Add to Cart")+'</button></div>';
+    }).join("");
+}
 function directSellHTML(c){
   var t=dsTotals();
   var cartHTML=dsCart.length?dsCart.map(function(item,i){
       return '<div class="ds-cartline"><span class="thumb"><svg width="30" height="30"><use href="#i-gem"/></svg></span>'
         +'<span class="cr-main"><b>'+esc(item.name)+'</b><br><span class="small">'
-        +esc([item.category,item.colour,item.shape].filter(Boolean).join(" · "))
-        +' · '+ct(item.carat)+' · '+(item.qty||1)+' pcs · Non-inventory stock</span></span>'
+        +esc([item.gemId,item.category,item.colour,item.shape].filter(Boolean).join(" · "))
+        +' · '+ct(item.carat)+' · '+(item.qty||1)+' pcs · '+(item.manual?"Non-inventory stock":"Inventory stock")+'</span></span>'
         +'<span class="ds-rate"><label class="fl">Rate /ct</label>'
         +'<input type="number" min="0" step="0.01" inputmode="decimal" value="'+esc(item.rate)+'" data-ds-rate="'+i+'" aria-label="Rate per carat for '+esc(item.name)+'"></span>'
         +'<b id="dsAmt-'+i+'">'+money(item.carat*item.rate)+'</b>'
         +'<button type="button" class="btn sm danger" data-action="ds-remove" data-i="'+i+'" aria-label="Remove '+esc(item.name)+' from cart">✕</button></div>';
     }).join("")
-    :'<div class="empty" style="padding:26px 14px"><div class="big">Cart is empty</div>Enter the gem / item details on the left and add the item.</div>';
+    :'<div class="empty" style="padding:26px 14px"><div class="big">Cart is empty</div></div>';
   var manualAmt=r2((Number(dsManual.carat)||0)*(Number(dsManual.rate)||0));
-  return '<div class="ds-panel"><div class="ds-head"><div><h4>Direct Sell — Stock Not in Inventory</h4>'
-    +'<div class="hint">For stock which is not in the inventory list. Enter the gem / item details manually — no inventory selection is needed, and inventory stock is not changed.</div></div>'
-    +'<span class="pill">Customer: '+esc(c.name)+'</span></div>'
-    +'<div class="ds-grid">'
-    +'<div class="ds-col"><h5>Enter Item Details</h5>'
-    +'<div class="ds-manual">'
+  var invToggle='<div class="spread mb"><span class="small"><b>Inventory Stock</b></span>'
+    +'<span class="seg" role="group" aria-label="Inventory stock in Direct Sell">'
+    +'<button type="button" data-action="ds-inv-mode" data-mode="off" class="'+(!dsInventoryOn?"on":"")+'" aria-pressed="'+(!dsInventoryOn)+'">Off</button>'
+    +'<button type="button" data-action="ds-inv-mode" data-mode="on" class="'+(dsInventoryOn?"on":"")+'" aria-pressed="'+dsInventoryOn+'">On</button>'
+    +'</span></div>';
+  var leftCol=dsInventoryOn
+    ? '<div class="ds-col">'+invToggle
+      +'<div class="row"><span style="flex:1;min-width:min(260px,100%)"><input id="dsInvQ" type="text" placeholder="'+STONE_SEARCH_PH+'" value="'+esc(dsInvQ)+'" aria-label="Search inventory stock for Direct Sell" autocomplete="off"></span></div>'
+      +'<div id="dsInvResults">'+dsInvResultsHTML()+'</div></div>'
+    : ('<div class="ds-col">'+invToggle
+      +'<div class="ds-manual">'
     +fld("Item / Gem Name *",inp("ds_m_name",dsManual.name,"text","e.g. Burmese Ruby"),"span2")
     +fld("Category",sel("ds_m_category",catOptions(dsManual.category||"Ruby")
       +'<option '+(dsManual.category==="Other Item"?"selected":"")+'>Other Item</option>'))
@@ -2443,15 +2435,17 @@ function directSellHTML(c){
     +'</div>'
     +'<div class="spread mt"><span class="small">Item Amount (weight × rate)</span><b id="dsManualAmt">'+money(manualAmt)+'</b></div>'
     +'<button type="button" class="btn gold ds-complete" data-action="ds-add-manual">Add Item to Cart</button>'
-    +'</div>'
+    +'</div>');
+  return '<div class="ds-panel"><div class="ds-head"><h4>Direct Sell</h4>'
+    +'<span class="pill">Customer: '+esc(c.name)+'</span></div>'
+    +'<div class="ds-grid">'+leftCol
     +'<div class="ds-col"><h5>Cart ('+dsCart.length+')</h5>'+cartHTML
     +'<div class="ds-discount">'
     +fld("Discount %",inp("ds_disc",dsDisc,"number"))
     +fld("GST / Tax %",inp("ds_tax",dsTax===""?S.settings.taxPct:dsTax,"number"))
     +'</div>'
-    +'<div class="pay-split"><h5>Payment — Half Now / Udhaar</h5>'
-    +payQuickHTML("ds")
-    +'<div id="dsPayRows" style="margin-top:12px">'+payRowsHTML("ds",dsPay)+'</div>'
+    +'<div class="pay-split">'
+    +'<div id="dsPayRows">'+payRowsHTML("ds",dsPay)+'</div>'
     +'<button type="button" class="btn sm ghost" data-action="ds-pay-add">+ Add Payment Mode</button>'
     +'<div id="dsSummary">'+dsSummaryHTML()+'</div>'
     +'<button type="button" class="btn gold ds-complete" id="dsCompleteBtn" data-action="ds-complete"'
@@ -2467,12 +2461,8 @@ function directSellPanelHTML(){
       +'<div class="mt"><button class="btn gold" data-action="ds-party-add">+ Add New Party</button> '
       +'<button class="btn ghost" data-action="go" data-view="customers">Go to Customers</button></div></div></div>';
   }
-  return '<div class="card"><div class="ds-cust-top">'
+  return '<div class="card">'
     +'<div class="ds-cust-form"><h3>Customer</h3>'
-    +'<div class="hint">Search and select the customer for this sale.</div>'
-    +'<div class="mt">'+fld("Search Customer",inp("dsCustQ",dsCustQ,"text","Name, company, phone or category"))+'</div>'
-    +'<div id="dsCustResults">'+dsCustResultsHTML()+'</div></div>'
-    +'<div class="ds-cust-form">'
     +fld("Select Customer",'<div class="party-select-row"><select id="dsCustSelect" aria-label="Select customer">'
       +list.map(function(x){
           return '<option value="'+x.id+'"'+(x.id===c.id?" selected":"")+'>'+esc(x.name)
@@ -2481,7 +2471,7 @@ function directSellPanelHTML(){
       +'<button type="button" class="btn gold" data-action="ds-party-add">+ Add New Party</button></div>')
     +'<div class="spread mt"><span class="small">Category</span><span class="pill">'+esc(c.category||"Customer")+'</span></div>'
     +'<div class="spread mt"><span class="small">Balance Due / Udhaar</span><b>'+money(S.sales.filter(function(x){return x.customerId===c.id;}).reduce(function(a,x){return a+Math.max(0,x.total-x.paid);},0))+'</b></div>'
-    +'</div></div>'
+    +'</div>'
     +directSellHTML(c)
     +'</div>';
 }
@@ -2492,10 +2482,11 @@ function refreshDirectSell(){
 VIEWS.directsell=function(){
   return '<div id="directSellPanel">'+directSellPanelHTML()+'</div>';
 };
-/* ================= Dashboard search panel =================
-   Autocomplete from the first letters typed. Covers party (customer /
-   supplier) names, gem names, Gem IDs, categories and colours.
-   Clicking a suggestion opens the full details for that party or gem. */
+/* ================= Top search panel =================
+   Autocomplete from the first letters typed in the compact search bar.
+   Covers party (customer / supplier) names, gem names, Gem IDs,
+   categories and colours. Clicking a suggestion opens the full
+   details for that party or gem. */
 var dashSearchQ="", dashSearchOpen=false, dashSearchItems=[], dashSearchActive=-1;
 function dsNorm(s){
   return String(s==null?"":s).toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
@@ -2646,41 +2637,27 @@ function dashSearchResultsHTML(){
   });
   return html+'</div>';
 }
-function dashSearchPanelHTML(){
-  return '<div class="dash-search-panel no-print">'
-    +'<h3>Search Parties &amp; Gemstones</h3>'
-    +'<div class="hint">Start typing a name, Gem ID, category or colour — suggestions appear from the first letters. Click a suggestion to see full details.</div>'
-    +'<div class="dash-search-wrap"><div class="dash-search-box">'
-    +'<svg><use href="#i-search"/></svg>'
-    +'<input id="dashSearch" type="text" value="'+esc(dashSearchQ)+'" autocomplete="off" role="combobox"'
-    +' aria-expanded="'+(dashSearchOpen&&!!dashSearchQ.trim())+'" aria-controls="dashSuggestList" aria-label="Search parties and gemstones"'
-    +' placeholder="Type first letters — e.g. Ra, Ruby, GEM-10, Deep Red…">'
-    +(dashSearchQ?'<button type="button" class="dash-search-clear" data-action="dash-search-clear" aria-label="Clear search">✕</button>':"")
-    +'</div><div id="dashSearchResults">'+dashSearchResultsHTML()+'</div></div>'
-    +'<div class="dash-search-hint">'
-    +'<span class="chip">Party / customer / supplier name</span>'
-    +'<span class="chip">Gem name &amp; Gem ID</span>'
-    +'<span class="chip">Category</span><span class="chip">Colour</span></div></div>';
-}
 function refreshDashSearch(){
   var box=document.getElementById("dashSearchResults");
   if(box)box.innerHTML=dashSearchResultsHTML();
-  var inp=document.getElementById("dashSearch");
+  var inp=document.getElementById("globalSearch");
   if(inp)inp.setAttribute("aria-expanded",String(dashSearchOpen&&!!dashSearchQ.trim()));
-  var clear=document.querySelector('[data-action="dash-search-clear"]');
-  if(inp&&inp.parentNode&&dashSearchQ.trim()&&!clear){
-    var b=document.createElement("button");
-    b.type="button"; b.className="dash-search-clear";
-    b.setAttribute("data-action","dash-search-clear"); b.setAttribute("aria-label","Clear search");
-    b.textContent="✕"; inp.parentNode.appendChild(b);
-  }else if(clear&&!dashSearchQ.trim())clear.remove();
 }
 function pickDashSuggestion(it){
   if(!it)return;
-  dashSearchOpen=false; refreshDashSearch();
+  dashSearchOpen=false; dashSearchActive=-1; refreshDashSearch();
   if(it.kind==="customer"||it.kind==="supplier")partyDetail(it.kind,it.id);
   else if(it.kind==="gem"){ var g=gemById(it.id); if(g)gemProfile(g); }
   else groupDetail(it.kind,it.id);
+}
+/* Search button / Enter: open the highlighted (or first) suggestion. */
+function submitTopSearch(){
+  var inp=document.getElementById("globalSearch");
+  dashSearchQ=inp?inp.value:"";
+  if(!dashSearchQ.trim()){ if(inp)inp.focus(); return; }
+  dashSearchOpen=true; refreshDashSearch();
+  if(dashSearchItems.length)
+    pickDashSuggestion(dashSearchItems[dashSearchActive>=0?dashSearchActive:0]);
 }
 VIEWS.dashboard=function(){
   var gems=liveGems(), avail=gems.filter(function(g){return g.status==="Available"||g.status==="Reserved";});
@@ -2734,7 +2711,6 @@ VIEWS.dashboard=function(){
     +'<div class="seg" role="group" aria-label="Period">'
     +[7,14,30].map(function(d){return '<button data-action="dash-period" data-d="'+d+'" class="'+(dashPeriod===d?"on":"")+'">'+d+'d</button>';}).join("")
     +'</div></div>'
-    +dashSearchPanelHTML()
     +'<div class="qa-row no-print">'
     +'<button class="btn gold" data-action="go" data-view="sales"><svg><use href="#i-cart"/></svg> New Sale</button>'
     +'<button class="btn outline" data-action="go" data-view="inward"><svg><use href="#i-bag"/></svg> Stock Inward</button>'
@@ -3102,7 +3078,23 @@ function gemCardHTML(g,tpl,showPrice,fmtOverride){
 /* ---- Gem Cards: search, select, download (PDF / image) and print ---- */
 function cardGems(){ return liveGems().filter(function(g){return g.status!=="Sold";}); }
 function cardChosen(){ return cardGems().filter(function(g){return cardSel[g.id];}); }
-function cardShowList(){ return cardChosen(); }
+/* Gem cards show as soon as the page opens: the selected stones when the
+   user has picked some, otherwise a preview of the stones in stock.
+   Bulk download / print use this same shown list, so they never produce
+   nothing while cards are on screen. */
+function cardShowList(){
+  var chosen=cardChosen();
+  return chosen.length?chosen:cardGems().slice(0,12);
+}
+function cardGridNoteHTML(){
+  var chosen=cardChosen(), total=cardGems().length;
+  if(chosen.length)return 'Showing gem card'+(chosen.length===1?"":"s")+' for <b>'+chosen.length+'</b> selected stone'+(chosen.length===1?"":"s")+'.';
+  if(!total)return "";
+  var shown=Math.min(12,total);
+  return 'Showing gem cards for <b>'+shown+'</b> of <b>'+total+'</b> stones in stock'
+    +(total>shown?' — search above to find and select specific stones':'')
+    +'. Search and select stones above to make bulk cards for specific stones.';
+}
 function cardMatches(g,q){ return stoneMatches(g,q); }
 function cardResultRow(g,mode){
   var sel=!!cardSel[g.id];
@@ -3138,8 +3130,8 @@ function cardActionsHTML(g){
 }
 function cardsGridHTML(){
   var list=cardShowList();
-  if(!list.length)return '<div class="card empty" style="grid-column:1/-1"><div class="big">No stones selected yet</div>'
-    +'Search above by Gem ID, gem name, category or colour and select stones to preview their gem cards here.</div>';
+  if(!list.length)return '<div class="card empty" style="grid-column:1/-1"><div class="big">No stones in stock yet</div>'
+    +'Add a stone in Stock Inward and its gem card will show here.</div>';
   return list.map(function(g){
     return '<div>'+gemCardHTML(g,cardTpl,cardShowPrice)+cardActionsHTML(g)+'</div>';
   }).join("");
@@ -3148,6 +3140,7 @@ function refreshCards(){
   var r=document.getElementById("cardResults"); if(r)r.innerHTML=cardResultsHTML();
   var sel=document.getElementById("cardSelected"); if(sel)sel.innerHTML=cardSelectedHTML();
   var grid=document.getElementById("cardsGrid"); if(grid)grid.innerHTML=cardsGridHTML();
+  var note=document.getElementById("cardGridNote"); if(note)note.innerHTML=cardGridNoteHTML();
   var n=cardChosen().length;
   var cnt=document.getElementById("cardSelCount"); if(cnt)cnt.textContent=n;
   var clr=document.getElementById("cardClearBtn"); if(clr)clr.disabled=!n;
@@ -3498,11 +3491,12 @@ VIEWS.cards=function(){
   +'<button class="btn ghost" data-action="cards-image">Download Image</button>'
   +'<button class="btn ghost" data-action="cards-print">Print</button>'
   +'<button class="btn ghost" data-action="go" data-view="barcode">Barcode Labels</button></div>'
-  +'<div class="small mt">Card size: <b>85.6 mm x 53.98 mm</b> (standard credit / ID card), QR code only. Search by Gem ID, gem name, category or colour and select stones for bulk cards. Selected: <b id="cardSelCount">'+chosen.length+'</b></div>'
+  +'<div class="small mt">Card size: <b>85.6 mm x 53.98 mm</b> (standard credit / ID card), QR code only. Gem cards for your stones are shown below — search by Gem ID, gem name, category or colour and select stones for bulk cards. Selected: <b id="cardSelCount">'+chosen.length+'</b></div>'
   +'<div class="row mt"><span style="flex:1;min-width:min(260px,100%)"><input id="cardQ" type="text" placeholder="'+STONE_SEARCH_PH+'" value="'+esc(cardQ)+'" aria-label="Search stones for bulk cards" autocomplete="off"></span>'
   +'<button class="btn ghost" id="cardClearBtn" data-action="card-clear"'+(chosen.length?"":" disabled")+'>Clear Selection</button></div>'
   +'<div id="cardSelected">'+cardSelectedHTML()+'</div>'
   +'<div id="cardResults">'+cardResultsHTML()+'</div></div>'
+  +'<div class="small mb" id="cardGridNote">'+cardGridNoteHTML()+'</div>'
   +'<div class="cardsgrid" id="cardsGrid">'+cardsGridHTML()+'</div>';
 };
 
@@ -3633,7 +3627,7 @@ function dynamicTable(colsDef,order,hidden,rows,actionsFn){
 }
 function saleStoneResultsHTML(){
   var q=saleQ.trim();
-  if(!q)return stoneSearchHint();
+  if(!q)return "";
   var matches=liveGems().filter(function(g){return g.status==="Available"&&stoneMatches(g,q);});
   if(!matches.length){
     var exact=liveGems().filter(function(g){return g.id.toLowerCase()===q.toLowerCase();})[0];
@@ -3651,28 +3645,33 @@ function saleStoneResultsHTML(){
 }
 VIEWS.sales=function(){
   var reserved=liveGems().filter(function(g){return g.status==="Reserved";});
-  return '<div id="directSellPanel" class="mb">'+directSellPanelHTML()+'</div>'
-  +'<div class="grid cols2"><div class="card"><div class="spread"><h3>New Sale</h3></div>'
-  +'<div class="hint">Select a customer, search and add stones to the cart, and set rate, discount and GST — stock is marked Sold as soon as the invoice is created. If the party is new, use Add New Party next to the customer selector to enter their details here and continue the sale. Payment can be split across modes, for example part Cash and part UPI. Pay half now and keep the balance on Udhaar, or keep the full amount on Udhaar. A reserved stone cannot be sold twice by mistake.</div>'
-  +'<div class="fgrid mt">'+fld("Customer",'<div class="party-select-row">'+sel("sale_cust",custOptions(saleF.cust))
+  var toggle='<div class="card mb"><div class="spread"><h3 style="margin:0">'
+    +(saleMode==="direct"?"Direct Sell":"Sale")+'</h3>'
+    +'<span class="seg" role="group" aria-label="Sale or Direct Sell">'
+    +'<button type="button" data-action="sale-mode" data-mode="sale" class="'+(saleMode==="sale"?"on":"")+'" aria-pressed="'+(saleMode==="sale")+'">Sale</button>'
+    +'<button type="button" data-action="sale-mode" data-mode="direct" class="'+(saleMode==="direct"?"on":"")+'" aria-pressed="'+(saleMode==="direct")+'">Direct Sell</button>'
+    +'</span></div></div>';
+  return toggle
+  +(saleMode==="direct"
+    ? '<div id="directSellPanel" class="mb">'+directSellPanelHTML()+'</div>'
+    : '<div class="grid cols2"><div class="card"><div class="spread"><h3>New Sale</h3></div>'
+  +'<div class="fgrid mt">'+fld("Select Customer",'<div class="party-select-row">'+sel("sale_cust",custOptions(saleF.cust))
       +'<button type="button" class="btn gold" data-action="sale-party-add">+ Add New Party</button></div>',"span2")
   +(layoutCfg().saleFields.discount?fld("Discount %",inp("sale_disc",saleF.disc,"number")):"")
   +(layoutCfg().saleFields.tax?fld("GST / Tax %",inp("sale_tax",saleF.tax===""?S.settings.taxPct:saleF.tax,"number")):"")
   +(layoutCfg().saleFields.salesperson?fld("Salesperson",inp("sale_person",saleF.person||curUser().name)):"")
   +'</div>'
   +((layoutCfg().saleFields.paid||layoutCfg().saleFields.method)
-    ?'<div class="pay-split"><h5>Payment — Half Now / Udhaar</h5>'
-      +payQuickHTML("sale")
-      +'<div id="salePayRows" style="margin-top:12px">'+payRowsHTML("sale",salePay)+'</div>'
+    ?'<div class="pay-split">'
+      +'<div id="salePayRows">'+payRowsHTML("sale",salePay)+'</div>'
       +'<button type="button" class="btn sm ghost" data-action="sale-pay-add">+ Add Payment Mode</button>'
       +'<div id="salePaySummary">'+salePaySummaryHTML()+'</div></div>'
     :"")
-  +'<h3 class="mt">Select Stone</h3>'
   +'<div class="row mt"><span style="flex:1;min-width:min(260px,100%)"><input id="saleQ" type="text" placeholder="'+STONE_SEARCH_PH+'" value="'+esc(saleQ)+'" aria-label="Search stones for this sale" autocomplete="off"></span></div>'
   +'<div id="saleStoneResults">'+saleStoneResultsHTML()+'</div>'
   +(reserved.length?'<div class="alert mt"><span>'+reserved.length+' reserved stone'+(reserved.length===1?" is":"s are")+' blocked from sale — first set the status to Available in Stock if the reservation is cancelled.</span></div>':"")
   +'</div>'
-  +'<div><div class="card"><h3>Cart ('+cart.length+')</h3><div id="cartBox">'+cartHTML()+'</div></div></div></div>'
+  +'<div><div class="card"><h3>Cart ('+cart.length+')</h3><div id="cartBox">'+cartHTML()+'</div></div></div></div>')
   +'<div class="card mt"><div class="spread"><h3>Invoices</h3><span class="seg">'
   +[["standard","Standard Tax"],["luxury","Editorial"],["wholesale","Wholesale"],["exportinv","Export"],["retail","Retail"]].map(function(t){
       return '<button data-action="inv-tpl" data-t="'+t[0]+'" class="'+(invTpl===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("")
@@ -5667,17 +5666,19 @@ document.addEventListener("click",function(ev){
   else if(a==="dash-range"){ dashRange=el.getAttribute("data-r"); render(); }
   else if(a==="dash-period"){ dashPeriod=Number(el.getAttribute("data-d"))||30; render(); }
   else if(a==="dash-search-pick"){ pickDashSuggestion(dashSearchItems[Number(el.getAttribute("data-i"))]); }
-  else if(a==="dash-search-clear"){
-    dashSearchQ=""; dashSearchOpen=false; dashSearchActive=-1; refreshDashSearch();
-    var dsi=document.getElementById("dashSearch"); if(dsi)dsi.focus();
-  }
   else if(a==="dash-group-stock"){
     stockF.q=el.getAttribute("data-value")||"";
     stockF.cat=el.getAttribute("data-kind")==="category"?stockF.q:"";
     stockF.status=""; stockF.origin=""; stockF.page=1;
     closeModal(); go("stock");
   }
-  else if(a==="ds-cust-pick"){ dsCustId=id; dsCustQ=""; refreshDirectSell(); }
+  else if(a==="sale-mode"){
+    /* Toggle between the main Sale screen and optional Direct Sell,
+       keeping whatever was typed on either side. */
+    captureSaleForm(); captureDsManual();
+    saleMode=el.getAttribute("data-mode")==="direct"?"direct":"sale";
+    render();
+  }
   /* Add a new party without leaving the Sale screen: capture the sale
      details typed so far, then open the party form over the sale. */
   else if(a==="sale-party-add"||a==="ds-party-add"){
@@ -5693,15 +5694,20 @@ document.addEventListener("click",function(ev){
   }
   /* direct sell + split payment rows */
   else if(a==="ds-add-manual"){ dsAddManual(); }
-  else if(a==="ds-pay-half"||a==="ds-pay-full"||a==="ds-pay-udhaar"
-        ||a==="sale-pay-half"||a==="sale-pay-full"||a==="sale-pay-udhaar"){
-    var qp=a.indexOf("ds-")===0?"ds":"sale", qrows=payStateFor(qp);
-    var qtotal=payRowTotalFor(qp);
-    if(qtotal<=0){ toast(qp==="ds"?"Add an item to the cart first":"Add a stone to the cart first"); return; }
-    var qamt=a.indexOf("-half")>0?String(r2(qtotal/2)):a.indexOf("-full")>0?String(qtotal):"";
-    var qrow={method:(qrows[0]&&qrows[0].method)||"Cash",amount:qamt,ref:(qrows[0]&&qrows[0].ref)||""};
-    if(qp==="ds")dsPay=[qrow]; else salePay=[qrow];
-    refreshPayRows(qp);
+  else if(a==="ds-inv-mode"){
+    captureDsManual();
+    dsInventoryOn=el.getAttribute("data-mode")==="on";
+    refreshDirectSell();
+  }
+  else if(a==="ds-inv-add"){
+    if(!guard())return;
+    var ig=gemById(id);
+    if(!ig||ig.status!=="Available"){ toast("This stone is not available"); refreshDirectSell(); return; }
+    if(dsCart.some(function(item){return item.gemId===ig.id;})){ toast("<b>"+esc(ig.id)+"</b> is already in the cart"); return; }
+    dsCart.push({manual:false,gemId:ig.id,name:ig.name,category:ig.category,colour:ig.colour,
+      shape:ig.shape,carat:ig.carat,qty:1,rate:ig.sellingRate});
+    refreshDirectSell();
+    toast("<b>"+esc(ig.name)+"</b> added to Direct Sell cart");
   }
   else if(a==="ds-remove"){ dsCart.splice(Number(el.getAttribute("data-i")),1); refreshDirectSell(); }
   else if(a==="ds-complete"){ createDirectSale(); }
@@ -5756,12 +5762,7 @@ document.addEventListener("click",function(ev){
       return '<div class="alert mb"><span style="flex:1">'+esc(x.t)+'</span><button class="btn sm ghost" data-action="go" data-view="'+x.v+'">Open</button></div>';
     }).join(""):'<div class="alert green">No alerts.</div>');
   }
-  else if(a==="global-search"){
-    var q=document.getElementById("globalSearch").value.trim();
-    var g=liveGems().filter(function(x){return x.id.toLowerCase()===q.toLowerCase();})[0];
-    if(g){ gemProfile(g); }
-    else{ stockF.q=q; stockF.page=1; go("stock"); }
-  }
+  else if(a==="global-search"){ submitTopSearch(); }
   /* stock */
   else if(a==="stock-page"){ stockF.page+=Number(el.getAttribute("data-p")); refreshStock(); }
   else if(a==="bulk-toggle"){ bulkSel[id]=!bulkSel[id]; refreshStock(); }
@@ -5868,14 +5869,21 @@ document.addEventListener("click",function(ev){
   /* cards */
   else if(a==="card-tpl"){ cardTpl=el.getAttribute("data-t"); render(); }
   else if(a==="card-price"){ cardShowPrice=!cardShowPrice; render(); }
-  else if(a==="card-toggle"){ cardSel[id]=!cardSel[id]; refreshCards(); }
+  else if(a==="card-toggle"){
+    cardSel[id]=!cardSel[id]; refreshCards();
+    /* First selection: bring the card preview into view so it is seen. */
+    if(cardSel[id]&&cardChosen().length===1){
+      var cg=document.getElementById("cardsGrid");
+      if(cg)cg.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  }
   else if(a==="card-clear"){ cardSel={}; refreshCards(); }
   else if(a==="card-pdf"){ var cg1=gemById(id); if(cg1)downloadCardsPDF([cg1],cg1.id+"-gem-card.pdf"); }
   else if(a==="card-image"){ var cg2=gemById(id); if(cg2)downloadCardsImage([cg2],cg2.id+"-gem-card.png"); }
   else if(a==="card-print"){ var cg3=gemById(id); if(cg3)printCards([cg3],cg3.id+"-gem-card-print.html"); }
   else if(a==="cards-pdf"||a==="cards-image"||a==="cards-print"){
     var bulkCards=cardShowList();
-    if(!bulkCards.length){ toast("Search and select at least one stone for bulk cards first"); return; }
+    if(!bulkCards.length){ toast("No stones in stock for gem cards"); return; }
     if(a==="cards-pdf")downloadCardsPDF(bulkCards,"gemstone-cards.pdf");
     else if(a==="cards-image")downloadCardsImage(bulkCards,"gemstone-cards.png");
     else printCards(bulkCards,"gemstone-cards-print.html");
@@ -6370,18 +6378,33 @@ function createDirectSale(){
     refreshDsSummary();
     return;
   }
-  /* Non-inventory stock: the items exist only on this invoice. Nothing is
-     taken from inventory and no inventory stock is marked Sold. */
+  /* Manual items are non-inventory stock: they exist only on this invoice.
+     Inventory stones (added with the Inventory Stock toggle on) are real
+     stock and are marked Sold, like a normal sale. */
+  var invItems=dsCart.filter(function(item){return !item.manual&&item.gemId;});
+  for(var ii=0;ii<invItems.length;ii++){
+    var invGem=gemById(invItems[ii].gemId);
+    if(!invGem||invGem.status!=="Available"){
+      toast("<b>"+esc(invItems[ii].gemId)+"</b> is no longer available — remove it from the cart");
+      return;
+    }
+  }
   var items=dsCart.map(function(item){
+    if(!item.manual&&item.gemId){
+      var g=gemById(item.gemId);
+      return {gemId:g.id,name:g.name+" — "+g.colour+", "+g.shape,carat:Number(item.carat),qty:1,
+        rate:Number(item.rate),amount:r2(item.carat*item.rate),cost:r2(g.carat*g.purchaseRate)};
+    }
     return {gemId:"DIRECT",manual:true,name:item.name,category:item.category||"Other Item",
       colour:item.colour||"",shape:item.shape||"",carat:Number(item.carat),qty:item.qty||1,
       rate:Number(item.rate),amount:r2(item.carat*item.rate),cost:0};});
+  invItems.forEach(function(item){ gemById(item.gemId).status="Sold"; });
   var sale={id:S.settings.invoicePrefix+"-"+(S.seq.inv++),date:today(),customerId:c.id,items:items,
     subtotal:t.sub,discountPct:t.discPct,discount:t.disc,taxPct:t.taxPct,tax:t.tax,total:t.total,paid:r2(paid),
     method:payMethodSummary(split)+(balDue>0.005&&split.length?" + Udhaar":""),payments:[],
     salesperson:curUser().name,
     status:paid>=t.total-0.005?"Paid":paid>0?"Partially Paid":"Unpaid",
-    notes:"Direct Sell — non-inventory stock"+(balDue>0.005?" · Balance due / Udhaar "+money(balDue):""),
+    notes:"Direct Sell — "+(invItems.length===dsCart.length?"inventory stock":invItems.length?"inventory and non-inventory stock":"non-inventory stock")+(balDue>0.005?" · Balance due / Udhaar "+money(balDue):""),
     source:"Direct Sell"};
   S.sales.push(sale);
   if(t.discPct>0)requestApproval("Discount",sale.id,t.disc,
@@ -6512,7 +6535,7 @@ document.addEventListener("submit",function(ev){
        rates, invoice number, amount paid — are kept exactly as they are. */
     var returnTo=f.getAttribute("data-return")||"";
     if(returnTo==="sale"&&data.id)saleF.cust=data.id;
-    if(returnTo==="ds"&&data.id){ dsCustId=data.id; dsCustQ=""; }
+    if(returnTo==="ds"&&data.id){ dsCustId=data.id; }
     save(); closeModal();
     if(returnTo==="purchase"&&data.id){
       var suppSel=document.getElementById("iw_supplier");
@@ -6803,7 +6826,7 @@ document.addEventListener("change",function(ev){
   else if(e.id==="bb_cust"){ buybackCustId=e.value; render(); }
   else if(e.id==="bb_typeF"){ buybackTypeF=e.value; render(); }
   else if(e.id==="bb_statusF"){ buybackStatusF=e.value; render(); }
-  else if(e.id==="dsCustSelect"){ captureDsManual(); dsCustId=e.value; dsCustQ=""; refreshDirectSell(); }
+  else if(e.id==="dsCustSelect"){ captureDsManual(); dsCustId=e.value; refreshDirectSell(); }
   else if(e.id==="ds_m_category"){ dsManual.category=e.value; }
   else if(e.id==="ord_metal"){
     var pur=document.getElementById("ord_purity");
@@ -6921,7 +6944,7 @@ document.addEventListener("input",function(ev){
     saveLayout(function(cfg){cfg[lk]=lv;},false);
     return;
   }
-  if(e.id==="dashSearch"){
+  if(e.id==="globalSearch"){
     dashSearchQ=e.value; dashSearchOpen=!!e.value.trim(); dashSearchActive=-1;
     refreshDashSearch();
   }
@@ -6934,7 +6957,7 @@ document.addEventListener("input",function(ev){
     var netEl=document.getElementById("bb_net");
     if(netEl)netEl.textContent=money(Math.max(0,num("bb_valuation")-num("bb_deduction")-num("bb_charges")));
   }
-  else if(e.id==="dsCustQ"){ dsCustQ=e.value; var dcr=document.getElementById("dsCustResults"); if(dcr)dcr.innerHTML=dsCustResultsHTML(); }
+  else if(e.id==="dsInvQ"){ dsInvQ=e.value; var dir=document.getElementById("dsInvResults"); if(dir)dir.innerHTML=dsInvResultsHTML(); }
   else if(e.id&&e.id.indexOf("ds_m_")===0){ captureDsManual(); refreshDsManualAmt(); }
   else if(e.id==="ds_disc"){ dsDisc=e.value; refreshDsSummary(); }
   else if(e.id==="ds_tax"){ dsTax=e.value; refreshDsSummary(); }
@@ -7019,14 +7042,11 @@ document.getElementById("scrim").addEventListener("click",function(){
 document.getElementById("overlay").addEventListener("click",function(ev){
   if(ev.target===this)closeModal();
 });
-document.getElementById("globalSearch").addEventListener("keydown",function(ev){
-  if(ev.key==="Enter"){ ev.preventDefault(); document.querySelector('[data-action="global-search"]').click(); }
-});
-/* Dashboard search: arrow keys move through suggestions, Enter opens the
+/* Top search: arrow keys move through suggestions, Enter opens the
    highlighted (or first) suggestion, Escape closes the list. */
 document.addEventListener("keydown",function(ev){
   var el=ev.target;
-  if(!el||el.id!=="dashSearch")return;
+  if(!el||el.id!=="globalSearch")return;
   if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){
     if(!dashSearchItems.length)return;
     ev.preventDefault();
@@ -7039,21 +7059,19 @@ document.addEventListener("keydown",function(ev){
     if(act&&act.scrollIntoView)act.scrollIntoView({block:"nearest"});
   }else if(ev.key==="Enter"){
     ev.preventDefault();
-    if(dashSearchItems.length)
-      pickDashSuggestion(dashSearchItems[dashSearchActive>=0?dashSearchActive:0]);
-    else if(dashSearchQ.trim())toast("No match for “"+esc(dashSearchQ.trim())+"”");
+    submitTopSearch();
   }else if(ev.key==="Escape"){
     dashSearchOpen=false; dashSearchActive=-1; refreshDashSearch();
   }
 });
 document.addEventListener("focusin",function(ev){
-  if(ev.target&&ev.target.id==="dashSearch"&&dashSearchQ.trim()&&!dashSearchOpen){
+  if(ev.target&&ev.target.id==="globalSearch"&&dashSearchQ.trim()&&!dashSearchOpen){
     dashSearchOpen=true; refreshDashSearch();
   }
 });
 document.addEventListener("click",function(ev){
   if(!dashSearchOpen)return;
-  if(ev.target.closest&&ev.target.closest(".dash-search-panel"))return;
+  if(ev.target.closest&&ev.target.closest("#topSearch"))return;
   dashSearchOpen=false; dashSearchActive=-1; refreshDashSearch();
 });
 if(window.gemstoneDesktop && window.gemstoneDesktop.onUpdateStatus){
