@@ -102,3 +102,18 @@ document, and never commit it to the repo.
   no keyboard shortcut bar, Gem Cards search + download, single
   showroom only, responsive layout, multi-gem gold/silver orders,
   Approval Panel.
+
+## Changelog
+
+### v1.0.8 — installer "cannot be closed / Retry" fix
+- The installer now closes any running Gemstone ERP itself before installing
+  (custom NSIS `customInit`/`customUnInit` in `build/installer.nsh` runs
+  `taskkill /F /IM "Gemstone ERP.exe" /T`), so the manual "close it and
+  click Retry" dialog can no longer appear. Same kill runs before uninstall.
+- Closing the app window now fully quits the process: the 4-hour update
+  interval is unref'd and cleared on before-quit, and `window-all-closed`
+  has a 2-second forced `app.exit(0)` fallback so no Gemstone ERP.exe can
+  linger in Task Manager.
+- Includes dashboard search with autocomplete, toast auto-remove (4.5s),
+  Add New Party in New Sale, Add New Supplier in Purchase.
+
