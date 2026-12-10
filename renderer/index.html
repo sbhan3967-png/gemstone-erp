@@ -2139,6 +2139,29 @@ function suppOptions(sel){ return S.suppliers.filter(function(s){return !s.delet
 function custOptions(sel){ return S.customers.filter(function(s){return !s.deleted;}).map(function(s){return '<option value="'+s.id+'" '+(s.id===sel?"selected":"")+'>'+esc(s.name)+(s.company?" — "+esc(s.company):"")+'</option>';}).join(""); }
 function fld(lab,inner,cls){ return '<div class="'+(cls||"")+'"><label class="fl">'+lab+'</label>'+inner+'</div>'; }
 function inp(id,val,type,ph){ return '<input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val==null?"":val)+'" placeholder="'+esc(ph||"")+'" aria-label="'+esc(ph||id.replace(/_/g," "))+'">'; }
+/* Carat weight: decimals allowed, up to 2 decimal places (e.g. 3.24) */
+function caratInp(id,val,ph){ return '<input id="'+id+'" type="number" min="0" step="0.01" inputmode="decimal" data-carat="1" value="'+esc(val==null?"":val)+'" placeholder="'+esc(ph||"3.24")+'" aria-label="Carat weight, for example 3.24">'; }
+/* Dimensions: three values joined by ×, each with up to 2 decimal places (e.g. 9.1 × 7.2 × 4.8) */
+function cleanDimPart(s){
+  s=String(s||"").replace(/[^0-9.]/g,"");
+  var p=s.split(".");
+  if(p.length>1)return (p[0]||"0")+"."+p.slice(1).join("").slice(0,2);
+  return p[0];
+}
+function dimParts(raw){
+  return String(raw||"").split(/[×xX*,;\/]+|\s+/).filter(Boolean).map(cleanDimPart).filter(Boolean).slice(0,3);
+}
+function formatDims(raw){
+  return dimParts(raw).map(function(p){return p.replace(/\.$/,"");}).join(" × ");
+}
+function formatDimsTyping(raw){
+  raw=String(raw||"");
+  var parts=dimParts(raw);
+  var out=parts.join(" × ");
+  if(/[×xX*,;\s]$/.test(raw)&&parts.length&&parts.length<3)out+=" × ";
+  return out;
+}
+function dimsInp(id,val){ return '<input id="'+id+'" type="text" inputmode="decimal" data-dims="1" value="'+esc(formatDims(val||""))+'" placeholder="9.1 × 7.2 × 4.8" aria-label="Dimensions in mm, for example 9.1 × 7.2 × 4.8">'; }
 function sel(id,options){ return '<select id="'+id+'">'+options+'</select>'; }
 function optsOf(list,cur){ return list.map(function(o){return '<option '+(o===cur?"selected":"")+'>'+esc(o)+'</option>';}).join(""); }
 function val(id){ var e=document.getElementById(id); return e?e.value.trim():""; }
@@ -2166,8 +2189,8 @@ VIEWS.inward=function(){
   +fld("Transparency",sel("iw_trans",optsOf(["Transparent","Translucent","Opaque"])))
   +(gf.natural?fld("Natural / Synthetic",sel("iw_natural",optsOf(["Natural","Synthetic","Lab-Grown"]))):"")
   +(gf.treatment?fld("Treatment",sel("iw_treat",optsOf(["Untreated","Unheated","Heated","Minor Oil","Oiled","Fracture Filled","Irradiated","Dyed","Stabilised"]))):"")
-  +fld("Carat Weight *",inp("iw_carat","","number","3.24"))
-  +(gf.dimensions?fld("Dimensions (mm)",inp("iw_dims","","text","9.1 × 7.2 × 4.8")):"")
+  +fld("Carat Weight *",caratInp("iw_carat","","3.24"))
+  +(gf.dimensions?fld("Dimensions (mm)",dimsInp("iw_dims","")):"")
   +fld("Purchase Rate / Carat *",inp("iw_prate","","number","125000"))
   +fld("Selling Rate / Carat",inp("iw_srate","","number","185000"))
   +fld("Certificate Lab",sel("iw_lab",optsOf(["","GIA","GRS","SSEF","Gübelin","AGL","IGI","GIT","Other"])))
@@ -3766,8 +3789,8 @@ function gemForm(g){
    +fld("Clarity",sel("gf_clarity",optsOf(["FL","IF","VVS1","VVS2","VS1","VS2","VS","SI","I","—"],g.clarity||"VS")))
    +fld("Treatment",sel("gf_treat",optsOf(["Untreated","Unheated","Heated","Minor Oil","Oiled","Fracture Filled","Irradiated","Dyed","Stabilised"],g.treatment||"Untreated")))
    +fld("Natural / Synthetic",sel("gf_natural",optsOf(["Natural","Synthetic","Lab-Grown"],g.natural||"Natural")))
-   +fld("Carat *",inp("gf_carat",g.carat,"number"))
-   +fld("Dimensions (mm)",inp("gf_dims",g.dims))
+   +fld("Carat *",caratInp("gf_carat",g.carat,"3.24"))
+   +fld("Dimensions (mm)",dimsInp("gf_dims",g.dims))
    +fld("Purchase Rate /ct",inp("gf_prate",g.purchaseRate,"number"))
    +fld("Selling Rate /ct",inp("gf_srate",g.sellingRate,"number"))
    +fld("Status",sel("gf_status",optsOf(["Available","Reserved","Sold","Under Certification","Damaged","Returned"],g.status||"Available")))
@@ -3948,7 +3971,7 @@ document.addEventListener("click",function(ev){
       +fld("Parcel Name *",inp("pc_name","","text","Amethyst Parcel — Uruguay"),"span2")
       +fld("Category",sel("pc_cat",catOptions("Amethyst")))
       +fld("Supplier",sel("pc_supplier",suppOptions()))
-      +fld("Total Carat *",inp("pc_carat","","number","100"))
+      +fld("Total Carat *",caratInp("pc_carat","","100"))
       +fld("Total Pieces *",inp("pc_pieces","","number","50"))
       +fld("Rate / Carat *",inp("pc_rate","","number","800"))
       +fld("Specifications",inp("pc_specs"),"span2")
@@ -3960,7 +3983,7 @@ document.addEventListener("click",function(ev){
     openModal("Break Parcel "+p.id,'<p class="small">Remaining: <b>'+ct(p.remainingCarat)+' · '+p.remainingPieces+' pcs</b> · Avg cost '+money(p.ratePerCarat)+'/ct. The purchase cost of the new stone will be allocated at this rate.</p>'
       +'<form id="breakForm" data-id="'+p.id+'"><div class="fgrid mt">'
       +fld("Stone Name *",inp("br_name",p.category+" Stone"))
-      +fld("Carat Weight *",inp("br_carat","","number","2.50"))
+      +fld("Carat Weight *",caratInp("br_carat","","2.50"))
       +fld("Selling Rate /ct",inp("br_srate",Math.round(p.ratePerCarat*1.6),"number"))
       +fld("Shape",sel("br_shape",optsOf(["Oval","Round","Cushion","Emerald Cut","Pear","Cabochon"])))
       +fld("Colour",inp("br_colour"))
@@ -3973,7 +3996,7 @@ document.addEventListener("click",function(ev){
     openModal("Partial Parcel Sale — "+p2.id,'<p class="small">Remaining: <b>'+ct(p2.remainingCarat)+' · '+p2.remainingPieces+' pcs</b></p>'
       +'<form id="parcelSellForm" data-id="'+p2.id+'"><div class="fgrid mt">'
       +fld("Customer",sel("ps_cust",custOptions()))
-      +fld("Carat Weight to Sell *",inp("ps_carat","","number","20"))
+      +fld("Carat Weight to Sell *",caratInp("ps_carat","","20"))
       +fld("Pieces",inp("ps_pieces","0","number"))
       +fld("Selling Rate /ct *",inp("ps_rate",Math.round(p2.ratePerCarat*1.8),"number"))
       +fld("Amount Received",inp("ps_paid","","number"))
@@ -4369,11 +4392,11 @@ document.addEventListener("click",function(ev){
 "use strict";
 /* ================= Form logic ================= */
 function readInwardStone(){
-  var name=val("iw_name"), carat=num("iw_carat"), prate=num("iw_prate");
+  var name=val("iw_name"), carat=r2(num("iw_carat")), prate=num("iw_prate");
   if(!name||carat<=0||prate<=0){ toast("Please enter the stone <b>name, carat weight and purchase rate</b>"); return null; }
   return {name:name,category:val("iw_cat"),variety:val("iw_variety"),origin:val("iw_origin"),colour:val("iw_colour"),
     shape:val("iw_shape"),cut:val("iw_cut"),clarity:val("iw_clarity"),transparency:val("iw_trans"),
-    natural:val("iw_natural"),treatment:val("iw_treat"),carat:carat,dims:val("iw_dims"),
+    natural:val("iw_natural"),treatment:val("iw_treat"),carat:carat,dims:formatDims(val("iw_dims")),
     purchaseRate:prate,sellingRate:num("iw_srate")||Math.round(prate*1.4),
     certLab:val("iw_lab"),certNo:val("iw_certno")};
 }
@@ -4486,8 +4509,8 @@ document.addEventListener("submit",function(ev){
       var data={name:val("gf_name"),category:val("gf_cat"),variety:fv("gf_variety",old.variety),origin:fv("gf_origin",old.origin),
         colour:fv("gf_colour",old.colour),shape:fv("gf_shape",old.shape||"Oval"),cut:fv("gf_cut",old.cut||"Mixed Brilliant"),
         clarity:fv("gf_clarity",old.clarity||"VS"),treatment:fv("gf_treat",old.treatment||"Untreated"),
-        natural:fv("gf_natural",old.natural||"Natural"),carat:num("gf_carat"),grams:r2(num("gf_carat")*0.2),
-        dims:fv("gf_dims",old.dims),purchaseRate:num("gf_prate"),sellingRate:num("gf_srate"),
+        natural:fv("gf_natural",old.natural||"Natural"),carat:r2(num("gf_carat")),grams:r2(num("gf_carat")*0.2),
+        dims:formatDims(fv("gf_dims",old.dims)),purchaseRate:num("gf_prate"),sellingRate:num("gf_srate"),
         status:val("gf_status"),location:"Showroom",supplierId:fv("gf_supplier",old.supplierId),
         colorHex:COLOR_MAP[val("gf_cat")]||"#000000"};
       data.images=formPhotos.slice(); data.image=formPhotos[0]||"";
@@ -4522,8 +4545,8 @@ document.addEventListener("submit",function(ev){
     if(!guard())return;
     if(!val("pc_name")||num("pc_carat")<=0||num("pc_rate")<=0){ toast("Please enter the name, total carat weight and rate"); return; }
     var p={id:"PAR-"+(S.seq.parcel++),name:val("pc_name"),category:val("pc_cat"),supplierId:val("pc_supplier"),
-      date:today(),totalCarat:num("pc_carat"),totalPieces:num("pc_pieces"),ratePerCarat:num("pc_rate"),
-      totalCost:r2(num("pc_carat")*num("pc_rate")),remainingCarat:num("pc_carat"),remainingPieces:num("pc_pieces"),
+      date:today(),totalCarat:r2(num("pc_carat")),totalPieces:num("pc_pieces"),ratePerCarat:num("pc_rate"),
+      totalCost:r2(num("pc_carat")*num("pc_rate")),remainingCarat:r2(num("pc_carat")),remainingPieces:num("pc_pieces"),
       location:"Showroom",specs:val("pc_specs"),deleted:false};
     S.parcels.unshift(p); logAudit("Parcel "+p.id+" created — "+ct(p.totalCarat));
     save(); closeModal(); render(); toast("Parcel <b>"+p.id+"</b> created");
@@ -4531,7 +4554,7 @@ document.addEventListener("submit",function(ev){
   else if(fid==="breakForm"){
     if(!guard())return;
     var bp=S.parcels.filter(function(x){return x.id===f.getAttribute("data-id");})[0];
-    var bc=num("br_carat");
+    var bc=r2(num("br_carat"));
     if(!val("br_name")||bc<=0){ toast("Please enter the stone name and carat weight"); return; }
     if(bc>bp.remainingCarat+0.001){ toast("Parcel has only <b>"+ct(bp.remainingCarat)+"</b> remaining — a stone of this size cannot be created"); return; }
     var ng2=insertGem({name:val("br_name"),category:bp.category,variety:"",origin:val("br_origin"),colour:val("br_colour"),
@@ -4547,7 +4570,7 @@ document.addEventListener("submit",function(ev){
   else if(fid==="parcelSellForm"){
     if(!guard())return;
     var sp2=S.parcels.filter(function(x){return x.id===f.getAttribute("data-id");})[0];
-    var sc=num("ps_carat"), srate=num("ps_rate");
+    var sc=r2(num("ps_carat")), srate=num("ps_rate");
     if(sc<=0||srate<=0){ toast("Please enter the carat weight and selling rate"); return; }
     if(sc>sp2.remainingCarat+0.001){ toast("Parcel has only <b>"+ct(sp2.remainingCarat)+"</b> remaining"); return; }
     var sub=r2(sc*srate), tax=r2(sub*S.settings.taxPct/100), total=r2(sub+tax);
@@ -4806,6 +4829,32 @@ document.addEventListener("change",function(ev){
 });
 document.addEventListener("input",function(ev){
   var e=ev.target;
+  /* Carat weight: keep at most 2 decimal places while typing (e.g. 3.24) */
+  if(e.hasAttribute&&e.hasAttribute("data-carat")){
+    var cv=e.value, dot=cv.indexOf(".");
+    if(dot>=0&&cv.length-dot-1>2)e.value=cv.slice(0,dot+3);
+    return;
+  }
+  /* Dimensions: auto-format with × between values, max 2 decimal places each */
+  if(e.hasAttribute&&e.hasAttribute("data-dims")){
+    if(ev.inputType&&ev.inputType.indexOf("delete")===0)return;
+    var raw=e.value, caret=e.selectionStart;
+    var formatted=formatDimsTyping(raw);
+    if(formatted!==raw){
+      var sig=raw.slice(0,caret).replace(/[^0-9.]/g,"").length;
+      e.value=formatted;
+      var pos=formatted.length;
+      if(caret<raw.length){
+        pos=sig===0?0:formatted.length;
+        var count=0;
+        for(var i=0;i<formatted.length;i++){
+          if(/[0-9.]/.test(formatted[i])){ count++; if(count>=sig){ pos=i+1; break; } }
+        }
+      }
+      try{ e.setSelectionRange(pos,pos); }catch(err){}
+    }
+    return;
+  }
   if(e.id&&e.id.indexOf("fmt_")===0&&e.id!=="fmt_logo"){ readFmtDraft(); return; }
   if(e.id&&e.id.indexOf("lay_")===0){
     var lk=e.id.slice(4),lv=e.value;
@@ -4839,6 +4888,14 @@ document.addEventListener("input",function(ev){
     if(box2){ var pos=e.selectionStart; box2.innerHTML=cartHTML();
       var again=box2.querySelector('[data-cart-rate="'+i+'"]');
       if(again){ again.focus(); try{again.setSelectionRange(pos,pos);}catch(err){} } }
+  }
+});
+document.addEventListener("focusout",function(ev){
+  var e=ev.target;
+  if(e.hasAttribute&&e.hasAttribute("data-dims"))e.value=formatDims(e.value);
+  else if(e.hasAttribute&&e.hasAttribute("data-carat")&&e.value!==""){
+    var n=Number(e.value);
+    if(!isNaN(n))e.value=r2(n).toFixed(2);
   }
 });
 document.getElementById("menuBtn").addEventListener("click",function(){
