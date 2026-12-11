@@ -24,8 +24,8 @@
       "repo": "gemstone-erp"
     },
     "win": {
-      "target": "nsis",
-      "signAndEditExecutable": false
+      "signAndEditExecutable": false,
+      "target": "nsis"
     }
   },
   "description": "Gemstone Business Management ERP - Electron desktop app with in-app update (no NSIS auto-update)",
@@ -40,5 +40,5 @@
     "dist:win": "electron-builder --win",
     "start": "electron ."
   },
-  "version": "1.0.11"
+  "version": "1.0.12"
 }
