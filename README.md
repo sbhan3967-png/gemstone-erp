@@ -129,6 +129,12 @@ document, and never commit it to the repo.
 - Pagination: every list/table shows maximum 10 entries per page with Previous/Next and page numbers.
 - Update method unchanged: restart-free button update (no NSIS for updates), installer auto-close fix intact.
 
+### v1.0.14
+
+- Clean start: no sample data — a new install starts empty (no sample stones, parties, sales, purchases, certificates, parcels or ledger entries) with fresh numbering; existing installs have old sample records removed once, user-entered data kept.
+- Login remembered: after one successful login the app opens straight to the dashboard; only Logout asks for login again. Only the login ID and name are stored on the device, never the password.
+- Update method unchanged: restart-free button update (no NSIS for updates), installer auto-close fix intact.
+
 ## v1.0.8 — installer "cannot be closed / Retry" fix
 - The installer now closes any running Gemstone ERP itself before installing
   (custom NSIS `customInit`/`customUnInit` in `build/installer.nsh` runs
