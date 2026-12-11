@@ -117,6 +117,12 @@ document, and never commit it to the repo.
 - Invoice edit: Edit Invoice with editable Invoice Date, customer, items, discount, tax and payment; totals recalculated on save.
 - Update method unchanged: restart-free button update (no NSIS for updates), installer auto-close fix intact.
 
+### v1.0.12
+
+- Sale panel: Search by Gem ID moved to where Discount % was, with Discount % directly below it; old search box position removed.
+- Sale panel customer: search box with initial-letter predictions instead of Select Customer dropdown, Add New Party beside it.
+- Update method unchanged: restart-free button update (no NSIS for updates), installer auto-close fix intact.
+
 ## v1.0.8 — installer "cannot be closed / Retry" fix
 - The installer now closes any running Gemstone ERP itself before installing
   (custom NSIS `customInit`/`customUnInit` in `build/installer.nsh` runs
