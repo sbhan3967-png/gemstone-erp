@@ -1,9 +1,9 @@
 {
-  "version": "1.0.12",
+  "version": "1.0.13",
   "rendererUrl": "https://raw.githubusercontent.com/sbhan3967-png/gemstone-erp/main/renderer/index.html",
-  "rendererSha512": "hRq0Ls9t5a3SiMtw0hByvTQIVlHa2nFz3wg7Y5FQyFp1zicNBGXWypjYPZ6Kyrd6IfFpBMc0z85whYMGm/+new==",
+  "rendererSha512": "wKUTU18zE7MrVGLfD68Ui26kewvOD0TBnq3biC2a5CVoHd6A6+cRR8y5coYtaLWHMHZZGpb0YXNsohqvFGTsxw==",
   "mainChanged": false,
-  "asar": "Gemstone-ERP-Update-1.0.12.asar",
-  "asarSha512": "ClIfwdbA06Qo3QQ9L/ozbJ7P9OAA/H8sr86mK9BTYWVT+3OpbrTDeZXddyDOtd2Sc/jeX6VIJnHpFGniCYEHHg==",
-  "asarSize": 528386
+  "asar": "Gemstone-ERP-Update-1.0.13.asar",
+  "asarSha512": "eVnvpJ6CPz60S1at/F7uILnKETQ3DfLzQ5kS3Vlm+HA7BxDtY4o5aaQAE93jwlmAPKqN5KrvlKrQdfjAHWY+tQ==",
+  "asarSize": 533567
 }
