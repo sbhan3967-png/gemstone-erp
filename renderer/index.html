@@ -1385,6 +1385,15 @@ button.chip:hover{border-color:var(--gold);color:var(--gold2)}
 }
 /* Main heading only: no sub-heading statement under it on any panel */
 #pageSub,.hint{display:none!important}
+/* Clickable invoice number + invoice edit */
+.inv-link{background:none;border:0;padding:2px 0;font:inherit;font-weight:700;color:var(--gold2);cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.inv-link:hover{color:var(--ink)}
+.inv-edit-items{display:grid;gap:10px}
+.inv-edit-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--cream2)}
+.inv-edit-item .ie-id{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ie-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
+.ie-amt{display:flex;align-items:center;min-height:42px;font-weight:700;color:var(--ink)}
+@media(max-width:640px){.ie-grid{grid-template-columns:1fr 1fr}.ie-grid .ie-name{grid-column:span 2}}
 </style>
 </head>
 <body class="locked">
@@ -1967,7 +1976,8 @@ function alertsList(){
   S.parcels.filter(function(p){return !p.deleted;}).forEach(function(p){
     if(p.remainingCarat>0 && p.remainingCarat < p.totalCarat*0.2) out.push({t:"Parcel "+p.id+" ("+p.category+") has only "+ct(p.remainingCarat)+" remaining",v:"parcels"});
   });
-  S.sales.forEach(function(s){ if(s.total-s.paid>0.5) out.push({t:"Customer payment pending: "+s.id+" — "+money(s.total-s.paid)+" due",v:"sales"}); });
+  S.sales.forEach(function(s){ if(s.total-s.paid>0.5) out.push({t:"Customer payment pending: "+s.id+" — "+money(s.total-s.paid)+" due",
+    pre:"Customer payment pending: ",invId:s.id,post:" — "+money(s.total-s.paid)+" due",v:"sales"}); });
   S.purchases.forEach(function(p){ if(p.total-p.paid>0.5) out.push({t:"Supplier payment pending: "+p.id+" — "+money(p.total-p.paid)+" due",v:"suppliers"}); });
   (S.buybacks||[]).filter(function(b){return b.status==="Requested"||b.status==="Approved";}).forEach(function(b){ out.push({t:b.type+" "+b.id+" is "+b.status.toLowerCase()+" — "+b.gemId,v:"buyback"}); });
   var pendAppr=(S.approvals||[]).filter(function(a){return a.status==="Pending";}).length;
@@ -1975,6 +1985,9 @@ function alertsList(){
   var uc=liveGems().filter(function(g){return g.status==="Under Certification";});
   uc.forEach(function(g){ out.push({t:g.id+" "+g.name+" is under certification",v:"certs"}); });
   return out;
+}
+function alertTextHTML(a){
+  return a.invId?esc(a.pre||"")+invLink(a.invId)+esc(a.post||""):esc(a.t);
 }
 function renderNav(){
   var counts={stock:liveGems().filter(function(g){return g.status==="Available";}).length,
@@ -2782,7 +2795,7 @@ VIEWS.dashboard=function(){
       +'<div class="grid cols2 mt"><div><div class="spread"><span>Receivables</span><b>'+money(custDue)+'</b></div>'
       +'<div class="bar mt"><i style="width:'+(custDue+suppDue?Math.round(custDue/(custDue+suppDue)*100):0)+'%"></i></div>'
       +(unpaid.length?unpaid.slice(0,4).map(function(s){var c=custById(s.customerId);
-          return '<div class="listitem"><span style="flex:1"><b>'+s.id+'</b> · '+esc(c?c.name:"—")+'<br><span class="small">'+fmtDate(s.date)+'</span></span>'
+          return '<div class="listitem"><span style="flex:1">'+invLink(s.id)+' · '+esc(c?c.name:"—")+'<br><span class="small">'+fmtDate(s.date)+'</span></span>'
             +statusPill(s.status)+'<b>'+money(s.total-s.paid)+'</b></div>';}).join("")
         :'<p class="small mt">No customer balance pending.</p>')
       +'</div><div><div class="spread"><span>Payables</span><b>'+money(suppDue)+'</b></div>'
@@ -2793,7 +2806,7 @@ VIEWS.dashboard=function(){
       +(suppDue?"":'<p class="small mt">No supplier balance pending.</p>')
       +'</div></div></div>',
     alerts:'<div class="card dash-card" data-action="go" data-view="approvals" tabindex="0" title="Open Approval Panel"><h3>Alerts</h3><div class="mt" style="display:grid;gap:9px">'
-      +(alerts.length?alerts.map(function(a){return '<div class="alert"><span style="flex:1">'+esc(a.t)+'</span><button class="btn sm ghost" data-action="go" data-view="'+a.v+'">Open</button></div>';}).join("")
+      +(alerts.length?alerts.map(function(a){return '<div class="alert"><span style="flex:1">'+alertTextHTML(a)+'</span><button class="btn sm ghost" data-action="go" data-view="'+a.v+'">Open</button></div>';}).join("")
         :'<div class="alert green">No alerts — everything is in order.</div>')
       +'</div></div>'
   });
@@ -3585,8 +3598,90 @@ function refreshSalePaySummary(){
   if(box)box.innerHTML=salePaySummaryHTML();
 }
 
+/* Clicking an invoice number anywhere opens that invoice. */
+function saleById(id){ return S.sales.filter(function(x){return x.id===id;})[0]; }
+function invLink(id){
+  if(!saleById(id))return esc(id);
+  return '<button type="button" class="inv-link" data-action="invoice-view" data-id="'+esc(id)
+    +'" title="Open invoice '+esc(id)+'">'+esc(id)+'</button>';
+}
+function invoiceDocButtons(s){
+  return '<button class="btn ghost" data-action="invoice-edit" data-id="'+s.id+'">Edit Invoice</button>'
+    +'<button class="btn ghost" data-action="fmt-open" data-t="invoice">Customize Invoice</button>'
+    +(s.paid>0?'<button class="btn ghost" data-action="receipt-view" data-id="'+s.id+'">Payment Receipt</button>':"");
+}
+function openInvoice(id){
+  var s=saleById(id);
+  if(s)openDoc(docDataInvoice(s,invTpl),invoiceDocButtons(s));
+}
+function openReceipt(id){
+  var s=saleById(id);
+  if(s)openDoc(docDataReceipt(s),
+    '<button class="btn ghost" data-action="invoice-edit" data-id="'+s.id+'">Edit Invoice</button>'
+    +'<button class="btn ghost" data-action="fmt-open" data-t="receipt">Customize Receipt</button>'
+    +'<button class="btn ghost" data-action="invoice-view" data-id="'+s.id+'">View Invoice</button>');
+}
+function invoiceEditTotals(items,discPct,taxPct,paid){
+  var sub=r2(items.reduce(function(a,i){return a+r2((Number(i.carat)||0)*(Number(i.rate)||0));},0));
+  var disc=r2(sub*(Number(discPct)||0)/100);
+  var tax=r2((sub-disc)*(Number(taxPct)||0)/100);
+  var total=r2(sub-disc+tax);
+  return {sub:sub,disc:disc,tax:tax,total:total,paid:r2(paid||0),balance:r2(Math.max(0,total-(paid||0)))};
+}
+function invoiceEditTotalsHTML(t,discPct,taxPct){
+  return '<div class="totbox"><div><span>Subtotal</span><span>'+money(t.sub,1)+'</span></div>'
+    +'<div><span>Discount ('+(Number(discPct)||0)+'%)</span><span>− '+money(t.disc,1)+'</span></div>'
+    +'<div><span>GST / Tax ('+(Number(taxPct)||0)+'%)</span><span>'+money(t.tax,1)+'</span></div>'
+    +'<div class="grand"><span>Grand Total</span><span>'+money(t.total,1)+'</span></div>'
+    +'<div><span>Amount Received</span><span>'+money(t.paid,1)+'</span></div>'
+    +'<div class="due"><span>Balance Due</span><span>'+money(t.balance,1)+'</span></div></div>';
+}
+function refreshInvoiceEditTotals(){
+  var form=document.getElementById("invoiceEditForm");
+  if(!form)return;
+  var items=[];
+  form.querySelectorAll("[data-ie-carat]").forEach(function(el,i){
+    var rateEl=form.querySelector('[data-ie-rate="'+i+'"]');
+    var carat=Number(el.value)||0, rate=rateEl?Number(rateEl.value)||0:0;
+    items.push({carat:carat,rate:rate});
+    var amt=document.getElementById("ieAmt-"+i);
+    if(amt)amt.textContent=money(r2(carat*rate),1);
+  });
+  var t=invoiceEditTotals(items,num("ie_disc"),num("ie_tax"),Number(form.getAttribute("data-paid"))||0);
+  var box=document.getElementById("ieTotals");
+  if(box)box.innerHTML=invoiceEditTotalsHTML(t,num("ie_disc"),num("ie_tax"));
+}
+function invoiceEditForm(s){
+  var t=invoiceEditTotals(s.items,s.discountPct||0,s.taxPct||0,s.paid);
+  openModal("Edit Invoice — "+s.id,
+    '<form id="invoiceEditForm" data-id="'+s.id+'" data-paid="'+(s.paid||0)+'"><div class="fgrid">'
+    +fld("Invoice Date *",inp("ie_date",s.date,"date"))
+    +fld("Customer",sel("ie_cust",custOptions(s.customerId)))
+    +fld("Salesperson",inp("ie_person",s.salesperson||""))
+    +fld("Discount %",'<input id="ie_disc" class="ie-field" type="number" min="0" max="100" step="0.01" value="'+(s.discountPct||0)+'" aria-label="Discount percent">')
+    +fld("GST / Tax %",'<input id="ie_tax" class="ie-field" type="number" min="0" step="0.01" value="'+(s.taxPct||0)+'" aria-label="GST tax percent">')
+    +fld("Notes",inp("ie_notes",s.notes||""))
+    +'</div><h3 class="mt">Items</h3><div class="inv-edit-items mt">'
+    +s.items.map(function(i,ix){
+      return '<div class="inv-edit-item"><div class="ie-id">'+esc(i.manual?"Direct Sell item":(i.gemId||"Item"))+'</div>'
+        +'<div class="ie-grid"><div class="ie-name"><label class="fl">Item Name *</label>'
+        +'<input type="text" data-ie-name="'+ix+'" value="'+esc(i.name)+'" aria-label="Item name"></div>'
+        +'<div><label class="fl">Weight (ct) *</label>'
+        +'<input type="number" min="0" step="0.01" class="ie-field" data-ie-carat="'+ix+'" value="'+i.carat+'" aria-label="Weight in carat"></div>'
+        +'<div><label class="fl">Rate /ct *</label>'
+        +'<input type="number" min="0" step="0.01" class="ie-field" data-ie-rate="'+ix+'" value="'+i.rate+'" aria-label="Rate per carat"></div>'
+        +'<div><label class="fl">Amount</label><div class="ie-amt" id="ieAmt-'+ix+'">'+money(i.amount,1)+'</div></div>'
+        +'</div></div>';
+    }).join("")
+    +'</div><div id="ieTotals" class="mt">'+invoiceEditTotalsHTML(t,s.discountPct||0,s.taxPct||0)+'</div>'
+    +'<p class="small mt">Amount received stays as recorded. Balance and status update on save.</p>'
+    +'<div class="row mt"><button class="btn gold" type="submit">Save Changes</button>'
+    +'<button class="btn ghost" type="button" data-action="invoice-view" data-id="'+s.id+'">Cancel</button></div></form>',
+    "",true);
+  var d=document.getElementById("ie_date"); if(d)d.focus();
+}
 var INVOICE_COLS={
-  invoice:{label:"Invoice",cell:function(s){return '<b>'+s.id+'</b>';}},
+  invoice:{label:"Invoice",cell:function(s){return invLink(s.id);}},
   customer:{label:"Customer",cell:function(s){var c=custById(s.customerId);return esc(c?c.name:"—");}},
   date:{label:"Date",hideM:true,cell:function(s){return fmtDate(s.date);}},
   items:{label:"Items",num:true,hideM:true,cell:function(s){return s.items.length;}},
@@ -3673,13 +3768,18 @@ VIEWS.sales=function(){
   +(reserved.length?'<div class="alert mt"><span>'+reserved.length+' reserved stone'+(reserved.length===1?" is":"s are")+' blocked from sale — first set the status to Available in Stock if the reservation is cancelled.</span></div>':"")
   +'</div>'
   +'<div><div class="card"><h3>Cart ('+cart.length+')</h3><div id="cartBox">'+cartHTML()+'</div></div></div></div>')
-  +'<div class="card mt"><div class="spread"><h3>Invoices</h3><span class="seg">'
+  +'<div class="card mt"><div class="spread"><h3>Invoices</h3><span class="row">'
+  +'<span class="seg">'
   +[["standard","Standard Tax"],["luxury","Editorial"],["wholesale","Wholesale"],["exportinv","Export"],["retail","Retail"]].map(function(t){
       return '<button data-action="inv-tpl" data-t="'+t[0]+'" class="'+(invTpl===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("")
+  +'</span>'
+  +'<button class="btn sm ghost" data-action="fmt-open" data-t="invoice">Customize Invoice</button>'
+  +'<button class="btn sm ghost" data-action="fmt-open" data-t="receipt">Customize Receipt</button>'
   +'</span></div>'
   +dynamicTable(INVOICE_COLS,layoutCfg().invoiceColumns,layoutCfg().invoiceHidden,
     S.sales.slice().reverse(),function(s){
       return '<div class="row" style="flex-wrap:nowrap"><button class="btn sm ghost" data-action="invoice-view" data-id="'+s.id+'">Invoice</button>'
+      +'<button class="btn sm ghost" data-action="invoice-edit" data-id="'+s.id+'">Edit</button>'
       +(s.total-s.paid>0.5?'<button class="btn sm gold" data-action="sale-pay" data-id="'+s.id+'">Receive</button>':"")
       +'<button class="btn sm ghost hideM" data-action="sale-return" data-id="'+s.id+'">Return</button></div>';
     })
@@ -4277,7 +4377,7 @@ function applyApprovalDecision(ap,decision){
   }
 }
 function approvalRow(a,pending){
-  return '<div class="cardresult"><span class="cr-main"><b>'+esc(a.type)+' — '+esc(a.reference)+'</b>'
+  return '<div class="cardresult"><span class="cr-main"><b>'+esc(a.type)+' — </b>'+invLink(a.reference)
     +' <span class="small">('+a.id+')</span><br><span class="small">'+esc(a.reason)+'</span><br>'
     +'<span class="small">Requested by '+esc(a.requestedBy)+' · '+fmtDate(a.date)
     +(a.amount?' · <b>'+money(a.amount)+'</b>':"")+'</span>'
@@ -4390,7 +4490,7 @@ VIEWS.buyback=function(){
       var blocked=buybackCaseForGem(e.gem.id);
       return '<div class="listitem"><span class="thumb">'+gemSVG(e.gem,30)+'</span>'
       +'<span style="flex:1;min-width:200px"><b>'+esc(e.gem.name)+'</b> <span class="small">'+e.gem.id+' · '+ct(e.gem.carat)+' · '+esc(e.gem.origin)+'</span>'
-      +'<br><span class="small">Invoice '+e.sale.id+' · '+fmtDate(e.sale.date)+' · '+(e.gem.certNo?esc(e.gem.certLab)+" "+esc(e.gem.certNo):"No certificate on record")+'</span></span>'
+      +'<br><span class="small">Invoice '+invLink(e.sale.id)+' · '+fmtDate(e.sale.date)+' · '+(e.gem.certNo?esc(e.gem.certLab)+" "+esc(e.gem.certNo):"No certificate on record")+'</span></span>'
       +'<span style="text-align:right"><b>'+money(e.item.amount)+'</b><br><span class="small">original value</span></span>'
       +(blocked?'<span class="pill amber">Case '+blocked.id+' · '+esc(blocked.status)+'</span>'
         :'<button class="btn sm gold" data-action="buyback-start" data-sale="'+e.sale.id+'" data-id="'+e.gem.id+'">Start Buyback / Exchange</button>')
@@ -4405,7 +4505,7 @@ VIEWS.buyback=function(){
       var c=custById(b.customerId)||{};
       return '<div class="listitem" style="align-items:flex-start"><span style="flex:1;min-width:220px">'
       +'<b>'+b.id+'</b> <span class="pill">'+esc(b.type)+'</span> '+statusPill(b.status)
-      +'<br><span class="small">'+esc(c.name||"—")+' · '+fmtDate(b.date)+' · Returned '+b.gemId+' '+esc(b.gemName)+' (Invoice '+b.saleId+')'
+      +'<br><span class="small">'+esc(c.name||"—")+' · '+fmtDate(b.date)+' · Returned '+b.gemId+' '+esc(b.gemName)+' (Invoice '+invLink(b.saleId)+')'
       +(b.type==="Exchange"?' · Exchange '+b.exchangeGemId+' '+esc(b.exchangeName):"")
       +(b.resultRef?' · '+esc(b.resultRef):"")+'</span></span>'
       +'<span style="text-align:right"><span class="small">Net credit</span><br><b>'+money(b.netCredit)+'</b></span>'
@@ -4467,7 +4567,7 @@ function buybackForm(sale,item,gem){
     +'<input type="hidden" id="bb_exchange" value="">'
     +'<div id="bbExchangeResults">'+bbExchangeResultsHTML()+'</div></div>' 
     +fld("Notes",inp("bb_notes","","text","Inspection remarks, customer request…"),"span2")
-    +'</div><p class="small mt">Returned: <b>'+gem.id+' '+esc(gem.name)+'</b> · Invoice '+sale.id
+    +'</div><p class="small mt">Returned: <b>'+gem.id+' '+esc(gem.name)+'</b> · Invoice '+invLink(sale.id)
     +' · Net credit: <b id="bb_net">'+money(valuation)+'</b></p>'
     +'<div class="row mt"><button class="btn gold" type="submit">Submit Request</button>'
     +'<button class="btn ghost" type="button" data-action="modal-close">Cancel</button></div></form>',"",true);
@@ -4648,7 +4748,7 @@ VIEWS.accounts=function(){
   var cashOut=S.expenses.filter(function(e){return e.method==="Cash";}).reduce(function(a,e){return a+e.amount;},0);
   var bankOut=S.purchases.reduce(function(a,p){return a+p.paid;},0)+S.expenses.filter(function(e){return e.method!=="Cash";}).reduce(function(a,e){return a+e.amount;},0);
   var daybook=[];
-  S.sales.forEach(function(s){daybook.push({date:s.date,label:"Sale "+s.id+" — "+((custById(s.customerId)||{}).name||""),amt:s.total,kind:"in"});});
+  S.sales.forEach(function(s){daybook.push({date:s.date,invId:s.id,label:"Sale — "+((custById(s.customerId)||{}).name||""),amt:s.total,kind:"in"});});
   S.purchases.forEach(function(p){daybook.push({date:p.date,label:"Purchase "+p.id+" — "+((suppById(p.supplierId)||{}).company||""),amt:p.total,kind:"out"});});
   S.expenses.forEach(function(e){daybook.push({date:e.date,label:"Expense — "+e.category+(e.note?" ("+e.note+")":""),amt:e.amount,kind:"out"});});
   daybook.sort(function(a,b){return b.date<a.date?-1:1;});
@@ -4670,7 +4770,7 @@ VIEWS.accounts=function(){
   }).join("")+'</div>'
   +'<div class="card"><h3>Daybook</h3><div class="hint">Sales, purchases and expenses — in one place, by date</div><div class="mt">'
   +daybook.slice(0,20).map(function(d){
-    return '<div class="listitem"><span style="flex:1"><b>'+esc(d.label)+'</b><br><span class="small">'+fmtDate(d.date)+'</span></span>'
+    return '<div class="listitem"><span style="flex:1"><b>'+esc(d.label)+'</b>'+(d.invId?' '+invLink(d.invId):"")+'<br><span class="small">'+fmtDate(d.date)+'</span></span>'
     +'<b style="color:'+(d.kind==="in"?"var(--green)":"var(--red)")+'">'+(d.kind==="in"?"+":"−")+" "+money(d.amt)+'</b></div>';
   }).join("")+'</div></div></div>';
 };
@@ -4726,7 +4826,7 @@ VIEWS.reports=function(){
   +'<span class="seg">'+types.map(function(t){return '<button data-action="report-type" data-t="'+t[0]+'" class="'+(reportType===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("")+'</span>'
   +'<span class="grow"></span><button class="btn ghost" data-action="report-export">Export CSV (Excel)</button></div>'
   +(r.rows.length?'<div style="overflow-x:auto"><table><thead><tr>'+r.head.map(function(h,i){return '<th class="'+(i>0?"num":"")+'">'+h+'</th>';}).join("")+'</tr></thead><tbody>'
-    +r.rows.map(function(row){return '<tr>'+row.map(function(c,i){return '<td class="'+(i>0?"num":"")+'">'+esc(c)+'</td>';}).join("")+'</tr>';}).join("")
+    +r.rows.map(function(row){return '<tr>'+row.map(function(c,i){return '<td class="'+(i>0?"num":"")+'">'+(reportType==="sales"&&i===0?invLink(c):esc(c))+'</td>';}).join("")+'</tr>';}).join("")
     +'</tbody></table></div>':'<div class="empty"><div class="big">No data in this report</div></div>')
   +'</div>';
 };
@@ -4991,7 +5091,7 @@ VIEWS.settings=function(){
   +'<span>Mode: <b>Offline desktop app</b> with auto-update</span>'
   +'<span>Records: <b>'+liveGems().length+' stones · '+S.sales.length+' invoices · '+S.customers.length+' customers</b></span>'
   +'</div></div></div></div>'
-  +'<div class="card mt">'+formatSettingsHTML()+'</div>'
+  +'<div class="card mt" id="formatCard">'+formatSettingsHTML()+'</div>'
   +'<div class="card mt">'+layoutSettingsHTML()+'</div>';
 };
 
@@ -5330,7 +5430,7 @@ function partyDetail(kind,id){
       +kpi("Balance Payable",money(balance),balance>0.5?"<b class='bad'>To be paid</b>":"All clear")
       +kpi("Stones Supplied",supplied.length,parcels.length+" parcel"+(parcels.length===1?"":"s")+" also supplied");
   var salesHTML=sales.length?sales.map(function(s){
-      return '<div class="listitem"><span style="flex:1;min-width:200px"><b>'+s.id+'</b> · '+fmtDate(s.date)
+      return '<div class="listitem"><span style="flex:1;min-width:200px">'+invLink(s.id)+' · '+fmtDate(s.date)
         +'<br><span class="small">'+s.items.map(function(i){return esc(i.name);}).join(", ")+'</span>'
         +'<br><span class="small">Paid '+money(s.paid)+' · Balance '+money(Math.max(0,s.total-s.paid))
         +(s.method?" · "+esc(s.method):"")+'</span></span>'
@@ -5353,7 +5453,7 @@ function partyDetail(kind,id){
     sales.forEach(function(s){ s.items.forEach(function(i){ bought.push({sale:s,item:i}); }); });
     purchasesHTML=bought.length?bought.map(function(x){
         return '<div class="listitem"><span style="flex:1;min-width:200px"><b>'+esc(x.item.name)+'</b>'
-          +'<br><span class="small">Invoice '+x.sale.id+' · '+fmtDate(x.sale.date)
+          +'<br><span class="small">Invoice '+invLink(x.sale.id)+' · '+fmtDate(x.sale.date)
           +(x.item.carat?" · "+ct(x.item.carat):"")+'</span></span>'
           +'<b>'+money(x.item.amount)+'</b></div>';
       }).join("")
@@ -5760,7 +5860,7 @@ document.addEventListener("click",function(ev){
   else if(a==="alerts"){
     var list=alertsList();
     openModal("Notifications", list.length?list.map(function(x){
-      return '<div class="alert mb"><span style="flex:1">'+esc(x.t)+'</span><button class="btn sm ghost" data-action="go" data-view="'+x.v+'">Open</button></div>';
+      return '<div class="alert mb"><span style="flex:1">'+alertTextHTML(x)+'</span><button class="btn sm ghost" data-action="go" data-view="'+x.v+'">Open</button></div>';
     }).join(""):'<div class="alert green">No alerts.</div>');
   }
   else if(a==="global-search"){ submitTopSearch(); }
@@ -5920,15 +6020,20 @@ document.addEventListener("click",function(ev){
   else if(a==="cart-remove"){ captureSaleForm(); cart.splice(Number(el.getAttribute("data-i")),1); render(); }
   else if(a==="sale-create"){ createSale(); }
   else if(a==="inv-tpl"){ invTpl=el.getAttribute("data-t"); render(); }
-  else if(a==="invoice-view"){
-    var s=S.sales.filter(function(x){return x.id===id;})[0];
-    if(s)openDoc(docDataInvoice(s,invTpl),
-      s.paid>0?'<button class="btn ghost" data-action="receipt-view" data-id="'+s.id+'">Payment Receipt</button>':"");
+  else if(a==="invoice-view"){ openInvoice(id); }
+  else if(a==="receipt-view"){ openReceipt(id); }
+  else if(a==="invoice-edit"){
+    if(!guard())return;
+    var se=saleById(id);
+    if(se)invoiceEditForm(se);
   }
-  else if(a==="receipt-view"){
-    var sr=S.sales.filter(function(x){return x.id===id;})[0];
-    if(sr)openDoc(docDataReceipt(sr),
-      '<button class="btn ghost" data-action="invoice-view" data-id="'+sr.id+'">View Invoice</button>');
+  else if(a==="fmt-open"){
+    fmtType=el.getAttribute("data-t")==="receipt"?"receipt":"invoice";
+    closeModal(); go("settings");
+    setTimeout(function(){
+      var fc=document.getElementById("formatCard");
+      if(fc)fc.scrollIntoView({block:"start"});
+    },60);
   }
   else if(a==="quote-view"){
     var qv=S.quotations.filter(function(x){return x.id===id;})[0];
@@ -6229,7 +6334,10 @@ document.addEventListener("click",function(ev){
     }
   }
   /* format customization */
-  else if(a==="fmt-type"){ fmtType=el.getAttribute("data-t"); render(); }
+  else if(a==="fmt-type"){
+    fmtType=el.getAttribute("data-t");
+    var fy=window.scrollY; render(); window.scrollTo(0,fy);
+  }
   else if(a==="fmt-reset"){
     fmtDrafts[fmtType]=Object.assign({},FORMAT_DEFAULTS[fmtType]);
     fmtLogoDraft=null; render(); toast("Format reset to defaults — press Save to apply");
@@ -6249,7 +6357,12 @@ document.addEventListener("click",function(ev){
     if(S.settings.formats.invoice)invTpl=S.settings.formats.invoice.template;
     if(S.settings.formats.certificate)cardTpl=S.settings.formats.certificate.template;
     logAudit("Format settings updated ("+fmtType+")");
-    save(); render(); toast("Format settings saved — new documents will use them immediately");
+    save(); render();
+    setTimeout(function(){
+      var fc2=document.getElementById("formatCard");
+      if(fc2)fc2.scrollIntoView({block:"start"});
+    },60);
+    toast("Format settings saved");
   }
   /* layout customization */
   else if(a==="layout-reset"){
@@ -6421,8 +6534,7 @@ function createDirectSale(){
   save(); render();
   toast("Direct Sell complete — invoice <b>"+sale.id+"</b> · "+money(t.total)
     +(balDue>0.005?" · Paid "+money(paid)+" · Udhaar "+money(balDue):" · Paid in full"));
-  openDoc(docDataInvoice(sale,invTpl),
-    paid>0?'<button class="btn ghost" data-action="receipt-view" data-id="'+sale.id+'">Payment Receipt</button>':"");
+  openDoc(docDataInvoice(sale,invTpl),invoiceDocButtons(sale));
 }
 function startCameraScan(){
   var area=document.getElementById("scanArea");
@@ -6675,6 +6787,58 @@ document.addEventListener("submit",function(ev){
     logAudit("Certification updated for "+cg3.id+" — "+cg3.certStatus);
     save(); closeModal(); render(); toast(cg3.id+" certification updated");
   }
+  else if(fid==="invoiceEditForm"){
+    if(!guard())return;
+    var inv=saleById(f.getAttribute("data-id"));
+    if(!inv){ toast("Invoice not found"); return; }
+    var newDate=val("ie_date"), newCust=val("ie_cust");
+    if(!newDate){ toast("Please select the invoice date"); return; }
+    if(!newCust||!custById(newCust)){ toast("Please select a customer"); return; }
+    var discPct=num("ie_disc"), taxPct=num("ie_tax");
+    if(discPct<0||discPct>100){ toast("Discount must be between 0 and 100%"); return; }
+    if(taxPct<0||taxPct>100){ toast("GST / Tax must be between 0 and 100%"); return; }
+    var newItems=[], badItem=false;
+    inv.items.forEach(function(i,ix){
+      var nameEl=f.querySelector('[data-ie-name="'+ix+'"]');
+      var caratEl=f.querySelector('[data-ie-carat="'+ix+'"]');
+      var rateEl=f.querySelector('[data-ie-rate="'+ix+'"]');
+      var nm=nameEl?nameEl.value.trim():"";
+      var carat=caratEl?Number(caratEl.value)||0:0;
+      var rate=rateEl?Number(rateEl.value)||0:0;
+      if(!nm||carat<=0||rate<0)badItem=true;
+      var copy=Object.assign({},i);
+      copy.name=nm; copy.carat=r2(carat); copy.rate=r2(rate); copy.amount=r2(carat*rate);
+      newItems.push(copy);
+    });
+    if(badItem){ toast("Every item needs a name, weight above zero and a rate"); return; }
+    var t=invoiceEditTotals(newItems,discPct,taxPct,inv.paid);
+    if(t.total<=0){ toast("Grand Total must be above zero"); return; }
+    if(t.total<inv.paid-0.005){
+      toast("Grand Total "+money(t.total,1)+" is less than amount already received "+money(inv.paid,1));
+      return;
+    }
+    var oldDate=inv.date, oldTotal=inv.total;
+    inv.date=newDate;
+    if(inv.customerId!==newCust){
+      inv.customerId=newCust;
+      S.payments.forEach(function(p){
+        if(p.ref===inv.id&&p.kind==="Customer Receipt")p.partyId=newCust;
+      });
+    }
+    inv.items=newItems;
+    inv.subtotal=t.sub; inv.discountPct=discPct; inv.discount=t.disc;
+    inv.taxPct=taxPct; inv.tax=t.tax; inv.total=t.total;
+    inv.salesperson=val("ie_person"); inv.notes=val("ie_notes");
+    if(inv.status!=="Returned"){
+      inv.status=inv.paid>=t.total-0.005?"Paid":inv.paid>0?"Partially Paid":"Unpaid";
+    }
+    var split=salePaymentSplit(inv);
+    inv.method=split.length?payMethodSummary(split)+(t.balance>0.005?" + Udhaar":""):"Udhaar";
+    logAudit("Invoice "+inv.id+" edited — date "+fmtDate(oldDate)+" to "+fmtDate(newDate)
+      +", total "+money(oldTotal)+" to "+money(t.total));
+    save(); render(); openInvoice(inv.id);
+    toast("Invoice <b>"+inv.id+"</b> updated");
+  }
   else if(fid==="payForm"){
     if(!guard()||!payCtx)return;
     var amt=num("pay_amt");
@@ -6910,6 +7074,7 @@ document.addEventListener("change",function(ev){
 });
 document.addEventListener("input",function(ev){
   var e=ev.target;
+  if(e.classList&&e.classList.contains("ie-field")){ refreshInvoiceEditTotals(); return; }
   /* Carat weight: keep at most 2 decimal places while typing (e.g. 3.24) */
   if(e.hasAttribute&&e.hasAttribute("data-carat")){
     var cv=e.value, dot=cv.indexOf(".");
