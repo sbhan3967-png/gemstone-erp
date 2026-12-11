@@ -35,5 +35,5 @@ contextBridge.exposeInMainWorld('gemstoneUpdater', updaterBridge);
 // Backwards-compatible minimal bridge used by older renderer builds.
 contextBridge.exposeInMainWorld('gemstoneERP', {
   platform: process.platform,
-  version: '1.0.10',
+  version: '1.0.11',
 });
