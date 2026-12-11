@@ -1476,7 +1476,7 @@ button.kpi{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
         </div>
       </div>
       <button class="btn gold login-btn" id="loginBtn" type="submit">Login</button>
-      <p class="login-note">Only approved IDs can login. New users must sign up and wait for admin approval.</p>
+      <p class="login-note">Only approved IDs can login. Login is remembered on this device until you logout.</p>
     </form>
 
     <form id="signupForm" autocomplete="on" style="display:none">
@@ -1515,7 +1515,7 @@ button.kpi{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
     <div class="brand">
       <div class="mark"><svg width="25" height="25"><use href="#i-gem"/></svg></div>
       <div class="btext">
-        <div class="bname" id="brandName">Gemstone Trading Co.</div>
+        <div class="bname" id="brandName">Gemstone ERP</div>
         <div class="bsub">Gemstone ERP</div>
       </div>
       <button class="collapsebtn" data-action="collapse" aria-label="Collapse sidebar"><svg><use href="#i-chevrons"/></svg></button>
@@ -1560,94 +1560,22 @@ function uid(p){ return p + "-" + Date.now().toString(36).toUpperCase() + Math.f
 function r2(n){ return Math.round((Number(n)||0)*100)/100; }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 
-function seed(){
-  var gems=[
-   ["GEM-1001","Burmese Ruby","Ruby","Pigeon Blood","Myanmar","Deep Red","Oval","Mixed Brilliant","VS","Transparent","Unheated","Natural",3.24,125000,185000,"Available","Showroom","#c8102e","GRS","GRS2026-8841","Verified",26],
-   ["GEM-1002","Zambian Emerald","Emerald","Vivid Green","Zambia","Vivid Green","Emerald Cut","Step Cut","VS","Transparent","Minor Oil","Natural",2.86,64000,92000,"Available","Showroom","#0e9a5b","GIA","GIA-62288410","Verified",24],
-   ["GEM-1003","Ceylon Blue Sapphire","Blue Sapphire","Royal Blue","Sri Lanka","Royal Blue","Oval","Mixed Brilliant","VVS","Transparent","Unheated","Natural",4.12,58000,84000,"Available","Showroom","#1c4fb8","GIA","GIA-62290117","Verified",21],
-   ["GEM-1004","Yellow Sapphire","Yellow Sapphire","Golden Yellow","Sri Lanka","Golden Yellow","Cushion","Brilliant","VS","Transparent","Unheated","Natural",5.40,18500,27000,"Available","Showroom","#e8b400","","","None",19],
-   ["GEM-1005","Pink Sapphire","Pink Sapphire","Hot Pink","Madagascar","Hot Pink","Round","Brilliant","VS","Transparent","Heated","Natural",1.78,24000,35000,"Reserved","Showroom","#e75480","IGI","IGI-571204","User-entered",17],
-   ["GEM-1006","Round Diamond","Diamond","Brilliant","India","White (F)","Round","Excellent","VVS1","Transparent","None","Natural",1.02,310000,420000,"Available","Showroom","#cfd8e3","GIA","GIA-74822190","Verified",15],
-   ["GEM-1007","Alexandrite","Alexandrite","Colour Change","Brazil","Green to Red","Oval","Mixed","VS","Transparent","Untreated","Natural",1.46,95000,140000,"Available","Showroom","#2e8b74","GRS","GRS2026-9102","Verified",14],
-   ["GEM-1008","Paraiba Tourmaline","Paraiba Tourmaline","Neon Blue","Mozambique","Neon Blue","Pear","Brilliant","VS","Transparent","Heated","Natural",2.15,78000,115000,"Under Certification","Showroom","#17b6c9","","","None",6],
-   ["GEM-1009","Amethyst","Amethyst","Deep Purple","Uruguay","Deep Purple","Oval","Mixed","IF","Transparent","Untreated","Natural",8.60,900,1600,"Available","Showroom","#7d3c98","","","None",30],
-   ["GEM-1010","Citrine","Citrine","Madeira","Brazil","Golden Orange","Emerald Cut","Step Cut","IF","Transparent","Heated","Natural",9.25,750,1400,"Available","Showroom","#e67e22","","","None",30],
-   ["GEM-1011","Tanzanite","Tanzanite","Vivid Violet-Blue","Tanzania","Violet Blue","Trillion","Brilliant","VVS","Transparent","Heated","Natural",3.68,21000,31000,"Available","Showroom","#5b5bd6","GIT","GIT-88410","User-entered",12],
-   ["GEM-1012","White Opal","Opal","Play of Colour","Australia","Milky White","Cabochon","Cabochon","—","Translucent","Untreated","Natural",4.90,6500,10500,"Available","Showroom","#e8e3d5","","","None",11],
-   ["GEM-1013","Aquamarine","Aquamarine","Santa Maria","Brazil","Sky Blue","Emerald Cut","Step Cut","IF","Transparent","Untreated","Natural",6.30,5200,8200,"Available","Showroom","#7fd4e6","","","None",10],
-   ["GEM-1014","Garnet","Garnet","Rhodolite","Mozambique","Raspberry Red","Cushion","Mixed","VS","Transparent","Untreated","Natural",4.44,3100,5200,"Available","Showroom","#922b3c","","","None",9],
-   ["GEM-1015","Topaz","Topaz","Swiss Blue","Brazil","Swiss Blue","Oval","Brilliant","IF","Transparent","Irradiated","Natural",7.80,1100,2100,"Available","Showroom","#2e9be6","","","None",8],
-   ["GEM-1016","Peridot","Peridot","Lime Green","Pakistan","Lime Green","Round","Brilliant","VS","Transparent","Untreated","Natural",3.05,2400,4100,"Sold","Showroom","#8bc34a","","","None",40],
-   ["GEM-1017","Spinel","Spinel","Mahenge Pink","Tanzania","Pink Red","Oval","Mixed","VS","Transparent","Untreated","Natural",2.42,19500,29000,"Sold","Showroom","#d6336c","AGL","AGL-33190","Verified",38],
-   ["GEM-1018","Turquoise","Turquoise","Sleeping Beauty","USA","Sky Blue","Cabochon","Cabochon","—","Opaque","Stabilised","Natural",6.75,1800,3200,"Available","Showroom","#40c4b8","","","None",4]
-  ].map(function(a){
-    return {id:a[0],name:a[1],category:a[2],variety:a[3],origin:a[4],colour:a[5],shape:a[6],cut:a[7],clarity:a[8],
-      transparency:a[9],treatment:a[10],natural:a[11],carat:a[12],grams:r2(a[12]*0.2),dims:"",qty:1,
-      purchaseRate:a[13],sellingRate:a[14],status:a[15],location:a[16],colorHex:a[17],certLab:a[18],certNo:a[19],
-      certStatus:a[20],dateAdded:daysAgo(a[21]),supplierId:"SUP-1",parcelId:"",image:"",deleted:false,notes:""};
-  });
+/* Clean start for a real client: no sample stones, parties, sales,
+   purchases, certificates, parcels or ledger entries. Only structural
+   defaults remain — gem categories, storage locations, one Owner user. */
+function freshData(){
   return {
-    settings:{company:"Gemstone Trading Co.",tagline:"Fine Gemstones · Wholesale & Retail",address:"Jaipur, Rajasthan, India",
-      phone:"+91 98XXX XXXXX",email:"sales@gemstonetrading.example",adminEmail:"sales@gemstonetrading.example",telegramBotToken:"",telegramChatId:"",telegramUpdateOffset:0,gstin:"08XXXXX0000X1Z5",currency:"INR",symbol:"₹",
-      taxPct:3,buybackPolicyPct:85,invoicePrefix:"INV",quotePrefix:"QTN",bank:"Bank: HDFC Bank · A/c 0000XXXXXX · IFSC HDFC0000000",
+    cleanStartV1:true,
+    settings:{company:"",tagline:"",address:"",
+      phone:"",email:"",adminEmail:"",telegramBotToken:"",telegramChatId:"",telegramUpdateOffset:0,gstin:"",currency:"INR",symbol:"\u20B9",
+      taxPct:3,buybackPolicyPct:85,invoicePrefix:"INV",quotePrefix:"QTN",bank:"",
       terms:"Goods once sold will not be taken back. Exchange within 7 days with original invoice. Natural gemstones may show natural inclusions.",
       logo:""},
-    seq:{gem:1019,inv:104,quote:57,parcel:4,purchase:3,customer:6,supplier:5,order:1,approval:6,buyback:1,transfer:1,creditNote:1},
-    gems:gems,
-    customers:[
-      {id:"CUS-1",name:"Rajesh Malhotra",company:"Malhotra Jewels",phone:"+91 98110 22334",email:"rajesh@malhotrajewels.example",address:"Karol Bagh, New Delhi",country:"India",tax:"07AAKCM1234F1Z5",category:"Wholesale",creditLimit:1000000,opening:0,notes:"Prefers unheated sapphires",deleted:false},
-      {id:"CUS-2",name:"Priya Sharma",company:"Priya Fine Jewellery",phone:"+91 98220 44556",email:"priya@priyafine.example",address:"Bandra West, Mumbai",country:"India",tax:"27AAHCP5678K1Z2",category:"Retailer",creditLimit:500000,opening:0,notes:"Emerald and ruby buyer",deleted:false},
-      {id:"CUS-3",name:"Ahmed Al Mansoor",company:"Al Mansoor Gems LLC",phone:"+971 50 123 4567",email:"ahmed@almansoor.example",address:"Gold Souk, Dubai",country:"UAE",tax:"",category:"Exporter",creditLimit:2500000,opening:0,notes:"Export orders, needs certificates",deleted:false},
-      {id:"CUS-4",name:"Kavita Verma",company:"",phone:"+91 99301 77889",email:"kavita.verma@example.com",address:"Salt Lake, Kolkata",country:"India",tax:"",category:"Retail",creditLimit:100000,opening:0,notes:"",deleted:false},
-      {id:"CUS-5",name:"Suresh Patel",company:"Patel Gems & Co.",phone:"+91 98980 11223",email:"suresh@patelgems.example",address:"Mahidharpura, Surat",country:"India",tax:"24AAQFP9012M1Z8",category:"Wholesale",creditLimit:750000,opening:0,notes:"Parcel buyer",deleted:false}
-    ],
-    suppliers:[
-      {id:"SUP-1",name:"Mohan Lal Agarwal",company:"Agarwal Gem Exports",phone:"+91 94140 55667",email:"mohan@agarwalgems.example",address:"Johari Bazaar, Jaipur",country:"India",tax:"08AAKCA3456P1Z9",opening:0,bank:"SBI Jaipur",deleted:false},
-      {id:"SUP-2",name:"Nimal Perera",company:"Ceylon Sapphire House",phone:"+94 77 123 4567",email:"nimal@ceylonsapphire.example",address:"Ratnapura",country:"Sri Lanka",tax:"",opening:0,bank:"",deleted:false},
-      {id:"SUP-3",name:"Joseph Mwangi",company:"East Africa Gem Traders",phone:"+254 722 345678",email:"joseph@eagt.example",address:"Nairobi",country:"Kenya",tax:"",opening:0,bank:"",deleted:false},
-      {id:"SUP-4",name:"Li Wei",company:"Guangzhou Crystal Co.",phone:"+86 138 0000 0000",email:"liwei@gzcrystal.example",address:"Guangzhou",country:"China",tax:"",opening:0,bank:"",deleted:false}
-    ],
-    purchases:[
-      {id:"PUR-1",date:daysAgo(26),supplierId:"SUP-1",invoiceNo:"AGE/2026/118",type:"Cut & Polished",warehouse:"Showroom",items:3,total:1045800,paid:800000,method:"Bank Transfer",notes:"Ruby, emerald, sapphire lot"},
-      {id:"PUR-2",date:daysAgo(12),supplierId:"SUP-2",invoiceNo:"CSH-4471",type:"Cut & Polished",warehouse:"Showroom",items:2,total:486200,paid:486200,method:"Bank Transfer",notes:""},
-      {id:"PUR-3",date:daysAgo(2),supplierId:"SUP-3",invoiceNo:"EAGT-209",type:"Parcel",warehouse:"Showroom",items:1,total:315000,paid:150000,method:"Bank Transfer",notes:"Tanzanite parcel"}
-    ],
-    sales:[
-      {id:"INV-101",date:daysAgo(5),customerId:"CUS-1",items:[{gemId:"GEM-1016",name:"Peridot — Lime Green, Round",carat:3.05,rate:4100,amount:12505,cost:7320}],subtotal:12505,discountPct:0,discount:0,taxPct:3,tax:375.15,total:12880.15,paid:12880.15,method:"UPI",salesperson:"Owner",status:"Paid",notes:""},
-      {id:"INV-102",date:daysAgo(1),customerId:"CUS-2",items:[{gemId:"GEM-1017",name:"Spinel — Mahenge Pink, Oval",carat:2.42,rate:29000,amount:70180,cost:47190}],subtotal:70180,discountPct:2,discount:1403.6,taxPct:3,tax:2063.29,total:70839.69,paid:50000,method:"Bank Transfer",salesperson:"Owner",status:"Partially Paid",notes:"Balance in 7 days"},
-      {id:"INV-103",date:today(),customerId:"CUS-5",items:[{gemId:"PARCEL",name:"Amethyst parcel (partial) — 20.00 ct",carat:20,rate:1500,amount:30000,cost:16000}],subtotal:30000,discountPct:0,discount:0,taxPct:3,tax:900,total:30900,paid:30900,method:"Cash",salesperson:"Owner",status:"Paid",notes:"Partial parcel sale"}
-    ],
-    quotations:[
-      {id:"QTN-55",date:daysAgo(3),customerId:"CUS-3",gemIds:["GEM-1001","GEM-1003"],total:945820,validTill:daysAgo(-11),status:"Sent"},
-      {id:"QTN-56",date:daysAgo(1),customerId:"CUS-4",gemIds:["GEM-1012"],total:51450,validTill:daysAgo(-13),status:"Draft"}
-    ],
-    orders:[],
-    approvals:[
-      {id:"APR-1",type:"Discount",reference:"INV-102",amount:1403.6,reason:"2% discount given to Priya Sharma on Spinel invoice INV-102",requestedBy:"Sales Executive",date:daysAgo(1),status:"Pending",approver:"",decisionDate:"",decisionReason:"",payload:null},
-      {id:"APR-2",type:"Price Change",reference:"GEM-1003",amount:88000,reason:"Ceylon Blue Sapphire selling rate change from 84000 to 88000 per carat",requestedBy:"Store Manager",date:today(),status:"Pending",approver:"",decisionDate:"",decisionReason:"",payload:{gemId:"GEM-1003",oldRate:84000,newRate:88000}},
-      {id:"APR-3",type:"Buyback",reference:"GEM-1017",amount:55000,reason:"Customer buyback request for Spinel GEM-1017 sold on INV-102",requestedBy:"Sales Executive",date:today(),status:"Pending",approver:"",decisionDate:"",decisionReason:"",payload:null},
-      {id:"APR-4",type:"Sales",reference:"INV-101",amount:12880.15,reason:"Peridot sale invoice INV-101 for Malhotra Jewels",requestedBy:"Sales Executive",date:daysAgo(5),status:"Approved",approver:"Owner",decisionDate:daysAgo(5),decisionReason:"Verified invoice and payment",payload:null},
-      {id:"APR-5",type:"Price Change",reference:"GEM-1002",amount:98000,reason:"Zambian Emerald selling rate change from 92000 to 98000 per carat",requestedBy:"Store Manager",date:daysAgo(3),status:"Rejected",approver:"Owner",decisionDate:daysAgo(2),decisionReason:"Keep the current rate this month",payload:{gemId:"GEM-1002",oldRate:92000,newRate:98000}}
-    ],
-    parcels:[
-      {id:"PAR-1",name:"Amethyst Parcel — Uruguay",category:"Amethyst",supplierId:"SUP-1",date:daysAgo(30),totalCarat:120,totalPieces:60,ratePerCarat:800,totalCost:96000,remainingCarat:82.5,remainingPieces:41,location:"Showroom",specs:"Oval mixed cut, deep purple",deleted:false},
-      {id:"PAR-2",name:"Tanzanite Parcel — Tanzania",category:"Tanzanite",supplierId:"SUP-3",date:daysAgo(2),totalCarat:45,totalPieces:18,ratePerCarat:7000,totalCost:315000,remainingCarat:45,remainingPieces:18,location:"Showroom",specs:"Mixed shapes, vivid violet-blue rough-polished",deleted:false},
-      {id:"PAR-3",name:"Citrine Parcel — Brazil",category:"Citrine",supplierId:"SUP-1",date:daysAgo(30),totalCarat:90,totalPieces:40,ratePerCarat:650,totalCost:58500,remainingCarat:63.2,remainingPieces:28,location:"Showroom",specs:"Emerald cut, Madeira colour",deleted:false}
-    ],
-    transfers:[],
-    buybacks:[],
-    creditNotes:[],
+    seq:{gem:1001,inv:1,quote:1,parcel:1,purchase:1,customer:1,supplier:1,order:1,approval:1,buyback:1,transfer:1,creditNote:1},
+    gems:[],customers:[],suppliers:[],purchases:[],sales:[],quotations:[],
+    orders:[],approvals:[],parcels:[],transfers:[],buybacks:[],creditNotes:[],
     warehouses:["Showroom","Main Vault","Display Counter","Certification Lab"],
-    expenses:[
-      {id:uid("EXP"),date:daysAgo(6),category:"Certification Charges",amount:18500,method:"Bank Transfer",note:"GRS + GIA reports"},
-      {id:uid("EXP"),date:daysAgo(4),category:"Transportation",amount:4200,method:"Cash",note:"Courier to Mumbai"},
-      {id:uid("EXP"),date:daysAgo(1),category:"Packaging",amount:2600,method:"UPI",note:"Gem boxes and pouches"},
-      {id:uid("EXP"),date:today(),category:"Insurance",amount:9500,method:"Bank Transfer",note:"Stock insurance premium"}
-    ],
-    payments:[
-      {id:uid("PAY"),date:daysAgo(1),kind:"Customer Receipt",partyId:"CUS-2",ref:"INV-102",amount:50000,method:"Bank Transfer"},
-      {id:uid("PAY"),date:daysAgo(2),kind:"Supplier Payment",partyId:"SUP-3",ref:"PUR-3",amount:150000,method:"Bank Transfer"}
-    ],
+    expenses:[],payments:[],
     categories:[
       {name:"Ruby",group:"Precious",species:"Corundum",hardness:"9",sg:"4.00",ri:"1.76-1.77"},
       {name:"Emerald",group:"Precious",species:"Beryl",hardness:"7.5-8",sg:"2.72",ri:"1.57-1.58"},
@@ -1675,16 +1603,105 @@ function seed(){
       {name:"Onyx",group:"Semi-Precious",species:"Chalcedony",hardness:"6.5-7",sg:"2.60",ri:"1.53"},
       {name:"Quartz",group:"Semi-Precious",species:"Quartz",hardness:"7",sg:"2.65",ri:"1.54-1.55"}
     ],
-    users:[
-      {id:"USR-1",name:"Owner",role:"Super Admin",phone:"",active:true},
-      {id:"USR-2",name:"Store Manager",role:"Manager",phone:"",active:true},
-      {id:"USR-3",name:"Sales Executive",role:"Salesperson",phone:"",active:true},
-      {id:"USR-4",name:"Accountant",role:"Accountant",phone:"",active:true}
-    ],
+    users:[{id:"USR-1",name:"Owner",role:"Super Admin",phone:"",active:true}],
     currentUserId:"USR-1",
     signups:[],
-    audit:[{date:today(),user:"Owner",action:"Electron desktop app started with sample data"}]
+    audit:[]
   };
+}
+
+/* One-time cleanup for installs that still hold the old sample data.
+   Only records matching the exact sample signatures are removed;
+   anything the user entered is kept. Runs once (cleanStartV1 flag),
+   so a real GEM-1001 / CUS-1 added later is never touched. */
+function purgeSampleData(data){
+  if(!data||typeof data!=="object")return freshData();
+  data.settings=data.settings||{};
+  ["gems","customers","suppliers","purchases","sales","quotations","orders",
+   "approvals","parcels","transfers","buybacks","creditNotes","expenses",
+   "payments","users","signups","audit"].forEach(function(k){
+    if(!Array.isArray(data[k]))data[k]=[];
+  });
+  if(!Array.isArray(data.categories)||!data.categories.length)
+    data.categories=freshData().categories;
+  if(!data.users.length)
+    data.users=[{id:"USR-1",name:"Owner",role:"Super Admin",phone:"",active:true}];
+  if(!data.users.some(function(u){return u.id===data.currentUserId;}))
+    data.currentUserId=data.users[0].id;
+  data.seq=data.seq||{};
+  var seqDef=freshData().seq;
+  Object.keys(seqDef).forEach(function(k){ if(!data.seq[k])data.seq[k]=seqDef[k]; });
+  if(data.cleanStartV1)return data;
+
+  function drop(list,map,key){
+    return list.filter(function(r){ return !(r&&map[r.id]!==undefined&&String(r[key])===map[r.id]); });
+  }
+  data.gems=drop(data.gems,{"GEM-1001":"Burmese Ruby","GEM-1002":"Zambian Emerald",
+    "GEM-1003":"Ceylon Blue Sapphire","GEM-1004":"Yellow Sapphire","GEM-1005":"Pink Sapphire",
+    "GEM-1006":"Round Diamond","GEM-1007":"Alexandrite","GEM-1008":"Paraiba Tourmaline",
+    "GEM-1009":"Amethyst","GEM-1010":"Citrine","GEM-1011":"Tanzanite","GEM-1012":"White Opal",
+    "GEM-1013":"Aquamarine","GEM-1014":"Garnet","GEM-1015":"Topaz","GEM-1016":"Peridot",
+    "GEM-1017":"Spinel","GEM-1018":"Turquoise"},"name");
+  data.customers=drop(data.customers,{"CUS-1":"Rajesh Malhotra","CUS-2":"Priya Sharma",
+    "CUS-3":"Ahmed Al Mansoor","CUS-4":"Kavita Verma","CUS-5":"Suresh Patel"},"name");
+  data.suppliers=drop(data.suppliers,{"SUP-1":"Mohan Lal Agarwal","SUP-2":"Nimal Perera",
+    "SUP-3":"Joseph Mwangi","SUP-4":"Li Wei"},"name");
+  data.purchases=drop(data.purchases,{"PUR-1":"AGE/2026/118","PUR-2":"CSH-4471",
+    "PUR-3":"EAGT-209"},"invoiceNo");
+  data.sales=drop(data.sales,{"INV-101":"CUS-1","INV-102":"CUS-2","INV-103":"CUS-5"},"customerId");
+  data.quotations=drop(data.quotations,{"QTN-55":"CUS-3","QTN-56":"CUS-4"},"customerId");
+  data.approvals=drop(data.approvals,{"APR-1":"INV-102","APR-2":"GEM-1003","APR-3":"GEM-1017",
+    "APR-4":"INV-101","APR-5":"GEM-1002"},"reference");
+  data.parcels=drop(data.parcels,{"PAR-1":"Amethyst Parcel \u2014 Uruguay",
+    "PAR-2":"Tanzanite Parcel \u2014 Tanzania","PAR-3":"Citrine Parcel \u2014 Brazil"},"name");
+  var sampleExpenses={"Certification Charges|18500|GRS + GIA reports":1,
+    "Transportation|4200|Courier to Mumbai":1,"Packaging|2600|Gem boxes and pouches":1,
+    "Insurance|9500|Stock insurance premium":1};
+  data.expenses=data.expenses.filter(function(e){
+    return !sampleExpenses[e.category+"|"+e.amount+"|"+e.note];
+  });
+  var samplePayments={"Customer Receipt|CUS-2|INV-102|50000":1,
+    "Supplier Payment|SUP-3|PUR-3|150000":1};
+  data.payments=data.payments.filter(function(e){
+    return !samplePayments[e.kind+"|"+e.partyId+"|"+e.ref+"|"+e.amount];
+  });
+  var sampleUsers={"USR-2":"Store Manager","USR-3":"Sales Executive","USR-4":"Accountant"};
+  data.users=data.users.filter(function(u){
+    return !(sampleUsers[u.id]&&u.name===sampleUsers[u.id]);
+  });
+  if(!data.users.length)
+    data.users=[{id:"USR-1",name:"Owner",role:"Super Admin",phone:"",active:true}];
+  if(!data.users.some(function(u){return u.id===data.currentUserId;}))
+    data.currentUserId=data.users[0].id;
+  data.audit=data.audit.filter(function(a){
+    return a.action!=="Electron desktop app started with sample data";
+  });
+  var sampleSettings={company:"Gemstone Trading Co.",
+    tagline:"Fine Gemstones \u00B7 Wholesale & Retail",address:"Jaipur, Rajasthan, India",
+    phone:"+91 98XXX XXXXX",email:"sales@gemstonetrading.example",
+    adminEmail:"sales@gemstonetrading.example",gstin:"08XXXXX0000X1Z5",
+    bank:"Bank: HDFC Bank \u00B7 A/c 0000XXXXXX \u00B7 IFSC HDFC0000000"};
+  Object.keys(sampleSettings).forEach(function(k){
+    if(data.settings[k]===sampleSettings[k])data.settings[k]="";
+  });
+  /* Numbering restarts clean where no real records remain; where real
+     records exist the sequence only moves forward, never reuses a number. */
+  [["gem",data.gems],["inv",data.sales],["quote",data.quotations],
+   ["parcel",data.parcels],["purchase",data.purchases],["customer",data.customers],
+   ["supplier",data.suppliers],["order",data.orders],["approval",data.approvals],
+   ["buyback",data.buybacks],["transfer",data.transfers],
+   ["creditNote",data.creditNotes]].forEach(function(pair){
+    var key=pair[0],list=pair[1];
+    if(!list.length){ data.seq[key]=seqDef[key]; return; }
+    var max=0;
+    list.forEach(function(r){
+      var m=String(r&&r.id||"").match(/-(\d+)$/);
+      if(m)max=Math.max(max,Number(m[1]));
+    });
+    data.seq[key]=Math.max(data.seq[key]||seqDef[key],max+1);
+  });
+  data.cleanStartV1=true;
+  return data;
 }
 
 /* One showroom, with storage locations inside it (Main Vault, Display
@@ -1768,9 +1785,9 @@ function normalizeSingleShowroom(data){
 var S;
 try{
   var raw = localStorage.getItem(LS_KEY);
-  S = normalizeSingleShowroom(raw ? JSON.parse(raw) : seed());
+  S = purgeSampleData(normalizeSingleShowroom(raw ? JSON.parse(raw) : freshData()));
   localStorage.setItem(LS_KEY, JSON.stringify(S));
-}catch(e){ S = seed(); }
+}catch(e){ S = freshData(); }
 function save(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }
   catch(e){ toast("Storage is full — take a backup and remove large photos"); }
@@ -2021,7 +2038,7 @@ function renderNav(){
       +(counts[it[0]]>0?'<span class="cnt">'+counts[it[0]]+'</span>':"")+'</button>';
   });
   document.getElementById("nav").innerHTML=html;
-  document.getElementById("brandName").textContent=S.settings.company;
+  document.getElementById("brandName").textContent=S.settings.company||"Gemstone ERP";
   document.getElementById("sideUser").textContent=curUser().name;
   document.getElementById("sideRole").textContent=curUser().role+" · Offline";
   if(typeof syncChrome==="function")syncChrome();
@@ -2196,7 +2213,7 @@ function pageKpis(v){
       ["Current User",esc(curUser().name),esc(curUser().role),"i-shield","#2FBF71"],
       ["Audit Entries",S.audit.length,"Recorded actions","i-file","#3B82F6"],
       ["Alerts",alertsList().length,"Need attention","i-bell","#F59E0B"]],
-    settings:[["Company",esc(S.settings.company),esc(S.settings.address||""),"i-bank","#B08B3C"],
+    settings:[["Company",esc(S.settings.company||"Not set"),esc(S.settings.address||"Set in Settings"),"i-bank","#B08B3C"],
       ["Currency",esc(S.settings.currency||"INR"),"Default GST "+(S.settings.taxPct||0)+"%","i-wallet","#2FBF71"],
       ["Records",gems.length+" stones",S.sales.length+" invoices · "+S.customers.length+" customers","i-cube","#3B82F6"],
       ["Showroom","Single Showroom","All records in one place","i-tag","#A855F7"]],
@@ -5231,9 +5248,8 @@ VIEWS.settings=function(){
   +'<div class="hint">Data is saved in the app storage on this laptop. Download a backup file once a week and keep it in a safe place — restore brings back the complete data on a new laptop.</div>'
   +'<div class="row mt"><button class="btn gold" data-action="backup">Backup Download (JSON)</button>'
   +'<label class="btn ghost" style="cursor:pointer">Backup Restore<input type="file" id="restoreFile" accept=".json,application/json" style="display:none"></label></div></div>'
-  +'<div class="card mt"><h3>Data</h3><div class="hint">Start again with sample data, or clear everything and enter your real data?</div>'
-  +'<div class="row mt"><button class="btn ghost" data-action="reset-sample">Sample Data Reset</button>'
-  +'<button class="btn danger" data-action="clear-data">Clear All Data</button></div></div>'
+  +'<div class="card mt"><h3>Data</h3><div class="hint">Delete all records and start fresh. Company settings stay.</div>'
+  +'<div class="row mt"><button class="btn danger" data-action="clear-data">Clear All Data</button></div></div>'
   +'<div class="card mt"><h3>App Info</h3><div class="small mt" style="display:grid;gap:5px">'
   +'<span>Version: <b id="appVersion">Gemstone ERP desktop app</b></span>'
   +'<span>Mode: <b>Offline desktop app</b> with auto-update</span>'
@@ -6469,21 +6485,14 @@ document.addEventListener("click",function(ev){
     downloadFile("gemstone-erp-backup-"+today()+".json",JSON.stringify(S,null,2),"application/json");
     toast("Backup downloaded — keep it in a safe place");
   }
-  else if(a==="reset-sample"){
-    confirmBox("Sample Data Reset","Current data will be replaced with sample data. Take a backup first if you need the data.","Reset",function(){
-      S=seed(); cart=[]; quoteCart=[]; saleQ=""; quoteQ=""; labelQ=""; trQ=""; saleCustQ=null; saleCustOpen=false; saleCustActive=-1; trGemId=""; cardSel={}; cardQ=""; bulkSel={}; inwardQueue=[]; save(); go("dashboard");
-      toast("Sample data loaded");
-    });
-  }
   else if(a==="clear-data"){
-    confirmBox("Clear All Data","All stones, sales and customers will be deleted. Company settings will remain. This cannot be undone — have you taken a backup?","Yes, Clear Everything",function(){
-      var keep=S.settings, users=S.users, cats=S.categories;
-      S=seed(); S.settings=keep; S.users=users; S.categories=cats;
-      S.gems=[]; S.sales=[]; S.purchases=[]; S.customers=[]; S.suppliers=[]; S.parcels=[];
-      S.quotations=[]; S.transfers=[]; S.expenses=[]; S.payments=[]; S.orders=[]; S.approvals=[];
-      S=normalizeSingleShowroom(S);
+    confirmBox("Clear All Data","All stones, parties, sales, purchases and ledger entries will be deleted. Company settings will remain. This cannot be undone — have you taken a backup?","Yes, Clear Everything",function(){
+      var keep=S.settings, users=S.users, cats=S.categories, signups=S.signups, cur=S.currentUserId;
+      S=freshData(); S.settings=keep; S.users=users; S.categories=cats;
+      S.signups=signups; S.currentUserId=cur;
+      S=purgeSampleData(normalizeSingleShowroom(S));
       S.audit=[{date:today(),user:curUser().name,action:"All data cleared — fresh start"}];
-      cart=[]; quoteCart=[]; saleQ=""; quoteQ=""; labelQ=""; trQ=""; saleCustQ=null; saleCustOpen=false; saleCustActive=-1; trGemId=""; inwardQueue=[]; save(); go("dashboard");
+      cart=[]; quoteCart=[]; saleQ=""; quoteQ=""; labelQ=""; trQ=""; saleCustQ=null; saleCustOpen=false; saleCustActive=-1; trGemId=""; cardSel={}; cardQ=""; bulkSel={}; inwardQueue=[]; save(); go("dashboard");
       toast("Data cleared — now enter your real stock");
     });
   }
@@ -6589,6 +6598,7 @@ document.addEventListener("click",function(ev){
   else if(a==="telegram-save"){ saveTelegramSettings(); }
   else if(a==="telegram-test"){ testTelegramSettings(); }
   else if(a==="logout"){
+    forgetLogin();
     document.body.classList.add("locked");
     showAuthTab("login");
     setLoginMsg("You have logged out. Login again to open the dashboard.","info");
@@ -7262,7 +7272,7 @@ document.addEventListener("change",function(ev){
       try{
         var data=JSON.parse(String(r2f.result));
         if(!data.settings||!Array.isArray(data.gems))throw new Error("bad");
-        S=normalizeSingleShowroom(data); cart=[]; quoteCart=[]; saleQ=""; quoteQ=""; labelQ=""; trQ=""; saleCustQ=null; saleCustOpen=false; saleCustActive=-1; trGemId=""; inwardQueue=[];
+        S=purgeSampleData(normalizeSingleShowroom(data)); cart=[]; quoteCart=[]; saleQ=""; quoteQ=""; labelQ=""; trQ=""; saleCustQ=null; saleCustOpen=false; saleCustActive=-1; trGemId=""; inwardQueue=[];
         logAudit("Backup restored"); save(); go("dashboard");
         toast("Backup restored — the complete data is back");
       }catch(err){ toast("This is not a valid backup file"); }
@@ -7502,6 +7512,27 @@ document.addEventListener("keydown",function(ev){
 /* ================= Login, sign up and approvals ================= */
 var APPROVED_USERS_URL="https://raw.githubusercontent.com/sbhan3967-png/gemstone-erp/main/approved-users.json";
 var authBusy=false;
+/* Remembered login: after one successful login the app opens straight
+   to the dashboard. Only the login ID and name are stored on this
+   device — never the password. Explicit Logout ends it. */
+var AUTH_KEY="gemstoneERP_desktop_auth_v1";
+function rememberedLogin(){
+  try{
+    var raw=localStorage.getItem(AUTH_KEY);
+    var rec=raw?JSON.parse(raw):null;
+    return (rec&&rec.id)?rec:null;
+  }catch(e){ return null; }
+}
+function rememberLogin(id,name){
+  try{ localStorage.setItem(AUTH_KEY,JSON.stringify({id:id,name:name||id,loggedIn:true,at:new Date().toISOString()})); }catch(e){}
+}
+function forgetLogin(){
+  var rec=rememberedLogin();
+  try{
+    if(rec)localStorage.setItem(AUTH_KEY,JSON.stringify({id:rec.id,name:rec.name||rec.id,loggedIn:false}));
+    else localStorage.removeItem(AUTH_KEY);
+  }catch(e){}
+}
 function signupsList(){
   if(!Array.isArray(S.signups))S.signups=[];
   return S.signups;
@@ -7577,12 +7608,13 @@ function localSignup(email){
   var key=String(email||"").trim().toLowerCase();
   return signupsList().filter(function(s){return String(s.email||"").toLowerCase()===key;})[0]||null;
 }
-function unlockApp(name){
+function unlockApp(name,id,quiet){
+  if(id)rememberLogin(id,name);
   document.body.classList.remove("locked");
   setLoginMsg("");
   view="dashboard";
   render();
-  toast("Welcome"+(name?(", <b>"+esc(name)+"</b>"):"")+" — login successful");
+  if(!quiet)toast("Welcome"+(name?(", <b>"+esc(name)+"</b>"):"")+" — login successful");
 }
 function handleLogin(ev){
   ev.preventDefault();
@@ -7609,14 +7641,14 @@ function handleLogin(ev){
   }).then(function(){
     if(github.state==="approved"){
       logAudit("Login successful: "+id); save();
-      unlockApp(github.entry&&(github.entry.name||github.entry.id||id));
+      unlockApp(github.entry&&(github.entry.name||github.entry.id||id),id);
       return null;
     }
     if(local&&local.status==="Approved"){
       return sha256Hex(password).then(function(h){
         if(h===local.passwordSha256){
           logAudit("Login successful: "+id); save();
-          unlockApp(local.name||id);
+          unlockApp(local.name||id,id);
         }else{
           setLoginMsg("Login denied. Incorrect password for this approved ID.","error");
         }
@@ -7928,9 +7960,29 @@ function initAuth(){
       btn.textContent=show?"Hide":"Show";
     });
   });
+  var approvalLink=false;
+  try{
+    var ap=new URLSearchParams((location.hash||"").replace(/^#/,""));
+    if(!ap.get("signupAction")&&location.search)ap=new URLSearchParams(location.search);
+    approvalLink=!!((ap.get("signupAction")||ap.get("action"))&&ap.get("id")&&ap.get("token"));
+  }catch(e){}
   handleApprovalLink();
   startTelegramPolling();
+  var rec=rememberedLogin();
   var id=document.getElementById("loginId");
+  if(rec&&id)id.value=rec.id;
+  if(rec&&rec.loggedIn&&!approvalLink){
+    var local=localSignup(rec.id);
+    if(local&&local.status!=="Approved"){
+      forgetLogin();
+      setLoginMsg(local.status==="Rejected"
+        ?"Login denied. Your signup was rejected by the admin, so approval is not granted. Please contact the admin."
+        :"Login denied. Your approval is pending. Please wait for the admin to approve your account, then login again.","error");
+    }else{
+      unlockApp(rec.name||rec.id,rec.id,true);
+      return;
+    }
+  }
   if(id&&document.body.classList.contains("locked"))setTimeout(function(){id.focus();},50);
 }
 
