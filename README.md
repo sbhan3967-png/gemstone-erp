@@ -123,6 +123,12 @@ document, and never commit it to the repo.
 - Sale panel customer: search box with initial-letter predictions instead of Select Customer dropdown, Add New Party beside it.
 - Update method unchanged: restart-free button update (no NSIS for updates), installer auto-close fix intact.
 
+### v1.0.13
+
+- Dashboard: info chips row and Alerts panel removed; 7d/14d/30d pills replaced by From date to To date label, default last 30 days, changeable only in Settings.
+- Pagination: every list/table shows maximum 10 entries per page with Previous/Next and page numbers.
+- Update method unchanged: restart-free button update (no NSIS for updates), installer auto-close fix intact.
+
 ## v1.0.8 — installer "cannot be closed / Retry" fix
 - The installer now closes any running Gemstone ERP itself before installing
   (custom NSIS `customInit`/`customUnInit` in `build/installer.nsh` runs
