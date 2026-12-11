@@ -1,6 +1,6 @@
-// Gemstone ERP — Electron main process (v1.0.10).
+// Gemstone ERP — Electron main process (v1.0.11).
 //
-// AUTO-UPDATE — BUTTON-TRIGGERED, RESTART-FREE, NO NSIS (v1.0.10+):
+// AUTO-UPDATE — BUTTON-TRIGGERED, RESTART-FREE, NO NSIS (v1.0.11+):
 // The NSIS installer is used ONLY for a first-time install. Normal updates
 // never run an installer, never restart the app, and never show the NSIS
 // dialog ("Gemstone ERP cannot be closed. Please close it manually and
